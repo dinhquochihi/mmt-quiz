@@ -79,11 +79,6 @@
   .help-link{font-weight:600;font-size:14px;gap:7px;border:none;background:none;color:var(--muted);cursor:pointer;min-height:44px}
   .help-link:hover{color:var(--accent)}
   .help-link svg{width:18px}
-  #help{width:min(460px,92%);padding:24px;border:1px solid var(--line);border-radius:18px;color:var(--text);background:var(--surface);line-height:1.55}
-  #help::backdrop{background:#05252388}
-  #help form{float:right}
-  #help h2{margin:0}
-  #help small{color:var(--muted)}
   .start-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(392px,1fr);gap:22px;align-items:start;padding:8px 0 48px}
   .setup,.library{min-width:0}
   .course{
@@ -156,19 +151,6 @@
     .drills button{font-size:13px}
   }
 
-  #notes{width:min(490px,94%);max-height:90dvh;background:var(--surface);color:var(--text);border-radius:20px;border:1px solid var(--line);padding:22px;overscroll-behavior:contain}
-  #notes::backdrop,#help::backdrop{background:#080f2e99;backdrop-filter:blur(5px)}
-  #notes form{float:right}
-  #notes h2{margin:4px 0 16px;font-size:23px}
-  #chapterSelect{font:inherit;font-weight:800;font-size:15px;width:100%;border-radius:10px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);padding:11px 7px}
-  #noteBody h3{font-size:16px;margin:17px 0 3px}
-  #noteBody p{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.55}
-  #lab{border-radius:16px;background:#07363e;padding:12px;color:white}
-  #lab svg{display:block;margin:auto;width:min(300px,100%)}
-  #lab output{display:block;text-align:center;font-size:14px;margin:6px auto 12px;font-weight:750}
-  #lab>div{display:flex;gap:5px}
-  #lab button{flex:1;color:white;background:#165456;border:0;border-radius:8px;min-height:40px;cursor:pointer;font:inherit;font-size:13px;font-weight:750}
-  #lab button[aria-pressed=true]{color:#0c3150;background:#83f4d3}
   .q-guide{display:flex;align-items:center;gap:12px;color:var(--amber);font-size:13px;font-weight:800}
   .q-guide:has(#edition:empty):has([hidden]){display:none}
   #questionNotes{margin-left:auto;min-height:32px}
@@ -809,9 +791,7 @@
     .wordmark{font-size:15px;gap:6px}
     #pools .number{font-size:12px}
     .scope-tabs button{font-size:12px}
-    #notes{padding:16px}
     #breakdown button{font-size:13px;gap:6px 12px}
-    #lab button{padding:4px;font-size:12px}
   }
   @media(max-width:380px){
     .tools{gap:2px}
@@ -823,18 +803,6 @@
   }
 
   #continueStudy{white-space:nowrap}
-  #searchDialog{width:min(570px,94%);border:1px solid var(--line);border-radius:20px;padding:20px;color:var(--text);background:var(--surface);max-height:94dvh;overscroll-behavior:contain}
-  #searchDialog::backdrop{background:#080f2e99;backdrop-filter:blur(5px)}
-  #searchDialog form{float:right}
-  #searchDialog h2{font-size:22px;margin:5px 0 15px}
-  #findQuestion{width:100%;padding:12px;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:11px;font:inherit}
-  #foundTotal{color:var(--muted);font-size:14px;margin:14px 0}
-  #foundList{max-height:54dvh;overflow:auto;overscroll-behavior:contain}
-  #foundList button{display:block;text-align:left;border:none;border-top:1px solid var(--line);background:none;color:var(--text);cursor:pointer;width:100%;font-weight:650;padding:12px;font-size:15px}
-  #foundList button:hover,#foundList button:focus-visible{background:var(--accent-soft)}
-  #foundList button:focus-visible{outline-offset:-3px}
-  #foundList button small{display:block;color:var(--accent);font-weight:800;margin-bottom:5px}
-  #foundList button span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .data-table{display:block;width:100%;margin:15px 0;font-size:clamp(11px,3.2vw,16px);background:var(--surface-2);border:1px solid var(--line);border-radius:10px}
   .data-table>span{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;padding:7px 0}
   .data-table>span+span{border-top:1px solid var(--line)}
@@ -1012,6 +980,182 @@
     #edition:not(:empty){flex-basis:100%}
     #labLink{padding-inline:6px}
     #labLink svg{width:14px}
+  }
+
+  /* Dialogs keep navigation in view while the reading area scrolls. */
+  html:has(dialog[open],.modal:not(.hidden)){overflow:hidden;overscroll-behavior:none}
+  .study-window{
+    --gutter:clamp(16px,3vw,28px);
+    padding:0;margin:auto;width:min(730px,96vw);max-width:none;max-height:calc(100dvh - 38px);
+    border:1px solid var(--line);border-radius:23px;background:var(--surface);color:var(--text);
+    overflow:hidden;box-shadow:0 22px 72px #001d2960;line-height:1.5;
+  }
+  .study-window[open]{display:flex;flex-direction:column;animation:openPanel .18s ease-out}
+  @keyframes openPanel{from{opacity:0;transform:translateY(8px) scale(.99)}}
+  .study-window::backdrop{background:#091f2b91;backdrop-filter:blur(6px)}
+  .window-top,.found-summary,.found-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none}
+  .window-top{padding:19px var(--gutter) 16px}
+  .window-top h2{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:900;letter-spacing:-.035em;margin:0}
+  .window-top h2 span{display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);width:40px;height:40px;border-radius:13px}
+  .window-top h2 svg{width:23px;height:23px}
+  .window-top form{margin:0}
+  .window-top .icon-btn{border:none;border-radius:50%;background:var(--surface-2)}
+  .window-top .icon-btn:hover{background:var(--line)}
+  .scroll-pane{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;min-height:0;overflow-wrap:anywhere}
+  .study-window button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .study-window select{font:inherit;min-width:0;max-width:100%;text-overflow:ellipsis;cursor:pointer;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--text);padding:9px 12px;font-weight:750}
+  .study-window option{background:var(--surface);color:var(--text)}
+  .study-window h3,.study-window p{margin:0}
+  .study-window h3{font-size:17px;font-weight:880;letter-spacing:-.018em}
+  .study-window p{font-size:15px;color:var(--muted);line-height:1.55}
+  .guide-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface-2);padding:4px;gap:3px;border-radius:13px;margin:0 var(--gutter);flex:none}
+  .guide-menu button{font-size:15px;font-weight:800;cursor:pointer;border:none;background:transparent;color:var(--muted);min-height:40px;border-radius:10px}
+  .guide-menu button:hover{color:var(--accent)}
+  .guide-menu [aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 5px #082d3521}
+  .guide-content{padding:3px var(--gutter) 22px}
+  .guide-row{display:flex;gap:15px;align-items:flex-start;padding:15px 0}
+  .guide-row+.guide-row,.key-row+.key-row{border-top:1px solid var(--line)}
+  .guide-row>span{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-top:3px;border-radius:12px;color:#2666aa;background:#e1f0ff}
+  .guide-row:nth-child(2)>span{color:#006857;background:#daf5eb}
+  .guide-row:nth-child(3)>span{color:#6645ad;background:#efeaff}
+  .guide-row:nth-child(4)>span{color:#9b5007;background:#ffedc5}
+  .guide-row p{margin-top:3px}
+  .guide-row b{color:var(--text);font-weight:750}
+  .guide-content .guide-tip{background:var(--accent-soft);border-radius:12px;padding:12px 15px;font-size:14px;color:var(--accent-2);margin-top:4px}
+  .key-row{padding:16px 0;font-weight:730;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .key-row span{display:flex;gap:5px}
+  .key-row kbd{background:var(--surface-2);padding:4px 9px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;font:inherit}
+  #notes{width:min(930px,96vw)}
+  .note-picker{display:flex;gap:9px;margin:0 var(--gutter);align-items:center;flex:none}
+  .note-picker button{flex:none;width:44px;height:44px;border-radius:12px}
+  .note-picker button:disabled{opacity:.42;cursor:default}
+  #chapterSelect{flex:1;color:var(--accent);background:var(--accent-soft);height:44px;border-color:transparent;font-weight:850}
+  .note-spread{display:grid;grid-auto-rows:max-content;align-content:start;grid-template-columns:1.14fr 1fr;gap:var(--gutter);align-items:start;padding:20px var(--gutter) var(--gutter);margin-top:3px}
+  .note-spread>*{min-width:0;min-height:max-content}
+  #noteBody{overflow-wrap:anywhere}
+  #noteBody section+section{margin-top:13px;border-top:1px solid var(--line);padding-top:13px}
+  #noteBody p{margin-top:6px}
+  .equation{font:700 17px/1.5 Cambria,Georgia,serif;color:var(--accent);margin-top:5px;white-space:pre-line;font-variant-numeric:tabular-nums}
+  .study-window sub,.study-window sup{line-height:0}
+  .example{border-radius:18px;overflow:hidden;color:white;padding:21px;background:linear-gradient(125deg,#07343b,#0e5356)}
+  .example h3{font-size:19px}
+  #example>span{display:inline-block;color:#173934;background:#dcf995;font-weight:900;font-size:13px;padding:3px 11px;border-radius:9px;margin-bottom:11px}
+  #example p{margin-top:10px;color:#dff2ef}
+  #example .equation{color:#dffa9b;padding:14px;background:#031e2b63;margin-top:16px;border-radius:12px;font-size:18px}
+  #lab svg{width:100%;max-height:195px;display:block;margin:7px auto}
+  .graph-key,.lab-controls{display:flex;align-items:center;gap:6px}
+  .graph-key{margin-top:6px;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:800}
+  .graph-key span{display:flex;align-items:center;gap:5px;color:#79fad4}
+  .graph-key span+span{color:#ffcc87}
+  .graph-key span::before{content:"";height:3px;width:12px;border-radius:3px;background:currentColor}
+  #lab output{display:block;text-align:center;line-height:1.45;font-size:16px;font-weight:850;font-variant-numeric:tabular-nums;margin:6px 0 14px}
+  #lab button{flex:1;background:#ffffff14;color:white;border:1px solid #ffffff24;min-height:41px;font-size:14px;padding:4px 2px;font-weight:800;cursor:pointer;border-radius:10px}
+  #lab button:hover{border-color:#9af3dd}
+  #lab button[aria-pressed=true]{background:#d9f989;color:#153a35}
+  #lab button:focus-visible{outline-color:white;outline-offset:2px}
+  #searchDialog{width:min(820px,96vw);height:min(720px,92dvh)}
+  .search-tools{padding:0 var(--gutter);display:grid;gap:11px;flex:none}
+  .query-box{display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:13px;color:var(--muted);padding:4px 8px 4px 15px;min-height:49px}
+  .query-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .query-box svg{flex:none}
+  #findQuestion{flex:1;min-width:0;color:var(--text);background:none;outline:0;border:0;font:inherit;font-weight:650;padding:6px 0}
+  #findQuestion::placeholder{color:var(--muted);font-weight:550}
+  #findQuestion::-webkit-search-cancel-button{display:none}
+  #emptyQuery{border:none;cursor:pointer;background:var(--surface-2);border-radius:50%;color:var(--muted);line-height:0;padding:7px}
+  .refine{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}
+  .refine select{font-size:14px;height:42px}
+  .found-summary{padding:0 var(--gutter);min-height:46px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .found-summary b{font-weight:800}
+  #resetFilters{color:var(--accent);font-weight:800;cursor:pointer;border:none;background:none;padding:9px 1px}
+  #resetFilters:hover{text-decoration:underline}
+  #foundList{flex:1;scroll-padding-block:5px}
+  #foundList button{display:flex;align-items:center;gap:20px;width:100%;padding:15px var(--gutter);text-align:left;border:0;background:none;cursor:pointer;color:var(--text)}
+  #foundList button+button{border-top:1px solid var(--line)}
+  #foundList button:hover,#foundList button:focus-visible{background:var(--surface-2)}
+  .result-copy{flex:1;min-width:0}
+  .origin{display:flex;flex-wrap:wrap;gap:4px 11px;align-items:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .origin b{font-weight:850;background:var(--accent-soft);padding:3px 9px;border-radius:7px;color:var(--accent)}
+  .origin small{font-weight:800;font-size:12px;color:var(--amber)}
+  .match-text mark{color:inherit;background:#ffe697;border-radius:3px}
+  [data-theme="dark"] .match-text mark{background:#846121;color:white}
+  .match-text{display:block;font-size:16px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+  .pick-result{flex:none;font-weight:850;font-size:14px;color:var(--accent)}
+  .pick-result span{display:inline-block;transition:transform .17s}
+  #foundList button:hover .pick-result span{transform:translateX(3px)}
+  .found-footer{border-top:1px solid var(--line);padding:14px var(--gutter);min-height:71px;font-size:14px;color:var(--muted)}
+  #studyMatches[hidden]{display:none}
+  .no-result{text-align:center;margin:30px auto;max-width:430px;padding:14px}
+  .no-result strong{font-size:18px}
+  .no-result p{margin-top:8px}
+  @media(min-width:761px) and (max-height:740px){
+    #noteBody section+section{margin-top:9px;padding-top:9px}
+    .note-spread{padding-block:12px 20px}
+  }
+  @media(max-width:760px){
+    .note-spread{grid-template-columns:minmax(0,1fr);gap:17px;padding-top:14px}
+    #lab{grid-row:1}
+    #noteBody p{font-size:14px}
+    #noteBody section+section{padding-top:10px;margin-top:10px}
+    .example{padding:16px}
+    #lab svg{max-height:155px}
+    .study-window{max-height:calc(100dvh - 20px);border-radius:18px}
+    .window-top{padding-block:13px}
+    .window-top h2{font-size:20px;gap:9px}
+    .window-top h2 span{width:35px;height:35px;border-radius:11px}
+    #chapterSelect{font-size:14px;padding:7px}
+    .note-picker{gap:6px}
+    .note-picker button{width:38px;height:42px}
+    .guide-menu button{font-size:13px;padding:3px 1px}
+    .guide-row{gap:10px;padding:13px 0}
+    .guide-row>span{width:32px;height:32px;border-radius:10px}
+    .guide-row h3{font-size:16px}
+    .guide-row p{font-size:14px}
+    .key-row{font-size:14px}
+    .key-row kbd{padding:4px 6px}
+    .refine{grid-template-columns:1fr 1fr;gap:6px}
+    .refine select{font-size:13px;padding:7px}
+    .pick-result{font-size:0}
+    .pick-result span{font-size:18px}
+    #foundList button{gap:9px;padding-block:13px}
+    .origin{font-size:12px;gap:4px 7px}
+    .match-text{font-size:15px}
+    .found-footer{padding-block:10px;min-height:62px;font-size:12px;gap:8px}
+    .found-footer button{padding:11px;font-size:13px}
+    .found-summary{min-height:39px;font-size:13px}
+    #searchDialog{height:min(750px,96dvh)}
+    .query-box{padding-left:9px;gap:6px}
+    .graph-key{font-size:12px;gap:4px 10px}
+    #lab button{font-size:13px}
+  }
+  @media(max-width:410px){
+    .study-window{--gutter:13px}
+    .guide-menu button{font-size:12px}
+    #chapterSelect{font-size:13px}
+    .graph-key span::before{width:8px}
+    #lab{padding:13px}
+    .graph-key{font-size:11px}
+    #lab button{font-size:12px}
+    #findQuestion::placeholder{font-size:13px}
+    .refine select{padding:6px 3px}
+  }
+  @media(max-height:530px){
+    .window-top{padding-block:7px}
+    .window-top h2{font-size:19px}
+    .found-summary{min-height:34px}
+    .search-tools{gap:6px}
+    .found-footer{padding-block:5px;min-height:46px}
+    .found-footer button{min-height:35px;padding-block:6px}
+    #searchDialog{height:97dvh}
+  }
+  @media(max-height:395px){
+    #searchDialog .window-top{position:absolute;right:8px;top:5px;padding:0}
+    #searchDialog .window-top h2{display:none}
+    #searchDialog .window-top .icon-btn{height:38px;width:38px}
+    .search-tools{padding-top:5px}
+    .query-box{margin-right:42px;min-height:38px;padding-block:0}
+    .refine select{height:34px;padding-block:3px}
+    .found-summary{min-height:30px}
+    #resetFilters{padding:3px}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -1206,21 +1350,48 @@
         </section>
       </div>
     </main>
-    <dialog id="help" aria-labelledby="helpTitle">
-      <form method="dialog"><button class="icon-btn" aria-label="Đóng hướng dẫn">×</button></form>
-      <h2 id="helpTitle">Cách làm bài</h2>
-      <p>Chọn <b>Theo chương</b> để ôn các câu đã gộp bản trùng. Chọn <b>Theo đề</b> để làm phần còn lại của từng đề PDF theo thứ tự gốc.</p>
-      <p>Mục <b>Vừa bổ sung</b> gồm các câu vận dụng được kiến thức trong bài giảng. Sau khi chấm, bạn có thể đọc cách giải và ghi chú các chỗ đã hiệu chỉnh. Quiz nhanh dừng ở câu có lời giải, các câu khác tự chuyển sau 5 giây.</p>
-      <p>Mở <b>Tiến độ</b> để xem hoạt động trong 7 ngày gần nhất, luyện câu sai hoặc câu đã lưu. Nếu một câu lặp trong cùng bài, chỉ cần làm đúng một lần để gỡ câu đó khỏi mục cần ôn.</p>
-      <p>Dùng <b>Nháp</b> để tính toán và ghi lại từng bước. Bạn có thể xem lại phần nháp khi nộp bài. Bài mới có nháp riêng.</p>
-      <p>Tiến độ tính mỗi câu đã từng làm đúng một lần khi nộp bài từ phiên bản này, kể cả khi câu lặp ở nhiều đề. Nút luyện trên đầu trang ưu tiên câu chưa từng làm đúng.</p>
-      <p>Mở <b>Sổ công thức</b> để ôn sáu chương và thử dịch chuyển cầu trong Chương 2. Sổ được ẩn khi thi thử.</p>
-      <p>Chương 6 về đo lường sản lượng quốc gia chưa có câu tương ứng trong PDF. Số câu ở mỗi đề thay đổi sau khi lọc theo bài giảng.</p>
-      <p>Điểm kỷ lục theo chương hoặc đề chỉ tính các bài mới làm trọn bộ, trong 50 lượt gần nhất. Thống kê chung vẫn gồm lịch sử cũ.</p>
-      <p>Mỗi câu có một đáp án đúng. Trộn câu hỏi để lấy ngẫu nhiên. Khi trộn đáp án, các lựa chọn nhắc đến nhau vẫn giữ thứ tự gốc.</p>
-      <p>Dùng biểu tượng đánh dấu để lưu câu cần ôn. Tiến độ được lưu trên trình duyệt này.</p>
-      <p><b>Phím tắt</b><br>A–D chọn đáp án, S lưu câu, ← và → chuyển câu, Enter kiểm tra hoặc tiếp tục.</p>
-      <small>Nguồn từ tài liệu “16 bộ đề trắc nghiệm Kinh tế vi mô có đáp án”. Một số câu xuất hiện trong nhiều đề.</small>
+    <dialog class="study-window" id="help" aria-labelledby="helpTitle">
+      <header class="window-top">
+        <h2 id="helpTitle"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6q-1.5.9-1.5 2.4m0 3h.01"/></svg></span>Cách làm bài</h2>
+        <form method="dialog"><button class="icon-btn" aria-label="Đóng cửa sổ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+      </header>
+      <div class="guide-menu" role="group" aria-label="Chủ đề hướng dẫn">
+        <button type="button" data-guide="0" aria-controls="guide0" aria-pressed="true">Bắt đầu</button>
+        <button type="button" data-guide="1" aria-controls="guide1" aria-pressed="false">Công cụ</button>
+        <button type="button" data-guide="2" aria-controls="guide2" aria-pressed="false">Ôn lại</button>
+        <button type="button" data-guide="3" aria-controls="guide3" aria-pressed="false">Phím tắt</button>
+      </div>
+      <div class="guide-content scroll-pane">
+        <section id="guide0" aria-label="Bắt đầu">
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><h3>Chọn nội dung</h3><p><b>Theo chương</b> gộp câu trùng. <b>Theo đề</b> giữ thứ tự và số câu trong PDF. <b>Vừa bổ sung</b> tập hợp các câu mới có lời giải.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg></span><div><h3>Luyện tập</h3><p>Chọn một đáp án rồi bấm <b>Kiểm tra</b>. Bạn tự quyết định khi nào sang câu tiếp.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.5 14a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M9 2h6m-3 0v3m6 3 2-2m-8 8 3-4"/></svg></span><div><h3>Thi thử</h3><p>Đổi đáp án đến khi nộp bài. Điểm và lời giải chỉ hiện sau khi nộp.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg></span><div><h3>Quiz nhanh</h3><p>Chấm ngay khi chọn và tự chuyển sau 5 giây. Bài dừng ở câu có lời giải hoặc đang mở nháp.</p></div></div>
+          <p class="guide-tip">Muốn ôn ngay? Nút <b>Luyện nhanh</b> trên trang chủ chọn tối đa 10 câu, ưu tiên câu bạn chưa từng làm đúng.</p>
+        </section>
+        <section id="guide1" aria-label="Công cụ" hidden>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></span><div><h3>Tìm câu hỏi</h3><p>Nhập <b>co gian</b> để tìm không dấu hoặc <b>Đề 1 câu 26</b> để tra theo PDF. Có thể lọc theo chương và trạng thái.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span><div><h3>Sổ công thức</h3><p>Đổi chương bằng hai mũi tên. Ở chương 2, thử tăng hoặc giảm cầu trên đồ thị. Sổ được ẩn khi thi thử.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg></span><div><h3>Nháp và máy tính</h3><p>Ghi từng bước giải cho mỗi câu. Máy tính thực hiện phép tính theo thứ tự nhập. Xem lại nháp sau khi nộp.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></span><div><h3>Tập trung</h3><p>Bấm biểu tượng khung ngắm để ẩn danh sách câu và đồng hồ. Thời gian vẫn được tính.</p></div></div>
+          <p class="guide-tip">Chương 6 có phần lý thuyết trong Sổ công thức. Bộ đề vi mô gốc chưa có câu thuộc chương này.</p>
+        </section>
+        <section id="guide2" aria-label="Ôn lại" hidden>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></span><div><h3>Câu đã lưu</h3><p>Bấm dấu trang khi đang làm bài hoặc <b>Lưu câu</b> ở phần kết quả. Vào <b>Tiến độ</b> để luyện lại.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></span><div><h3>Câu cần ôn</h3><p>Câu sai được gộp giữa các đề. Khi bạn trả lời đúng và nộp bài, câu đó tự rời danh sách cần ôn.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg></span><div><h3>Theo dõi tiến độ</h3><p>Mỗi câu từng làm đúng chỉ tính một lần. Biểu đồ 7 ngày và điểm cao nhất của bài làm trọn bộ dựa trên 50 lượt nộp gần nhất.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 13l5 5L20 6"/></svg></span><div><h3>Tiếp tục bài dở</h3><p>Chọn <b>Tiếp tục</b> trên trang chủ để quay lại đúng câu đang làm. Bắt đầu bài mới sẽ thay bài cũ và phần nháp.</p></div></div>
+          <p class="guide-tip">Tiến độ, câu đã lưu và nháp được lưu trên trình duyệt của thiết bị này.</p>
+        </section>
+        <section id="guide3" aria-label="Phím tắt" hidden>
+          <div class="key-row">Chọn đáp án<span><kbd>A</kbd><kbd> </kbd><kbd>B</kbd><kbd> </kbd><kbd>C</kbd><kbd> </kbd><kbd>D</kbd></span></div>
+          <div class="key-row">Kiểm tra hoặc tiếp tục<span><kbd>E</kbd><kbd>n</kbd><kbd>t</kbd><kbd>e</kbd><kbd>r</kbd></span></div>
+          <div class="key-row">Câu trước hoặc câu tiếp<span><kbd>←</kbd><kbd> </kbd><kbd>→</kbd></span></div>
+          <div class="key-row">Lưu hoặc bỏ lưu câu<span><kbd>S</kbd></span></div>
+          <div class="key-row">Đóng cửa sổ<span><kbd>E</kbd><kbd>s</kbd><kbd>c</kbd></span></div>
+          <p class="guide-tip">Phím tắt làm bài tạm ngưng khi bạn đang gõ trong nháp hoặc mở Sổ công thức.</p>
+        </section>
+      </div>
     </dialog>
   </section>
 
@@ -1365,29 +1536,64 @@
           <div id="statsBody"></div>
         </div>
 </dialog>
-<dialog id="searchDialog" aria-labelledby="searchTitle">
-  <form method="dialog"><button class="icon-btn" aria-label="Đóng tìm kiếm">×</button></form>
-  <h2 id="searchTitle">Tìm câu hỏi</h2>
-  <input type="search" id="findQuestion" aria-label="Từ khóa hoặc đề và số câu" placeholder="Ví dụ “co gian” hoặc “Đề 1 câu 26”" autocomplete="off">
-  <p id="foundTotal" role="status"></p>
-  <div id="foundList"></div>
+<dialog class="study-window" id="searchDialog" aria-labelledby="searchTitle">
+  <header class="window-top">
+    <h2 id="searchTitle"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></span>Tìm câu hỏi</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="Đóng cửa sổ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+  </header>
+  <div class="search-tools">
+    <div class="query-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>
+      <input id="findQuestion" type="search" placeholder="Nhập từ khóa hoặc Đề 1 câu 26" aria-label="Từ khóa hoặc vị trí trong đề" autocomplete="off" autofocus>
+      <button type="button" id="emptyQuery" aria-label="Xóa từ khóa" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="refine">
+      <select id="filterChapter" aria-label="Lọc theo chương"></select>
+      <select id="filterState" aria-label="Lọc theo trạng thái">
+        <option value="">Tất cả trạng thái</option>
+        <option value="pending">Cần ôn</option>
+        <option value="saved">Đã lưu</option>
+        <option value="unsolved">Chưa từng đúng</option>
+        <option value="new">Vừa bổ sung</option>
+      </select>
+    </div>
+  </div>
+  <div class="found-summary"><b id="foundTotal" role="status"></b><button id="resetFilters" type="button" hidden>Xóa bộ lọc</button></div>
+  <div id="foundList" class="scroll-pane" role="region" aria-label="Kết quả tìm kiếm"></div>
+  <footer class="found-footer">
+    <span id="searchTip">Chọn một câu để luyện riêng.</span>
+    <button type="button" class="btn btn-primary" id="studyMatches"></button>
+  </footer>
 </dialog>
-<dialog id="notes" aria-labelledby="notesTitle">
-  <form method="dialog"><button class="icon-btn" aria-label="Đóng sổ công thức">×</button></form>
-  <h2 id="notesTitle">Sổ công thức</h2>
-  <select id="chapterSelect" aria-label="Chọn chương"></select>
-  <div id="noteBody"></div>
-  <div id="lab" hidden>
-    <svg viewBox="0 0 280 152" role="img" aria-label="Đường cung màu xanh, đường cầu màu cam" fill="none">
-      <path stroke="#9fb4df" d="M22 6V134H266"/>
-      <path stroke="#5effd1" stroke-width="3" d="M22 122.5L246 30.5"/>
-      <path id="demand" stroke="#ffc474" stroke-width="3"/>
-      <path id="project" stroke="#c4d3fa" stroke-dasharray="4 3"/>
-      <g id="equilibrium"><circle r="5" fill="white"/><text x="11" y="4" fill="white">E</text></g>
-      <g fill="white" font-size="12"><text x="6" y="13">P</text><text x="261" y="148">Q</text><text x="249" y="31" fill="#5effd1">S</text></g>
-    </svg>
-    <output id="labResult" aria-live="polite"></output>
-    <div><button value="70">Cầu giảm</button><button value="90">Ban đầu</button><button value="110">Cầu tăng</button></div>
+<dialog class="study-window" id="notes" aria-labelledby="notesTitle">
+  <header class="window-top">
+    <h2 id="notesTitle"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span>Sổ công thức</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="Đóng cửa sổ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+  </header>
+  <div class="note-picker">
+    <button class="icon-btn" id="prevChapter" aria-label="Chương trước"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <select id="chapterSelect" aria-label="Chọn chương"></select>
+    <button class="icon-btn" id="nextChapter" aria-label="Chương tiếp"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="note-spread scroll-pane">
+    <div id="noteBody"></div>
+    <section class="example" id="example" aria-label="Ví dụ áp dụng"></section>
+    <section id="lab" class="example" hidden aria-label="Thử dịch chuyển đường cầu">
+      <h3>Dịch chuyển đường cầu</h3>
+      <div class="graph-key"><span>Cung P = 10 + Q</span><span id="demandLabel"></span></div>
+      <svg viewBox="0 0 300 168" role="img" aria-label="Giao điểm của đường cung xanh và đường cầu cam" fill="none">
+        <path d="M32 14H278M32 46H278M32 78H278M32 110H278M87 14V142M142 14V142M197 14V142M252 14V142" stroke="#ffffff16"/>
+        <path d="M32 8V142H284M28 14l4-6 4 6M278 138l6 4-6 4" stroke="#bbdcdd" stroke-width="1.5"/>
+        <path stroke="#6df3c9" stroke-width="3" stroke-linecap="round" d="M32 131L256 43"/>
+        <path id="demand" stroke="#ffc474" stroke-width="3" stroke-linecap="round"/>
+        <path id="project" stroke="#e0f1f2" stroke-dasharray="4 3"/>
+        <g id="equilibrium"><circle r="11" fill="#ffffff42"/><circle r="5" fill="white"/><text x="12" y="4" fill="white">E</text></g>
+        <g fill="white" font-size="13" font-weight="800"><text x="11" y="16">P</text><text x="284" y="159">Q</text>
+          <text id="axisP" x="23" text-anchor="end"></text><text id="axisQ" y="159" text-anchor="middle"></text>
+        </g>
+      </svg>
+      <output id="labResult" aria-live="polite"></output>
+      <div class="lab-controls"><button value="70">Cầu giảm</button><button value="90">Ban đầu</button><button value="110">Cầu tăng</button></div>
+    </section>
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -2616,25 +2822,78 @@ function renderAnalysis(s) {
 function normalizeSearch(s) {
   return s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("đ","d").replace(/[^a-z0-9]+/g," ").trim();
 }
-const searchable = QUESTIONS.filter(q => q.core).map(q => ({q, text:normalizeSearch(q.q)}));
-function searchBank() {
-  const query = normalizeSearch($("#findQuestion").value);
-  const direct = query.match(/^(?:de )?(\d{1,2}) (?:cau )?(\d{1,2})$/);
-  let matches;
-  if (direct) {
-    const set = Number(direct[1]), pos = Number(direct[2]);
-    const q = pos && pos <= 50 && byId.get((set-1)*50 + pos);
-    matches = q ? [q] : [];
-  } else {
-    const terms = query.split(" ");
-    matches = searchable.filter(entry => terms.every(t => entry.text.includes(t))).map(entry => entry.q);
+const searchable = QUESTIONS.map(q => ({q, text:normalizeSearch(q.q)}));
+let matches = [];
+$("#filterChapter").innerHTML = '<option value="">Tất cả chương</option>' +
+  CHAPTERS.slice(1,6).map((name,i) => `<option value="${i+1}">Chương ${i+1} · ${name}</option>`).join("");
+// Mark the phrase in rendered text so subscript, superscript and table markup stay intact.
+function highlightPhrase(container, phrase) {
+  if (!phrase) return;
+  const walk = document.createTreeWalker(container,NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    const plain = node.data.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("đ","d");
+    const offset = plain.indexOf(phrase);
+    if (offset === -1) continue;
+    const mark = document.createElement("mark");
+    const hit = node.splitText(offset);
+    hit.splitText(phrase.length);
+    hit.replaceWith(mark);
+    mark.append(hit);
   }
-  $("#foundTotal").textContent = matches.length ? `${matches.length} câu · Chọn một câu để luyện` :
-    "Không thấy câu trong phạm vi ôn. Thử từ khóa khác hoặc kiểm tra số đề, số câu.";
-  $("#foundList").innerHTML = matches.map(q => `<button type="button" data-found="${q.id}">
-    <small>Chương ${q.ch} · ${sourceLabel(q.id)}${q.edit ? " · Đã hiệu chỉnh" : ""}</small>
-    <span>${fmt(q.q)}</span></button>`).join("");
-  $("#foundList").scrollTop = 0;
+}
+function searchBank() {
+  const raw = $("#findQuestion").value;
+  const query = normalizeSearch(raw);
+  const chapter = Number($("#filterChapter").value);
+  const filter = $("#filterState").value;
+  const learned = readProgress(), pending = reviewQueue();
+  const saved = new Set(Object.keys(loadBookmarks()).map(Number));
+  const savedTopics = new Set([...saved].map(id => byId.get(id)?.ref || id));
+  // A paper reference addresses an original occurrence. General searches group repeated items.
+  const direct = query.match(/^(?:de\s*)?(\d{1,2})\s*(?:cau\s*| )(\d{1,2})$/);
+  const paper = query.match(/^de\s*(\d{1,2})(?: (.*))?$/);
+  const terms = (direct ? "" : paper ? paper[2] || "" : query).split(" ").filter(Boolean);
+  const byPaper = direct || paper;
+  const results = [], partial = [];
+  const fullText = terms.join(" ");
+  for (const {q,text} of searchable) {
+    if (byPaper) {
+      if (sourceSet(q.id) !== Number(byPaper[1])) continue;
+      if (direct && (q.id - 1) % SOURCE_SIZE + 1 !== Number(direct[2])) continue;
+    } else if (filter === "saved" ? !saved.has(q.id) : !q.core) continue;
+    if (chapter && q.ch !== chapter) continue;
+    const id = q.ref || q.id;
+    if (filter === "saved" && !saved.has(q.id)) continue;
+    if (filter === "pending" && !pending.has(id)) continue;
+    if (filter === "unsolved" && learned.has(id)) continue;
+    if (filter === "new" && !q.lesson) continue;
+    if (text.includes(fullText)) results.push(q);
+    else if (terms.every(t => text.includes(t))) partial.push(q);
+  }
+  matches = results.concat(partial);
+  $("#emptyQuery").hidden = !raw;
+  $("#resetFilters").hidden = !(raw || chapter || filter);
+  $("#foundTotal").textContent = `${matches.length} câu${byPaper ? " trong Đề " + Number(byPaper[1]) : ""}`;
+  const list = $("#foundList");
+  list.innerHTML = matches.length ? matches.map(q => {
+    const id = q.ref || q.id;
+    const flags = [pending.has(id) && "Cần ôn", (byPaper ? saved.has(q.id) : savedTopics.has(id)) && "Đã lưu", q.edit && "Đã hiệu chỉnh"].filter(Boolean);
+    return `<button data-found="${q.id}" type="button">
+      <span class="result-copy"><span class="origin"><b>Chương ${q.ch}</b>${sourceLabel(q.id)}${flags.map(f=>`<small>${f}</small>`).join("")}</span>
+      <span class="match-text">${promptHtml(q)}</span></span>
+      <span class="pick-result">Luyện <span aria-hidden="true">→</span></span></button>`;
+  }).join("") : `<div class="no-result"><strong>Không tìm thấy câu phù hợp</strong>
+    <p>${byPaper ? "Kiểm tra số đề và câu trong PDF. Một số câu đã được lược bỏ khi lọc theo bài giảng." : "Thử từ khóa ngắn hơn hoặc xóa bộ lọc để tìm trong tất cả các chương."}</p></div>`;
+  if (terms.length) {
+    for (const prompt of list.querySelectorAll(".match-text")) highlightPhrase(prompt,fullText);
+  }
+  list.scrollTop = 0;
+  $("#studyMatches").hidden = !matches.length;
+  $("#studyMatches").textContent = `Luyện ${Math.min(10,matches.length)} câu →`;
+  $("#searchTip").textContent = !matches.length ? "Ví dụ “co gian” hoặc “Đề 1 câu 26”" :
+    matches.length > 10 ? "Luyện từng câu hoặc chọn ngẫu nhiên 10 câu." : "Luyện từng câu hoặc toàn bộ kết quả.";
 }
 $("#findBtn").onclick = () => {
   searchBank();
@@ -2642,6 +2901,16 @@ $("#findBtn").onclick = () => {
   $("#findQuestion").focus();
 };
 $("#findQuestion").oninput = searchBank;
+$("#filterChapter").onchange = $("#filterState").onchange = searchBank;
+$("#emptyQuery").onclick = () => {
+  $("#findQuestion").value = "";
+  searchBank();
+  $("#findQuestion").focus();
+};
+$("#resetFilters").onclick = () => {
+  $("#filterChapter").value = $("#filterState").value = "";
+  $("#emptyQuery").click();
+};
 $("#foundList").onclick = e => {
   const btn = e.target.closest("[data-found]");
   if (!btn) return;
@@ -2649,6 +2918,13 @@ $("#foundList").onclick = e => {
   $("#searchDialog").close();
   startPractice([id],{scope:"s"+sourceSet(id)});
 };
+$("#studyMatches").onclick = () => {
+  const ids = matches.map(q => q.id);
+  if (ids.length > 10) shuffle(ids);
+  $("#searchDialog").close();
+  startPractice(ids.slice(0,10),{scope:"c0",label:"Luyện theo tìm kiếm"});
+};
+
 
 function promptHtml(q) {
   return fmt(q.q).replace(/Q: ([0-9 ]+) TC: ([0-9 ]+)$/, (_, quantities, costs) => {
@@ -2882,53 +3158,134 @@ function renderBreakdown() {
     wrap.append(row);
   }
 }
+// Each entry pairs a rule with its interpretation and a worked example.
 const NOTES = [
-  [],
-  ["Chi phí cơ hội", "Giá trị của phương án tốt nhất phải bỏ qua khi lựa chọn. Nếu tăng 2 đơn vị X phải giảm 6 đơn vị Y thì mỗi X tốn 3 Y.",
-   "Giới hạn khả năng sản xuất", "Trên đường PPF là các điểm hiệu quả. Bên trong còn nguồn lực chưa dùng hết hoặc dùng chưa hiệu quả. Bên ngoài vượt khả năng hiện tại.",
-   "Thực chứng và chuẩn tắc", "Nhận định thực chứng có thể kiểm chứng bằng dữ liệu. Nhận định chuẩn tắc nêu điều nên làm."],
-  ["Cân bằng thị trường", "Cho Qᴅ = Qₛ, giải giá P rồi thế lại để tìm lượng Q. Để tính cầu thị trường, cộng các lượng cầu cá nhân tại cùng một giá.",
-   "Thặng dư", "CS là diện tích dưới đường cầu và trên mức giá. PS là diện tích trên đường cung và dưới mức giá. Với tam giác, lấy đáy nhân chiều cao rồi chia hai.",
-   "Dịch chuyển đường cầu", "Thử thay đổi cầu trên đồ thị. Giữ đường cung P = 10 + Q cố định và xem giá cùng lượng cân bằng thay đổi."],
-  ["Co giãn theo giá", "Eᴅ = (ΔQ/ΔP) × P/Q. Nếu P = aQ + b thì ΔQ/ΔP = 1/a. Với co giãn khoảng, thay P và Q bằng giá trị trung bình ở hai đầu.",
-   "Doanh thu TR = P × Q", "Khi tăng giá, TR tăng nếu |Eᴅ| < 1 và giảm nếu |Eᴅ| > 1. Trên đường cầu thẳng, TR lớn nhất khi |Eᴅ| = 1.",
-   "Thu nhập và hàng liên quan", "Eᵢ = %ΔQ / %ΔI. Giá trị âm cho biết hàng cấp thấp. Co giãn chéo = %ΔQₓ / %ΔPᵧ, dương với hàng thay thế và âm với hàng bổ sung.",
-   "Thuế đơn vị", "Giá người mua trả trừ giá người bán nhận bằng thuế mỗi đơn vị. Bên ít co giãn hơn thường gánh phần thuế lớn hơn."],
-  ["Sản xuất", "APₗ = Q/L và MPₗ = ΔQ/ΔL. Tại nghiệm tối ưu bên trong, MPₗ/Pₗ = MPₖ/Pₖ với ngân sách C = PₗL + PₖK.",
-   "Chi phí", "TC = FC + VC. AC = TC/Q = AFC + AVC. MC = ΔTC/ΔQ. Khi MC < AC thì AC đang giảm. Khi MC > AC thì AC đang tăng.",
-   "Lựa chọn tiêu dùng", "Đường ngân sách PₓX + PᵧY = I. Nếu điểm tối ưu là tiếp điểm, MUₓ/Pₓ = MUᵧ/Pᵧ. Với hàng thay thế hoàn toàn, so lợi ích trên một đồng chi cho từng hàng."],
-  ["Tối đa hóa lợi nhuận", "π = TR − TC = (P − AC) × Q. Tìm nơi MR = MC và MC cắt MR từ dưới lên, kiểm tra cả khả năng ngừng sản xuất.",
-   "Cạnh tranh hoàn toàn", "P = MR. Trong ngắn hạn, hòa vốn ở min AC và đóng cửa nếu P < min AVC. Dài hạn, tự do gia nhập đưa lợi nhuận kinh tế về 0.",
-   "Độc quyền", "Với P = a − bQ, ta có MR = a − 2bQ. Dùng MR = MC để tìm Q tối đa hóa lợi nhuận rồi thế vào cầu để lấy P. Tối đa hóa doanh thu dùng MR = 0."],
-  ["GDP theo chi tiêu", "GDP = C + I + G + (X − M). C là tiêu dùng, I là đầu tư, G là mua sắm của chính phủ, X và M là xuất khẩu và nhập khẩu.",
-   "Từ GDP đến GNP", "GNP = GDP + thu nhập yếu tố ròng từ nước ngoài. Trừ khấu hao khỏi GNP để có sản phẩm quốc dân ròng NNP.",
-   "GDP thực và giá cả", "Chỉ số điều chỉnh GDP = GDP danh nghĩa / GDP thực × 100. Lạm phát theo CPI = (CPI kỳ này / CPI kỳ trước − 1) × 100%."]
+  null,
+  {
+    rules: [
+      ["Chi phí cơ hội", "OC{_X} = |ΔY / ΔX|", "Nếu X và Y là hai lựa chọn duy nhất, chi phí cơ hội của một X là số đơn vị Y phải từ bỏ để có thêm một X."],
+      ["Giới hạn sản xuất (PPF)", "", "Điểm trên đường PPF thể hiện sản xuất hiệu quả. Điểm nằm trong cho thấy nguồn lực chưa được dùng hiệu quả. Điểm bên ngoài vượt khả năng hiện tại."],
+      ["Thực chứng và chuẩn tắc", "", "Nhận định thực chứng có thể kiểm tra bằng dữ liệu. Nhận định chuẩn tắc nêu điều nên làm."]
+    ],
+    example: ["Đánh đổi nguồn lực", "Một xưởng phải giảm 6 bàn để làm thêm 2 tủ. Chi phí cơ hội của một tủ là bao nhiêu?", "6 / 2 = 3 bàn", "Chia lượng bàn phải bỏ qua cho số tủ làm thêm. Đơn vị của kết quả là bàn trên mỗi tủ."]
+  },
+  {
+    rules: [
+      ["Cân bằng thị trường", "Q{_D} = Q{_S}", "Cho lượng cầu bằng lượng cung để tìm giá P. Thế P vào một trong hai hàm để tìm lượng Q."],
+      ["Cầu thị trường", "Q{_D}(P) = Q{_1}(P) + Q{_2}(P) + …", "Cộng lượng mua của các khách hàng tại cùng một mức giá."],
+      ["Thặng dư", "", "Thặng dư tiêu dùng (CS) nằm dưới đường cầu và trên mức giá. Thặng dư sản xuất (PS) nằm trên đường cung và dưới mức giá. Với tam giác, lấy đáy nhân chiều cao rồi chia hai."]
+    ]
+  },
+  {
+    rules: [
+      ["Co giãn theo giá", "E{_D} = (ΔQ / ΔP) × P / Q", "Nếu P = aQ + b thì ΔQ / ΔP = 1/a. Với co giãn khoảng, dùng giá và lượng trung bình ở hai đầu."],
+      ["Doanh thu", "TR = P × Q", "Khi giá tăng, TR tăng nếu |E{_D}| < 1 và giảm nếu |E{_D}| > 1. Trên đường cầu thẳng, TR lớn nhất khi |E{_D}| = 1."],
+      ["Thu nhập và co giãn chéo", "E{_I} = %ΔQ / %ΔI  ·  E{_XY} = %ΔQ{_X} / %ΔP{_Y}", "E{_I} âm với hàng cấp thấp. E{_XY} dương với hàng thay thế, âm với hàng bổ sung."],
+      ["Thuế đơn vị", "t = P{_mua} − P{_bán}", "Bên ít co giãn hơn thường gánh phần thuế lớn hơn."]
+    ],
+    example: ["Giá tăng, doanh thu đổi thế nào?", "Cầu là Q = 100 − 2P. Tính độ co giãn tại P = 30.", "Q = 100 − 2 × 30 = 40\nE{_D} = −2 × 30 / 40 = −1,5", "Vì |E{_D}| > 1, nếu giá tăng nhẹ tại điểm này thì doanh thu giảm."]
+  },
+  {
+    rules: [
+      ["Năng suất lao động", "AP{_L} = Q / L  ·  MP{_L} = ΔQ / ΔL", "Tại tiếp điểm tối ưu, MP{_L} / P{_L} = MP{_K} / P{_K} và C = P{_L}L + P{_K}K."],
+      ["Chi phí sản xuất", "TC = FC + VC  ·  AC = TC / Q\nAC = AFC + AVC  ·  MC = ΔTC / ΔQ", "Khi MC < AC thì AC giảm. Khi MC > AC thì AC tăng."],
+      ["Lựa chọn tiêu dùng", "P{_X}X + P{_Y}Y = I", "Tại tiếp điểm tối ưu, MU{_X} / P{_X} = MU{_Y} / P{_Y}. Với hàng thay thế hoàn toàn, so sánh lợi ích trên mỗi đồng chi tiêu."]
+    ],
+    example: ["Tách chi phí cố định", "Sản xuất 20 sản phẩm tốn 500. Chi phí cố định là 100. Tính AC và AVC.", "AC = 500 / 20 = 25\nAVC = (500 − 100) / 20 = 20", "Chênh lệch 5 chính là chi phí cố định bình quân AFC."]
+  },
+  {
+    rules: [
+      ["Tối đa hóa lợi nhuận", "π = TR − TC = (P − AC) × Q", "Tìm điểm MR = MC với MC cắt MR từ dưới lên. Kiểm tra thêm khả năng ngừng sản xuất."],
+      ["Cạnh tranh hoàn toàn", "P = MR", "Ngắn hạn, hòa vốn ở min AC và đóng cửa nếu P < min AVC. Dài hạn, tự do gia nhập đưa lợi nhuận kinh tế về 0."],
+      ["Độc quyền", "P = a − bQ  ⇒  MR = a − 2bQ", "Giải MR = MC để tìm Q, rồi thế vào cầu để tìm giá. Nếu tối đa hóa doanh thu, dùng MR = 0."]
+    ],
+    example: ["Chọn sản lượng độc quyền", "Hãng có cầu P = 100 − 2Q và MC = 20. Tìm giá và sản lượng tối đa hóa lợi nhuận khi hãng hoạt động.", "100 − 4Q = 20  ⇒  Q = 20\nP = 100 − 2 × 20 = 60", "Giá bán được đọc từ đường cầu tại sản lượng vừa tìm."]
+  },
+  {
+    rules: [
+      ["GDP theo chi tiêu", "GDP = C + I + G + (X − M)", "C là tiêu dùng, I là đầu tư, G là mua sắm của chính phủ. X và M lần lượt là xuất khẩu và nhập khẩu."],
+      ["Từ GDP đến GNP", "GNP = GDP + thu nhập yếu tố ròng từ nước ngoài", "Trừ khấu hao khỏi GNP để có sản phẩm quốc dân ròng NNP."],
+      ["GDP thực và giá cả", "Chỉ số điều chỉnh GDP = GDP danh nghĩa / GDP thực × 100", "Lạm phát theo CPI = (CPI kỳ này / CPI kỳ trước − 1) × 100%."]
+    ],
+    example: ["Tính GDP", "Cho C = 500, I = 250, G = 60, X = 200 và M = 150. Các số liệu tính bằng tỷ đồng.", "X − M = 50\nGDP = 500 + 250 + 60 + 50\n= 860 tỷ đồng", "Nhập khẩu được trừ để loại giá trị sản xuất ở nước ngoài đã tính trong chi tiêu."]
+  }
 ];
 function openNotes(ch) {
   stopCountdown();
   $("#chapterSelect").value = String(ch);
-  const note = NOTES[ch];
-  $("#noteBody").innerHTML = note.map((line,i) => i % 2 ? `<p>${esc(line)}</p>` : `<h3>${esc(line)}</h3>`).join("");
-  $("#lab").hidden = ch !== 2;
+  $("#prevChapter").disabled = ch === 1;
+  $("#nextChapter").disabled = ch === NOTES.length - 1;
+  const {rules,example} = NOTES[ch];
+  $("#noteBody").innerHTML = rules.map(([name,formula,body]) =>
+    `<section><h3>${name}</h3>${formula ? `<div class="equation">${fmt(formula)}</div>` : ""}<p>${fmt(body)}</p></section>`
+  ).join("");
+  $("#lab").hidden = !!example;
+  $("#example").hidden = !example;
+  if (example) {
+    const [title,question,math,meaning] = example;
+    $("#example").innerHTML = `<span>Ví dụ</span><h3>${title}</h3><p>${question}</p>
+      <div class="equation">${fmt(math)}</div><p>${fmt(meaning)}</p>`;
+  }
   if (!$("#notes").open) $("#notes").showModal();
-  $("#notes").scrollTop = 0;
+  $(".note-spread").scrollTop = 0;
 }
-$("#chapterSelect").innerHTML = CHAPTERS.slice(1).map((s,i) => `<option value="${i+1}">${i+1}. ${s}</option>`).join("");
+const smallChapterNames = ["Cơ bản", "Cung và cầu", "Độ co giãn", "Chi phí", "Thị trường", "GDP và GNP"];
+const narrowWindow = matchMedia("(max-width: 550px)");
+function labelChapters() {
+  const select = $("#chapterSelect");
+  const current = select.value;
+  select.innerHTML = CHAPTERS.slice(1).map((s,i) =>
+    `<option value="${i+1}">${i+1}. ${narrowWindow.matches ? smallChapterNames[i] : s}</option>`
+  ).join("");
+  if (current) select.value = current;
+  [...$("#filterChapter").options].slice(1).forEach((item,i) => {
+    item.textContent = narrowWindow.matches ? `Chương ${i+1}` : `Chương ${i+1} · ${CHAPTERS[i+1]}`;
+  });
+}
+labelChapters();
+narrowWindow.addEventListener("change",labelChapters);
 $("#chapterSelect").onchange = e => openNotes(Number(e.target.value));
+$("#prevChapter").onclick = () => openNotes(Number($("#chapterSelect").value)-1);
+$("#nextChapter").onclick = () => openNotes(Number($("#chapterSelect").value)+1);
 $("#notesBtn").onclick = () => openNotes(Number(scope.slice(1)) && scope[0] !== "s" ? Number(scope.slice(1)) : 2);
 $("#questionNotes").onclick = () => openNotes(currentQ().ch);
 $("#labLink").onclick = () => openNotes(2);
 function market(d) {
-  // P = 10 + Q and P = d − Q. Origin (22,134), scales 2.8 and 1.15.
-  const q = (d - 10) / 2, p = q + 10, x = 22 + q * 2.8, y = 134 - p * 1.15;
-  $("#demand").setAttribute("d",`M22 ${134-d*1.15} l${Math.min(d,80)*2.8} ${Math.min(d,80)*1.15}`);
+  // Supply P = 10 + Q, demand P = d − Q. Origin (32,142), scales 2.8 and 1.1.
+  const q = (d-10)/2, p = q+10, x = 32+2.8*q, y = 142-1.1*p;
+  const end = Math.min(80,d);
+  $("#demand").setAttribute("d",`M32 ${142-d*1.1} l${end*2.8} ${end*1.1}`);
   $("#equilibrium").setAttribute("transform",`translate(${x},${y})`);
-  $("#project").setAttribute("d",`M22 ${y}H${x}V134`);
-  $("#labResult").textContent = `Cầu P = ${d} − Q  ·  Cân bằng P = ${p}, Q = ${q}`;
+  $("#project").setAttribute("d",`M32 ${y}H${x}V142`);
+  $("#axisP").setAttribute("y",y+4);
+  $("#axisP").textContent = p;
+  $("#axisQ").setAttribute("x",x);
+  $("#axisQ").textContent = q;
+  $("#demandLabel").textContent = `Cầu P = ${d} − Q`;
+  $("#labResult").textContent = `Cân bằng P = ${p}, Q = ${q}`;
   $$("#lab button").forEach(b => b.setAttribute("aria-pressed",Number(b.value) === d));
 }
 $$("#lab button").forEach(b => b.onclick = () => market(Number(b.value)));
 market(90);
+
+$(".guide-menu").onclick = e => {
+  const btn = e.target.closest("[data-guide]");
+  if (!btn) return;
+  for (const item of $$("[data-guide]")) {
+    item.setAttribute("aria-pressed",item === btn);
+    document.getElementById(item.getAttribute("aria-controls")).hidden = item !== btn;
+  }
+  $(".guide-content").scrollTop = 0;
+};
+for (const dialog of $$(".study-window")) {
+  let outside = false;
+  const hitBackdrop = e => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  dialog.onpointerdown = e => { outside = hitBackdrop(e); };
+  dialog.onclick = e => { if (outside && e.target === dialog && hitBackdrop(e)) dialog.close(); };
+}
 
 
 /* ---------- Theme ---------- */
@@ -3824,7 +4181,10 @@ document.addEventListener("visibilitychange", () => {
 });
 
 (function initCounts() {
-  $("#helpBtn").addEventListener("click", () => $("#help").showModal());
+  $("#helpBtn").onclick = () => {
+    $("#help").showModal();
+    $(".guide-content").scrollTop = 0;
+  };
   selectMode(selectedMode);
   renderPicker();
   refreshCountLimits();

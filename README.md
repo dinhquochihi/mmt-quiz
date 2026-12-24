@@ -7,7 +7,7 @@
 - **Theo chương** gồm 178 câu sau khi gộp các bản lặp giữa các đề.
 - **Theo đề** giữ 754 trong số 800 lượt câu của 16 đề gốc. Mỗi đề còn 43–49 câu. Số đề và số câu luôn theo PDF.
 - **Vừa bổ sung** gồm 46 câu ôn mới với lời giải, tương ứng 196 lượt được đưa lại vào các đề. Các bản lặp đã có câu tương đương từ trước chỉ được đưa lại trong phần theo đề.
-- **Tìm câu hỏi** nhận từ khóa có dấu hoặc không dấu, hoặc vị trí như “Đề 1 câu 26”. Chọn một kết quả để luyện câu đó.
+- **Tìm câu hỏi** nhận từ khóa có dấu hoặc không dấu, hoặc vị trí như “Đề 1 câu 26”. Có thể lọc theo chương và trạng thái, luyện một câu hoặc lấy tối đa 10 câu từ danh sách kết quả. Nhập “Đề 1” để xem các câu được giữ lại trong đề đầu tiên.
 
 | Chương | Câu ôn tập | Lượt câu trong 16 đề |
 | --- | ---: | ---: |
@@ -30,7 +30,8 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 - **Ôn câu sai** gộp các phiên bản trùng giữa các đề. Nộp bài có câu trả lời đúng sẽ gỡ câu tương ứng khỏi danh sách. Câu bỏ trống giữ nguyên trạng thái. Nếu có nhiều phiên bản trong cùng bài, một lần đúng là đủ. Với lịch sử trước bản cập nhật, danh sách ban đầu lấy các câu đã sai và chưa ghi nhận lần đúng nào.
 - **Nháp** có máy tính bốn phép tính theo thứ tự nhập. Chèn kết quả vào ghi chú riêng của từng câu. Nháp được lưu theo bài khi tải lại trang và có thể đọc khi xem kết quả. Bắt đầu bài mới sẽ thay thế bản nháp trước.
 - **Chế độ tập trung** ẩn đồng hồ, danh sách câu và gợi ý phím. Thời gian vẫn được tính. Bật hoặc tắt bằng nút hình khung ngắm trên thanh công cụ.
-- **Sổ công thức** tóm tắt sáu chương. Chương 2 có đồ thị cung cầu tương tác. Chương 6 chỉ có nội dung ôn lý thuyết do PDF chưa có câu tương ứng.
+- **Sổ công thức** tóm tắt sáu chương. Chương 2 có đồ thị cung cầu tương tác. Các chương khác có ví dụ minh họa riêng để áp dụng công thức. Ví dụ trong sổ không tính vào ngân hàng câu hỏi.
+- **Hướng dẫn** chia thành bốn mục Bắt đầu, Công cụ, Ôn lại và Phím tắt. Có thể nhấn Esc hoặc bấm ngoài cửa sổ để đóng.
 - **Luyện tập** cho phép kiểm tra từng câu. **Quiz nhanh** chấm ngay và dừng ở câu có lời giải hoặc khi đang mở nháp. **Thi thử** ẩn sổ công thức và chỉ chấm sau khi nộp.
 - Khi nộp bài, ứng dụng cập nhật số câu từng làm đúng từ phiên bản này. Các câu tương đương chỉ tính một lần. Nút luyện nhanh trên trang chủ ưu tiên câu chưa từng làm đúng.
 - Sau khi nộp có thể lưu câu để ôn sau hoặc luyện lại riêng các câu sai và bỏ trống của từng chương. Điểm kỷ lục theo chương hoặc đề tính trên những bài làm trọn bộ trong 50 lượt gần nhất.
