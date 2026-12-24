@@ -36,6 +36,15 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 - Kết quả hiển thị tỉ lệ đúng và điểm quy đổi theo thang 10. Mỗi lượt câu có trọng số bằng nhau, câu trống vẫn nằm trong tổng số câu. Bấm số câu đúng, sai hoặc bỏ trống để xem nhóm tương ứng. Có thể lọc tiếp theo chương và mở hoặc thu gọn lời giải.
 - **Thử lại** ở từng câu che đáp án cũ và cho tự kiểm tra ngay tại chỗ. Thao tác này giữ nguyên bài đã nộp, lịch sử và danh sách cần ôn. Dùng **Làm lại** hoặc **Ôn** theo chương để bắt đầu bài mới được chấm và lưu khi nộp.
 
+## Thẻ nhớ
+
+- Từ trang chủ, chọn phạm vi ôn rồi bấm **Thẻ nhớ**. Danh sách ở đầu màn hình cho phép đổi bộ, mở các câu đã lưu, các câu cần ôn hoặc quay lại một bộ đang ôn dở.
+- Sau khi nộp bài, **Ôn thẻ** ưu tiên các câu đang lọc, tiếp đến là câu sai và bỏ trống. Có thể chọn cả bài hoặc câu đã lưu trong bài.
+- Chọn một phương án để đối chiếu hoặc tự nhẩm rồi bấm **Lật thẻ**. Phần cách giải hiện với những câu có sẵn lời giải. Bài dài có mục **Xem lại đề bài** ở mặt sau.
+- Chọn **Ôn lại** để đưa thẻ trở lại sau tối đa ba thẻ khác. Chọn **Đã nhớ** để cất thẻ khỏi lượt ôn hiện tại. **Hoàn tác** phục hồi một lần đánh dấu gần nhất, kể cả khi vừa hết thẻ.
+- Trên máy tính, dùng A–D để chọn, phím cách để lật, ← để ôn lại và → để đánh dấu đã nhớ. Trên màn hình cảm ứng có thể vuốt trái hoặc phải sau khi lật.
+- Trình duyệt lưu tối đa tám bộ đang ôn dở sau khi đánh dấu thẻ. Khi danh sách câu của bộ thay đổi, lượt ôn của bộ đó bắt đầu lại. Đánh dấu nhớ do người học tự đánh giá, tách biệt với điểm thi, tiến độ làm đúng và danh sách câu sai. Xóa thống kê cũng xóa lượt ôn thẻ đang lưu.
+
 ## Cách ôn
 
 - **Tiến độ** hiển thị số câu đã làm đúng theo chương và biểu đồ 7 ngày qua, tính trên 50 bài nộp gần nhất. Chọn một chương để luyện các câu sai còn lại hoặc ôn toàn chương.

@@ -1531,12 +1531,188 @@
     #topicName svg{display:none}
   }
 
+  .sky-ride{position:absolute;left:39%;top:7%;height:54%;pointer-events:none}
+  .sky-ride g{animation:drifting 8s ease-in-out infinite alternate}
+  .sky-ride .distant{animation-delay:-5s}
+  @media(max-width:1050px){.sky-ride{display:none}}
+  /* Entry points and full-screen study deck */
+  .report-actions,#homeCards,#resultCards,#flight button,#deckTitle,.deck-nav,.deck-control,.card-meta{display:flex;align-items:center;gap:9px}
+  #homeCards,#resultCards{border:1px solid #ffffff59;background:#ffffff13;color:white;font-weight:850;gap:7px;cursor:pointer}
+  #homeCards{background:#093b48df;backdrop-filter:blur(8px)}
+  #homeCards:hover,#resultCards:hover{background:#165c67}
+  #homeCards svg{color:#dcfa88}
+  #flight #cardBody:focus-visible{outline:2px inset var(--accent)}
+  #cardBody details{margin-top:15px;white-space:pre-line;font-weight:650}
+  #cardBody summary{cursor:pointer;color:var(--accent);padding:8px 0;font-weight:850}
+  .card-question{font-size:16px;line-height:1.5;margin:4px 0}
+  .answer-side #cardBody>.flash-answer:first-child{margin-top:0}
+  .answer-side #cardPrompt{outline:0}
+  #cardKeys kbd{padding:2px 5px;border-radius:5px}
+  #cardPaper:not(.answer-side) #cardBody{scroll-padding:10px}
+  #resultCards{padding:8px 13px;border-radius:12px;font-size:14px;min-height:40px}
+  #flight{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:#063449;color:var(--text);border:none;border-radius:0;margin:0;padding:0;overflow:hidden;overscroll-behavior:none}
+  #flight::backdrop{background:#062635}
+  #flight [hidden]{display:none!important}
+  #flight button{border:none;background:none;cursor:pointer;justify-content:center;font-weight:850;color:inherit;transition:background .16s,transform .16s}
+  #flight button:not(:disabled):active{transform:scale(.98)}
+  #flight button:focus-visible,#flight select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  #flight :is(.deck-nav,.deck-control) :focus-visible{outline:3px solid #e0ffa6}
+  .flight-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .float-near{animation:drifting 8s ease-in-out infinite alternate}
+  .float-far{animation:drifting 10s ease-in-out -5s infinite alternate-reverse}
+  .sky-dust{animation:twinkle 3s ease-in-out infinite alternate}
+  @keyframes drifting{to{transform:translate(9px,-20px)}}
+  @keyframes twinkle{to{opacity:.38}}
+  [data-theme=dark] .flight-sky{filter:brightness(.64) hue-rotate(14deg)}
+  [data-theme=dark] #air stop:nth-child(3){stop-color:#566db5}
+  [data-theme=dark] #air stop:nth-child(4){stop-color:#e39581}
+  .deck-page{height:100%;display:flex;flex-direction:column;align-items:center;position:relative;color:white;background:linear-gradient(#03283c77,transparent 45%)}
+  .deck-nav{width:min(1220px,100%);padding:18px 28px;justify-content:space-between;position:relative}
+  #deckTitle{margin:0;position:absolute;left:50%;transform:translateX(-50%);font-size:21px;font-weight:950;letter-spacing:-.025em}
+  #deckTitle svg{width:25px;height:25px;color:#e1fa82}
+  #flight :is(#closeCards,.theme-toggle,#undoCard),#cardGroup{background:#062f4380;color:white;border:1px solid #ffffff45;border-radius:12px;height:41px;font-size:14px;min-width:40px}
+  #flight #closeCards,#flight #undoCard{padding:0 13px;gap:6px}
+  #flight :is(#closeCards,.theme-toggle,#undoCard):enabled:hover,#cardGroup:hover{background:#073d4f}
+  #flight #undoCard:disabled{opacity:.58;cursor:default}
+  .deck-stage{width:min(690px,calc(100% - 36px));min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 0 clamp(14px,4.6vh,64px)}
+  .deck-control{font-size:15px;color:white;text-shadow:0 1px 3px #00263878}
+  #cardGroup{font-family:inherit;font-weight:800;padding:0 10px;min-width:0;max-width:60%;text-overflow:ellipsis;cursor:pointer}
+  #cardGroup option{background:var(--surface);color:var(--text)}
+  #cardCount{margin-left:auto;white-space:nowrap;font-weight:850;font-variant-numeric:tabular-nums}
+  .flight-progress{height:6px;flex:none;background:#062f436e;border-radius:6px;margin:13px 0 18px}
+  #cardMeter{height:100%;border-radius:6px;background:#e1fa82;transition:width .35s ease;box-shadow:0 0 10px #dbff7945}
+  .deck-stack{min-height:0;display:flex;flex-direction:column;position:relative;isolation:isolate}
+  .deck-stack:before,.deck-stack:after{content:"";position:absolute;inset:0 14px -8px;z-index:-1;border-radius:26px;background:#acdcd2;box-shadow:0 10px 30px #05233935}
+  .deck-stack:before{inset:0 30px -15px;background:#579da0}
+  [data-theme=dark] .deck-stack:after{background:#2c565a}
+  [data-theme=dark] .deck-stack:before{background:#114053}
+  #cardPaper,#cardFinish{display:flex;flex-direction:column;min-height:0;border-radius:26px;background:var(--surface);color:var(--text);box-shadow:0 15px 45px #042a4226;overflow:hidden}
+  .card-meta{flex:none;gap:12px;font-size:14px;font-weight:700;color:var(--muted);padding:23px 28px 10px}
+  #cardChapter,#cardAgainTag{background:var(--accent-soft);color:var(--accent-2);padding:5px 11px;border-radius:10px;font-weight:900}
+  #cardAgainTag{margin-left:auto;background:var(--amber-soft);color:var(--amber)}
+  #cardBody{min-height:0;padding:8px 28px 18px;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+  #cardPrompt,#cardWin{outline:none;margin:0;font-size:clamp(20px,1.7vw,25px);font-weight:880;letter-spacing:-.02em;line-height:1.42;white-space:pre-line}
+  #cardPicks{display:grid;gap:9px;margin-top:21px}
+  #flight [data-pick]{justify-content:flex-start;gap:13px;text-align:left;border:1.5px solid var(--line);padding:10px 14px;min-height:55px;border-radius:14px;font-size:16px;line-height:1.45;font-weight:680}
+  [data-pick] span:first-child{display:grid;place-items:center;border-radius:10px;flex:none;width:32px;height:32px;color:var(--muted);font-weight:900;background:var(--surface-2);font-size:15px}
+  #flight [data-pick]:is(:hover,:focus-visible){background:var(--accent-soft);border-color:var(--accent)}
+  [data-pick]:is(:hover,:focus-visible) span:first-child{background:var(--solid);color:white}
+  .rate-zone{padding:15px 28px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface-2) 65%,var(--surface));flex:none}
+  #cardHint{font-weight:680;font-size:14px;color:var(--muted);text-wrap:balance}
+  #flight .rate-zone button,#flight #doneCards{border-radius:13px;color:white;background:var(--solid);height:48px;min-width:128px;white-space:nowrap;padding:0 20px}
+  #flight :is(.rate-zone button,#doneCards):hover{filter:brightness(1.12)}
+  #rateCard{display:flex;gap:10px}
+  #flight #againCard{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);color:var(--amber)}
+  #cardKeys,#cardTouch,#cardStorage{flex:none;font-size:13px;font-weight:700;line-height:1.5;color:white;margin:35px auto 0;padding:9px 18px;border-radius:14px;background:#032335b8;backdrop-filter:blur(8px);text-align:center}
+  #cardKeys kbd{background:#ffffff21;border-color:#ffffff35;color:white;box-shadow:none}
+  #cardTouch,.deck-stack:has(#cardPaper[hidden])~#cardTouch{display:none}
+  #cardStorage{margin:20px auto 0}
+  .answer-side #cardPrompt{font-size:19px;line-height:1.4}
+  .flash-answer{border-radius:16px;padding:15px 19px;margin-top:15px;background:var(--green-soft);color:var(--green);font-size:19px;line-height:1.4;font-weight:820}
+  .flash-answer b{display:block;font-size:13px;font-weight:900;margin-bottom:5px}
+  .flash-answer.bad{background:var(--red-soft);color:var(--red);font-size:16px;font-weight:700}
+  #cardFinish{text-align:center;align-items:center;overflow:auto;padding:30px}
+  #cardFinish>svg{width:190px;flex:none}
+  #cardWin{font-size:30px;margin-top:10px}
+  #cardRecap{margin:6px 0 22px;color:var(--muted)}
+  #flight #repeatCards{color:var(--accent);font-size:14px;margin-top:12px;padding:7px}
+  @media(max-height:760px){
+    .deck-nav{padding-block:10px}
+    .deck-stage{padding-bottom:12px}
+    .card-meta{padding-top:15px}
+    #cardPicks{gap:7px;margin-top:14px}
+    #flight [data-pick]{min-height:48px;padding-block:7px}
+    .rate-zone{padding-block:11px}
+    #cardKeys{margin-top:26px}
+    .flight-progress{margin:9px 0 12px}
+  }
+  @media(max-width:900px){
+    .float-near,.float-far{display:none}
+    .deck-stage{width:min(620px,calc(100% - 34px))}
+  }
+  @media(max-width:760px){
+    .quick{flex-wrap:wrap;max-width:calc(100vw - 118px)}
+    #homeCards{gap:4px}
+    #homeCards svg{width:16px}
+    .report-actions{gap:6px}
+    #resultCards{font-size:13px;min-height:38px;padding:6px 10px}
+    .report-nav strong{position:static;transform:none}
+    .report-nav{gap:5px}
+    #flight #undoCard span,#cardKeys{display:none}
+    #flight #undoCard{padding:0}
+    #cardTouch{display:block;font-size:12px;margin-top:26px;padding:7px 12px}
+  }
+  @media(max-width:580px){
+    .report-nav strong{display:none}
+    .flight-sky{inset:auto 0 0;width:100%;height:42%;mask-image:linear-gradient(transparent,#000 55%)}
+    .deck-page{background:linear-gradient(#03283c88,transparent 66%)}
+    .float-near,.float-far{display:none}
+    .deck-stage{z-index:1}
+    #flight{background:linear-gradient(#073c4f 30%,#126779 84%)}
+    .deck-nav{padding:10px 14px 6px}
+    #deckTitle{font-size:17px;gap:6px}
+    #deckTitle svg{width:20px}
+    .deck-stage{width:calc(100% - 24px);padding:8px 0 max(14px,env(safe-area-inset-bottom));justify-content:flex-start}
+    .deck-control{font-size:12px;gap:6px}
+    #cardGroup{font-size:13px;padding:0 5px;flex:1}
+    #flight #closeCards{padding:0 10px;font-size:13px}
+    .flight-progress{margin:10px 0 14px}
+    #cardFinish,#cardPaper,.deck-stack:before,.deck-stack:after{border-radius:20px}
+    .card-meta{padding:16px 15px 6px;gap:8px;font-size:12px}
+    .card-meta b{padding:5px 8px}
+    #cardBody{padding:8px 15px 15px}
+    #cardPrompt,.answer-side #cardPrompt{font-size:18px}
+    #cardPicks{margin-top:15px;gap:8px}
+    #flight [data-pick]{font-size:15px;padding:10px;gap:10px;min-height:52px}
+    [data-pick] span:first-child{width:28px;height:28px;font-size:13px}
+    .rate-zone{padding:12px 15px;display:grid;grid-template-columns:1fr;gap:9px;text-align:center}
+    #cardHint{font-size:13px}
+    #flight .rate-zone button{flex:1;padding:0 10px;font-size:15px;min-width:0}
+    .flash-answer{font-size:17px;padding:13px}
+    #cardFinish{padding:23px 15px}
+    #cardFinish>svg{width:145px}
+    #cardWin{font-size:24px}
+  }
+  @media(max-width:760px){
+    .course-copy{min-width:0}
+    #quickReview{background:#093b48eb}
+  }
+  @media(max-width:360px){
+    .quick{max-width:calc(100vw - 96px)}
+    #homeCards svg{display:none}
+    #homeCards{padding-inline:9px}
+    #cardTouch{font-size:11px}
+  }
+  @media(max-height:590px){
+    #cardTouch,#cardKeys,#cardHint{display:none}
+    .deck-stage{padding:0 0 24px}
+    .deck-nav{padding-block:4px}
+    .card-meta{padding-block:5px}
+    .rate-zone{padding-block:6px}
+    #flight .rate-zone button{height:39px}
+    .flight-progress{margin-block:5px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="cloth" x2="0.6" y2="1"><stop stop-color="#ffda88"/><stop offset=".54" stop-color="#fe7d56"/><stop offset="1" stop-color="#a82e4f"/></linearGradient>
+    <path id="spark" d="M0-7 1.5-1.5 6 0 1.5 1.5 0 7-1.5 1.5-6 0-1.5-1.5Z"/>
+    <path id="fir" d="M-1 0v-6h-10l7-11h-5l6-11h-4L0-47l7 19H3l6 11H4l7 11H1v6Z"/>
+    <g id="airship">
+      <path stroke="#133e4c" stroke-width="1.6" d="M-11 42-6 60H6L11 42M0 42v18"/>
+      <path fill="#522f41" d="M-8 57H8L6 67H-6Z"/><path fill="#ffbf65" d="M-9 56H9V60H-9Z"/>
+      <path fill="url(#cloth)" d="M-10 46C-22 26-51 12-51-22c0-65 102-65 102 0C51 12 22 26 10 46Z"/>
+      <path fill="#fff4bb" d="M0-71C-57-65-35 14-7 46h-4c-17-23-35-38-35-68C-46-55-21-71 0-71ZM0-71C53-67 37 6 7 46H4C14 9 26-60 0-71Z"/>
+      <path fill="#ffde88" d="M0-71C-29-62-15 22-3 46h3C-7 7-6-60 0-71Z"/>
+      <path fill="#9a2650" opacity=".29" d="M-51-21Q-34 8 1 8T51-22C52 8 22 28 10 46H-10C-25 22-51 8-51-21Z"/>
+      <path fill="#873045" d="M-13 41H13L10 48H-10Z"/>
+    </g>
+</defs></svg>
 <div class="app">
 
   <!-- ================= START ================= -->
@@ -1644,12 +1820,18 @@
   </g>
   <path fill="#0d5553" d="M880 260H684q20-17 62-14-14-16-32-16 28-4 51 9-3-18-19-32 34 6 41 28 11-21 25-26-10 12-9 23 25-19 38-13-15 5-18 15 36-16 57-15Z"/>
   <path fill="url(#blend)" d="M0 0h485v260H0z"/>
-</svg></div>
+</svg>
+          <svg class="sky-ride" aria-hidden="true" viewBox="0 0 215 188" fill="none">
+            <g><use href="#airship" transform="translate(65 106) scale(.76)"/></g>
+            <g class="distant"><use href="#airship" transform="translate(157 76) scale(.37)"/></g>
+          </svg>
+        </div>
         <div class="course-copy">
           <h1>Kinh tế học</h1>
           <p id="heroTotal"></p>
           <div class="quick">
             <button id="continueStudy" type="button"></button>
+            <button id="homeCards" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg> Thẻ nhớ</button>
             <button id="quickReview" type="button" hidden></button>
           </div>
         </div>
@@ -1756,6 +1938,7 @@
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg></span><div><h3>Theo dõi tiến độ</h3><p>Mỗi câu từng làm đúng chỉ tính một lần. Biểu đồ 7 ngày và điểm cao nhất của bài làm trọn bộ dựa trên 50 lượt nộp gần nhất.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 13l5 5L20 6"/></svg></span><div><h3>Tiếp tục bài dở</h3><p>Chọn <b>Tiếp tục</b> trên trang chủ để quay lại đúng câu đang làm. Bắt đầu bài mới sẽ thay bài cũ và phần nháp.</p></div></div>
           <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg></span><div><h3>Nhịp làm bài</h3><p>Đồng hồ từng câu dừng khi chấm. Đổi tab sẽ tạm dừng cả hai đồng hồ. Sau khi nộp bài, chọn một cột để mở câu tương ứng. Chuỗi đúng tính theo thứ tự kiểm tra. Khi thi thử hoặc nộp bài còn đáp án chưa kiểm tra, kết quả tính chuỗi theo thứ tự đề.</p></div></div>
+          <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg></span><div><h3>Thẻ nhớ</h3><p>Mở <b>Thẻ nhớ</b> từ trang chủ hoặc <b>Ôn thẻ</b> sau khi nộp bài. Chọn <b>Ôn lại</b> để gặp lại thẻ sau tối đa ba câu khác. Mỗi bộ tự lưu riêng trên trình duyệt, không ảnh hưởng đến điểm hay danh sách câu cần ôn.</p></div></div>
           <p class="guide-tip">Tiến độ, câu đã lưu và nháp được lưu trên trình duyệt của thiết bị này.</p>
         </section>
         <section id="guide3" aria-label="Phím tắt" hidden>
@@ -1889,7 +2072,8 @@
     <header class="report-nav">
       <button type="button" id="homeBtn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Trang chủ</button>
       <strong>Kết quả bài làm</strong>
-          <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+          <div class="report-actions"><button id="resultCards" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg> Ôn thẻ</button>
+        <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
     </header>
     <main class="result-wrap">
       <section class="score-card">
@@ -2000,6 +2184,89 @@
   </section>
 </div>
 
+<dialog id="flight" aria-labelledby="deckTitle">
+  <svg class="flight-sky" viewBox="0 0 1440 880" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="air" x2="0" y2="1">
+      <stop stop-color="#063449"/><stop offset=".27" stop-color="#12657b"/><stop offset=".49" stop-color="#4abdb8"/><stop offset=".63" stop-color="#ffdc9c"/><stop offset=".76" stop-color="#fb9671"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#fff6c4" stop-opacity=".77"/><stop offset="1" stop-color="#ffc981" stop-opacity="0"/></radialGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#a0dbbf"/><stop offset=".2" stop-color="#45aead"/><stop offset="1" stop-color="#085061"/></linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#186378"/><stop offset="1" stop-color="#063445"/></linearGradient>
+  </defs>
+  <path fill="url(#air)" d="M0 0h1440v880H0z"/>
+  <circle cx="1240" cy="486" r="335" fill="url(#glow)"/>
+  <g fill="#fffad6">
+    <circle cx="1240" cy="486" r="124" opacity=".13"/><circle cx="1240" cy="486" r="93" opacity=".24"/>
+    <circle cx="1240" cy="486" r="74"/>
+    <g class="sky-dust">
+      <use href="#spark" x="124" y="147"/><use href="#spark" x="266" y="86"/><use href="#spark" x="52" y="323"/><use href="#spark" x="301" y="343"/>
+      <use href="#spark" x="1091" y="209"/><use href="#spark" x="1304" y="127"/><use href="#spark" x="1371" y="299"/>
+    </g>
+    <path stroke="#fffde4" stroke-linecap="round" stroke-width="2.5" stroke-dasharray=".1 39 .1 147 .1 11 .1 77" d="M60 93l406 57M-10 188l367-73M0 373l365-146M1006 47l434 157M1440 89l-418 237M1088 343l376-91M1117 145l313 239"/>
+    <path opacity=".42" d="M0 441h296l-32-6q-14-20-40-11-17-21-53-5h-48q-15-40-61-24-13-15-39-8H0ZM1007 453h245l-18-5-47-4q-2-11-18-10-15-19-49-7-27-4-32 13Z"/>
+    <path opacity=".53" d="M1440 411h-114l26-6q9-17 26-12 15-23 45-6l17 1ZM27 462h198l-23 4H55ZM1270 471h120l-37 5h-60Z"/>
+  </g>
+  <g stroke="#175a66" stroke-width="2.5" stroke-linecap="round"><path d="M1137 396q10-2 16 5 2-10 14-12m6-19q7-1 11 5 4-7 11-7M1308 355q7 1 9 7 2-7 12-8M232 387q9-4 15 3 2-7 13-8"/></g>
+  <g class="float-near"><use href="#airship" transform="translate(188 294) scale(1.24)"/></g>
+  <g class="float-far"><use href="#airship" transform="translate(1193 241) scale(.57)"/><use href="#airship" transform="translate(1283 302) scale(.28)"/></g>
+  <path fill="#539699" d="m0 545 80-35 38 6 52-21 60 41 53-26 78 44 678-15 52-39 39 8 51-30 64 49 101-51 94 41v203H0Z"/>
+  <path fill="#267b88" d="M0 506l58-14 126 82 67-23 95 46 691 10 118-67 64 18 78-38 98-68 45 15v186H0Z"/>
+  <path fill="url(#water)" d="M0 614H1440V880H0Z"/>
+  <path fill="#ffe2a1" d="M1139 618h180l-34 6h-130ZM1190 633h120l-37 3h-97ZM1140 649h166l-49 4h-80ZM1207 662h82l-54 4h-27ZM1161 679h118l-16 2h-80ZM1239 699h-68l21-3h52Z"/>
+  <path fill="url(#ridge)" d="M0 519q62 13 135 64l216 60-43 17-308 7ZM1440 498l-82 46-69 62-134 29 285 11Z"/>
+  <path fill="#073744" d="M0 610q88 9 140 65l256 72-396 68ZM1440 598l-115 60-22 9-80 65-142 80 359-20Z"/>
+  <g fill="#073744">
+    <use href="#fir" transform="translate(0 645) scale(3.6)"/><use href="#fir" transform="translate(29 640) scale(2.2)"/><use href="#fir" transform="translate(74 660) scale(2.7)"/><use href="#fir" transform="translate(113 673) scale(1.6)"/>
+    <use href="#fir" transform="translate(1396 639) scale(2.8)"/><use href="#fir" transform="translate(1370 645) scale(1.4)"/><use href="#fir" transform="translate(1439 627) scale(3.5)"/>
+  </g>
+  <path fill="#062635" d="M0 666Q272 750 420 827L906 846Q1213 814 1440 649V880H0Z"/>
+  <g fill="#062635">
+    <use href="#fir" transform="translate(90 725) scale(2.6)"/><use href="#fir" transform="translate(133 762) scale(3.4)"/><use href="#fir" transform="translate(188 760) scale(2.3)"/><use href="#fir" transform="translate(211 772) scale(1.7)"/>
+    <use href="#fir" transform="translate(1246 798) scale(2.5)"/><use href="#fir" transform="translate(1300 754) scale(3.2)"/><use href="#fir" transform="translate(1356 740) scale(4.7)"/>
+  </g>
+</svg>
+
+  <div class="deck-page">
+    <header class="deck-nav">
+      <button id="closeCards" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Thoát</button>
+      <h1 id="deckTitle"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg> Thẻ nhớ</h1>
+      <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </header>
+    <main class="deck-stage">
+      <div class="deck-control">
+        <select id="cardGroup" aria-label="Chọn bộ thẻ"></select>
+        <button type="button" id="undoCard" aria-label="Hoàn tác thẻ vừa ôn" title="Hoàn tác thẻ vừa ôn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg><span>Hoàn tác</span></button>
+        <b id="cardCount" role="status"></b>
+      </div>
+      <div class="flight-progress"><div id="cardMeter"></div></div>
+      <div class="deck-stack">
+        <article id="cardPaper">
+          <div class="card-meta"><b id="cardChapter"></b><span id="cardSource"></span><b id="cardAgainTag">Ôn lại</b></div>
+          <div id="cardBody"></div>
+          <footer class="rate-zone">
+            <span id="cardHint" role="status"></span>
+            <button type="button" id="flipCard"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8H3V5M3 8c5-8 17-6 18 3M18 16h3v3m0-3c-5 8-17 6-18-3M9 8h6v8H9Z"/></svg> Lật thẻ</button>
+            <div id="rateCard" hidden>
+              <button type="button" id="againCard"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg> Ôn lại</button>
+              <button type="button" id="knownCard"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Đã nhớ</button>
+            </div>
+          </footer>
+        </article>
+        <section id="cardFinish" hidden>
+          <svg viewBox="-108 -91 216 182" aria-hidden="true"><circle r="82" fill="var(--accent-soft)"/><use href="#airship"/><g fill="#e5a03b"><use href="#spark" x="-64" y="-43"/><use href="#spark" x="62" y="28"/><use href="#spark" x="72" y="-28"/><use href="#spark" x="-50" y="44"/></g></svg>
+          <h2 tabindex="-1" id="cardWin"></h2>
+          <p id="cardRecap"></p>
+          <button type="button" id="doneCards">Hoàn tất <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></button>
+          <button type="button" id="repeatCards">Trộn và ôn từ đầu</button>
+        </section>
+      </div>
+      <div id="cardStorage" role="status" hidden>Trình duyệt chưa lưu được phiên ôn này.</div>
+      <p id="cardKeys"></p>
+      <p id="cardTouch">Sau khi lật, vuốt trái để ôn lại · Vuốt phải nếu đã nhớ</p>
+    </main>
+  </div>
+</dialog>
 <dialog id="hub" aria-labelledby="hubTitle">
   <form method="dialog"><button aria-label="Đóng tiến độ" class="icon-btn">×</button></form>
   <h2 id="hubTitle">Tiến độ học tập</h2>
@@ -4694,14 +4961,14 @@ $("#clearStatsBtn").addEventListener("click", async () => {
   $("#hub").close();
   const ok = await confirmModal({
     title: "Xóa thống kê?",
-    text: "Tiến độ theo chương, lịch sử làm bài và phân tích câu hay sai sẽ bị xóa. Không thể hoàn tác.",
+    text: "Tiến độ theo chương, thẻ nhớ đang ôn, lịch sử làm bài và phân tích câu hay sai sẽ bị xóa. Không thể hoàn tác.",
     okText: "Xóa tất cả",
     danger: true
   });
   if (ok) {
     clearHistory();
     storeReview(new Set());
-    try { localStorage.removeItem(PROGRESS_KEY); } catch {}
+    try { localStorage.removeItem(PROGRESS_KEY); localStorage.removeItem(CARD_KEY); } catch {}
     renderPicker();
     renderStatsBox();
     toast("Đã xóa thống kê.");
@@ -4964,6 +5231,189 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") { e.preventDefault(); nextQuestion(); }
   if (e.key === "ArrowLeft") { e.preventDefault(); prevQuestion(); }
 });
+
+/* Flashcards are independent of grading, bookmarks and the active quiz. */
+const deckWindow = $("#flight");
+const CARD_KEY = "ktvm-cards-v1";
+let deck, deckGroups, lastRating, faceUp, choiceOrder;
+
+function savedDecks() {
+  try {
+    const data = JSON.parse(localStorage.getItem(CARD_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+function storeDeck() {
+  const others = savedDecks().filter(d=>d?.key !== deck.key);
+  if (deck.todo.length) others.unshift(deck);
+  try {
+    localStorage.setItem(CARD_KEY,JSON.stringify(others.slice(0,8)));
+    $("#cardStorage").hidden = true;
+  } catch { $("#cardStorage").hidden = false; }
+}
+function openCards(report) {
+  deckGroups = [];
+  function add(key, label, ids) {
+    if (ids.length) deckGroups.push({key,label,ids});
+  }
+  if (report) {
+    const tag = "result-"+state.submittedAt;
+    const missed = state.order.filter(id=>resultKind(id)!=="correct");
+    if (missed.length !== state.order.length) add(tag+"-miss","Sai & bỏ trống",missed);
+    if (reviewFilter !== "all" || $("#reviewChapter").value) {
+      const filtered = reviewIds().filter(id=>reviewFilter==="bookmarks" ? state.bookmarks[id] :
+        reviewFilter==="all" || resultKind(id)===reviewFilter);
+      if (filtered.length) deckGroups.unshift({key:tag+"-"+reviewFilter+"-"+$("#reviewChapter").value,label:"Đang lọc",ids:filtered});
+    }
+    add(tag,"Cả bài vừa làm",state.order);
+    add(tag+"-marked","Đã lưu trong bài",state.order.filter(id=>state.bookmarks[id]));
+  } else {
+    add(scope,scopeLabel(scope),poolIds());
+    add("errors","Câu cần ôn",[...reviewQueue()]);
+    const marks = loadBookmarks();
+    add("saved","Câu đã lưu",QUESTIONS.filter(q=>marks[q.id]).map(q=>q.id));
+    for (const d of savedDecks()) {
+      const ids = pools.get(d?.key);
+      if (ids && !deckGroups.some(group=>group.key===d.key)) add(d.key,"Tiếp tục · "+scopeLabel(d.key),ids);
+    }
+    if (!deckGroups.some(group=>group.key==="c0")) add("c0",scopeLabel("c0"),pools.get("c0"));
+  }
+  $("#cardGroup").innerHTML = deckGroups.map((g,i)=>`<option value="${i}">${esc(g.label)} · ${g.ids.length} thẻ</option>`).join("");
+  deckWindow.showModal();
+  chooseCards();
+}
+function chooseCards(restart=false) {
+  const group = deckGroups[Number($("#cardGroup").value)];
+  const ids = group.ids, key = group.key;
+  let saved;
+  if (!restart) {
+    const allowed = new Set(ids);
+    saved = savedDecks().find(d=>d?.key===key && Array.isArray(d.ids) && Array.isArray(d.todo) && d.ids.length===ids.length &&
+      d.ids.every(id=>allowed.has(id)) && d.todo?.length && d.todo.every(id=>allowed.has(id)) && Array.isArray(d.again));
+  }
+  deck = saved || {key,ids,todo:shuffle(ids.slice()),again:[],turns:0};
+  lastRating = null;
+  $("#cardStorage").hidden = true;
+  presentCard();
+}
+function presentCard() {
+  faceUp = false;
+  const total = deck.ids.length, left = deck.todo.length;
+  $("#cardMeter").style.width = (100*(total-left)/total)+"%";
+  $("#cardCount").textContent = `Đã nhớ ${total-left}/${total}`;
+  $("#undoCard").disabled = !lastRating;
+  $("#cardPaper").hidden = !left;
+  $("#cardFinish").hidden = !!left;
+  $("#cardKeys").hidden = !left;
+  if (!left) {
+    $("#cardWin").textContent = `Đã nhớ ${total} thẻ!`;
+    $("#cardRecap").textContent = deck.again.length ?
+      `Bạn đã ôn ${deck.turns} lượt, trong đó có ${deck.again.length} thẻ được xem lại.` :
+      "Bạn đã đánh dấu nhớ tất cả các thẻ ngay lượt đầu.";
+    $("#cardWin").focus({preventScroll:true});
+    return;
+  }
+  const q = byId.get(deck.todo[0]);
+  choiceOrder = q.opts.map((_,i)=>i);
+  if (!q.fixedOrder) shuffle(choiceOrder);
+  $("#cardChapter").textContent = "Chương " + q.ch;
+  $("#cardSource").textContent = sourceLabel(q.id);
+  $("#cardAgainTag").hidden = !deck.again.includes(q.id);
+  $("#cardBody").innerHTML = `<h2 tabindex="-1" id="cardPrompt">${promptHtml(q)}</h2>
+    <div id="cardPicks">${choiceOrder.map((orig,i)=>`<button data-pick="${i}" type="button"><span>${String.fromCharCode(65+i)}</span><span>${fmt(q.opts[orig])}</span></button>`).join("")}</div>`;
+  $("#cardHint").textContent = "Chọn đáp án hoặc tự nhẩm rồi lật thẻ";
+  $("#cardKeys").innerHTML = "<kbd>A–D</kbd> Chọn đáp án　 <kbd>Space</kbd> Lật thẻ　 <kbd>Esc</kbd> Thoát";
+  showFace();
+}
+function flipCard(pos) {
+  if (faceUp || !deck.todo.length) return;
+  faceUp = true;
+  const q = byId.get(deck.todo[0]), picked = choiceOrder[pos];
+  const guessed = picked !== undefined, correct = q.a.includes(picked);
+  const answer = (orig,wrong=false) => `<div class="flash-answer ${wrong?"bad":""}">
+      <b>${wrong ? "Bạn vừa chọn" : "Đáp án đúng"} · ${String.fromCharCode(65+choiceOrder.indexOf(orig))}</b>
+      <div>${fmt(q.opts[orig])}</div></div>`;
+  const compact = q.q.length>135 || q.q.includes(" TC: ") || window.innerHeight<500;
+  const prompt = promptHtml(q);
+  $("#cardBody").innerHTML = `${compact ? "" : `<h2 id="cardPrompt" tabindex="-1">${prompt}</h2>`}
+    ${q.a.map(o=>answer(o)).join("")}
+    ${guessed && !correct ? answer(picked,true) : ""}
+    ${reasoning(q)}
+    ${compact ? `<details><summary>Xem lại đề bài</summary><div class="card-question">${prompt}</div></details>` : ""}`;
+  $("#cardHint").textContent = guessed ? (correct ? "Chính xác! Bạn đã nhớ câu này chưa?" : "Chưa đúng. Bạn có thể ôn lại sau vài thẻ.") : "Bạn đã nhớ câu này chưa?";
+  $("#cardKeys").innerHTML = "<kbd>←</kbd> Ôn lại　 <kbd>→</kbd> Đã nhớ　 <kbd>Esc</kbd> Thoát";
+  showFace();
+}
+function showFace() {
+  const paper = $("#cardPaper");
+  paper.classList.toggle("answer-side",faceUp);
+  $("#flipCard").hidden = faceUp;
+  $("#rateCard").hidden = !faceUp;
+  $("#cardBody").scrollTop = 0;
+  const heading = $("#cardPrompt") || paper.querySelector(".flash-answer");
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const body = $("#cardBody");
+    body.getAnimations().forEach(a=>a.cancel());
+    body.animate([{opacity:.25,transform:faceUp?"perspective(850px) rotateY(-23deg)":"translateY(10px)"},{opacity:1,transform:"none"}],{duration:230,easing:"ease-out"});
+  }
+}
+function rateCard(known) {
+  if (!faceUp || !deck.todo.length) return;
+  lastRating = { ...deck,todo:deck.todo.slice(),again:deck.again.slice() };
+  const id = deck.todo.shift();
+  deck.turns++;
+  if (!known) {
+    if (!deck.again.includes(id)) deck.again.push(id);
+    deck.todo.splice(Math.min(3,deck.todo.length),0,id);
+  }
+  storeDeck();
+  presentCard();
+}
+$("#homeCards").onclick = ()=>openCards(false);
+$("#resultCards").onclick = ()=>openCards(true);
+$("#cardGroup").onchange = ()=>chooseCards();
+$("#closeCards").onclick = $("#doneCards").onclick = ()=>deckWindow.close();
+$("#repeatCards").onclick = ()=>chooseCards(true);
+$("#undoCard").onclick = ()=>{
+  if (!lastRating) return;
+  deck = lastRating;
+  lastRating = null;
+  storeDeck();
+  presentCard();
+};
+$("#cardBody").onclick = e=>{
+  const btn = e.target.closest("[data-pick]");
+  if (btn) flipCard(Number(btn.dataset.pick));
+};
+$("#flipCard").onclick = ()=>flipCard();
+$("#againCard").onclick = ()=>rateCard(false);
+$("#knownCard").onclick = ()=>rateCard(true);
+deckWindow.addEventListener("keydown",e=>{
+  e.stopPropagation();
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("select") || !deck.todo.length) return;
+  if (e.key===" " && !e.target.closest("button,summary")) {
+    e.preventDefault();
+    if (!e.repeat) flipCard();
+  } else if (!faceUp && /^[a-d]$/i.test(e.key) && !e.repeat) {
+    flipCard(e.key.toUpperCase().charCodeAt(0)-65);
+  } else if (faceUp && ["ArrowLeft","ArrowRight"].includes(e.key) && !e.repeat) {
+    e.preventDefault();
+    rateCard(e.key==="ArrowRight");
+  }
+});
+let swipe;
+$("#cardBody").addEventListener("touchstart",e=>{
+  swipe = faceUp && e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+$("#cardBody").addEventListener("touchend",e=>{
+  if (!swipe || !faceUp) return;
+  const end = e.changedTouches[0], dx = end.clientX-swipe.clientX, dy = end.clientY-swipe.clientY;
+  swipe = null;
+  if (Math.abs(dx)>78 && Math.abs(dx)>2*Math.abs(dy) && !window.getSelection().toString()) rateCard(dx>0);
+},{passive:true});
+
 
 /* ---------- Boot ---------- */
 window.addEventListener("beforeunload", () => { if (state && !state.finished && !$("#quizScreen").classList.contains("hidden")) saveState(); });
