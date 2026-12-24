@@ -1417,6 +1417,120 @@
     .quiz-side #navigator{max-height:none}
   }
 
+  /* Live question tools */
+  .q-position{display:flex;align-items:center;gap:9px}
+  .q-card .topic-line{
+    color:#fff;background:repeating-radial-gradient(ellipse 190px 110px at 70% -94px,transparent 0 11px,#96edcf14 12px 13px,transparent 14px 18px),
+      linear-gradient(105deg,#073942,#086561 78%,#085254);
+    padding-block:12px;min-height:60px;border-bottom:none;gap:14px
+  }
+  #topicName{color:#fff;margin-right:auto}
+  #topicName svg{width:30px;height:30px;background:#c8f6e51c;color:#ddfa91;padding:5px;border-radius:9px}
+  .topic-line #edition:not(:empty){margin:0;color:#fff1af;background:#ffdf8b1a}
+  #streak,.solve-clock,.rev-time,.pace-summary b,.pace-summary h2,.pace-summary>div,.pace-toolbar,#pacePages{display:flex;align-items:center;gap:6px}
+  #streak[hidden],#strikeBtn[hidden],#strikeHelp[hidden],#pace[hidden],#pacePages[hidden],.concentrate :is(#streak,.solve-clock){display:none}
+  .solve-clock,#streak{font-size:14px;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .solve-clock svg{width:17px;color:#a5f5db}
+  #streak{gap:4px;color:#ffe4bb;font-size:13px}
+  #streak b{font-size:16px;font-weight:950}
+  .flame{width:21px;height:24px;flex:none;transform-origin:bottom}
+  .hot .flame{filter:drop-shadow(0 0 6px #ffaa398c);animation:ignite .42s ease-out}
+  @keyframes ignite{40%{transform:scale(1.34) rotate(8deg)}}
+  #strikeBtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 10px;border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:13px;font-weight:750}
+  #strikeBtn svg{width:17px}
+  #strikeBtn:is(:hover,[aria-pressed=true]){color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+  #strikeHelp{display:flex;gap:10px;align-items:center;background:var(--amber-soft);color:var(--amber);padding:8px 14px;margin:0 0 12px;font-size:14px;font-weight:750;border-radius:12px}
+  #cancelStrike{margin-left:auto;border:0;cursor:pointer;color:inherit;font-weight:900;background:none;padding:6px}
+  .striking button.option:not(.selected){border-style:dashed;border-color:var(--amber)}
+  .striking .option:not(.selected):hover,button.option.crossed{background:var(--surface-2);color:var(--muted)}
+  .option.crossed .opt-text,.striking .option:not(.selected,.crossed):hover .opt-text{text-decoration:line-through;text-decoration-thickness:1.5px}
+  button.option.crossed::after{content:"↶";font-size:20px;line-height:1;color:var(--muted);border:0}
+  .crossed .letter{background:var(--line)}
+  .restore-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .rev-time{font-size:12px;color:var(--muted);font-weight:750;gap:3px}
+  .rev-time svg{width:14px;height:14px}
+  .rev-item:focus{outline:2px solid var(--accent);outline-offset:-2px}
+
+  /* Time and accuracy by question */
+  #pace{display:grid;grid-template-columns:310px minmax(0,1fr);gap:26px;margin:-6px 0 21px;background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:16px 21px;box-shadow:var(--shadow)}
+  .pace-summary{padding-right:23px;border-right:1px solid var(--line)}
+  .pace-summary h2{font-size:19px;font-weight:900;gap:9px;margin:0 0 6px}
+  .pace-summary h2 svg{color:var(--accent);stroke-width:2.5}
+  .pace-summary>div,.pace-toolbar{justify-content:space-between;font-weight:700;font-size:13px;color:var(--muted);min-height:29px}
+  .pace-summary b{font-weight:900;color:var(--text);font-size:15px}
+  .pace-summary .flame{width:16px;height:18px}
+  #slowest,#pacePages button{cursor:pointer;background:var(--accent-soft);color:var(--accent-2);border:none;border-radius:9px;font-weight:850;padding:5px 9px}
+  #pacePages button{display:grid;place-items:center;width:32px;height:32px;padding:0}
+  #pacePages button:disabled{background:var(--surface-2);color:var(--muted);opacity:.55;cursor:default}
+  #slowest:hover,#pacePages button:enabled:hover{background:var(--solid);color:white}
+  #paceRange{min-width:84px;max-width:128px;border:1px solid var(--line);border-radius:8px;padding:5px 2px;background:var(--surface);color:var(--text);font-size:inherit;font-weight:750;cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}
+  #timeBars{display:flex;gap:1px;background:linear-gradient(transparent 48%,var(--line) 49%,transparent 50%);margin-top:1px}
+  .bar{display:grid;grid-template-rows:18px 54px 20px;justify-items:center;align-items:center;gap:3px;flex:1 1 0;max-width:68px;border:0;border-radius:8px;padding:0;background:none;font-size:12px;color:var(--muted);cursor:pointer}
+  .bar.correct{--bar:#14ac86;--symbol:var(--green)}
+  .bar.wrong{--bar:#fa765c;--symbol:var(--red)}
+  .bar.empty{--bar:#eaaa38;--symbol:var(--amber)}
+  .bar span{font-size:15px;line-height:1;font-weight:950;color:var(--symbol)}
+  .bar i{width:62%;max-width:27px;height:100%;background:var(--surface-2);display:flex;align-items:flex-end;border-radius:7px}
+  .bar b{border-radius:7px;width:100%;background:linear-gradient(var(--bar),color-mix(in srgb,var(--bar),black 13%));transform-origin:bottom;animation:riseBar .36s ease-out}
+  .bar small{display:none;font-size:11px;font-weight:850;white-space:nowrap}
+  .bar:is(:hover,:focus-visible) small{display:block}
+  .bar:is(:hover,:focus-visible) span{display:none}
+  .to-chart{border:0;background:var(--accent-soft);border-radius:10px;font-size:13px;padding:10px 15px;margin-top:12px;color:var(--accent-2);font-weight:850;cursor:pointer}
+  .bar strong{font-weight:800}
+  .bar:hover,.bar:focus-visible{background:var(--accent-soft);color:var(--accent)}
+  .bar:hover b{box-shadow:0 2px 9px color-mix(in srgb,var(--bar),transparent 50%)}
+  @keyframes riseBar{from{transform:scaleY(.08)}}
+  @media(max-width:1140px){
+    #streak span,.topic-line #edition:not(:empty){display:none}
+    #strikeBtn span{display:none}
+    #strikeBtn{width:38px;padding:4px}
+  }
+  @media(max-width:840px){
+    #pace{grid-template-columns:1fr;margin:0 0 12px;gap:8px;padding:13px 15px}
+    .pace-summary{border:none;padding:0;display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .pace-summary h2{font-size:17px;margin:0}
+    .pace-summary>div{font-size:12px;min-height:24px}
+    .pace-summary b{font-size:13px}
+    .pace-toolbar{border-top:1px solid var(--line);padding-top:6px}
+  }
+  @media(max-width:680px){
+    .q-card .topic-line{gap:9px;padding-block:10px;min-height:50px}
+    #topicName svg{height:26px;width:26px;padding:4px}
+    #streak,.solve-clock{font-size:12px;gap:3px}
+    #streak b{font-size:14px}
+    #streak svg{width:17px}
+    #strikeBtn{width:37px}
+    .q-position{flex-direction:column;gap:2px;align-items:flex-start}
+    #pace{padding:12px;gap:6px}
+    .pace-summary{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+    .pace-summary>div{justify-content:flex-start;flex-wrap:wrap;gap:3px}
+    .pace-summary>div:first-of-type{justify-content:flex-end}
+    .pace-summary>div:first-of-type>span{font-size:0}
+    .pace-summary>div:first-of-type>span:before{content:"TB mỗi câu";font-size:12px}
+    .pace-summary>div:last-child{justify-content:flex-end}
+    .pace-summary>div:last-child>span{display:none}
+    #slowest{font-size:12px;padding:6px}
+    #slowest:before{content:"Lâu nhất · "}
+    .pace-toolbar{font-size:12px}
+    #pacePages{gap:3px}
+    #paceRange{min-width:62px}
+    #pacePages button{width:33px;height:33px}
+    .rev-head{flex-wrap:wrap}
+    .rev-time svg{display:none}
+    .rev-time{font-size:11px}
+  }
+  @media(max-width:390px){
+    #paceRange{font-size:11px}
+    .pace-toolbar>span{font-size:0}
+    .pace-toolbar>span:before{content:"Chọn cột để xem";font-size:12px}
+    .pace-summary{grid-template-columns:1fr auto}
+    .pace-summary>div{font-size:11px}
+    .pace-summary h2{font-size:15px}
+    .pace-summary>div:nth-child(3){display:block}
+    #strikeBtn{width:34px}
+    #topicName svg{display:none}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
@@ -1633,6 +1747,7 @@
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span><div><h3>Sổ công thức</h3><p>Đổi chương bằng hai mũi tên. Ở chương 2, thử tăng hoặc giảm cầu trên đồ thị. Sổ được ẩn khi thi thử.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg></span><div><h3>Nháp và máy tính</h3><p>Ghi từng bước giải cho mỗi câu. Máy tính thực hiện phép tính theo thứ tự nhập. Xem lại nháp sau khi nộp.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></span><div><h3>Tập trung</h3><p>Bấm biểu tượng khung ngắm để ẩn danh sách câu và đồng hồ. Thời gian vẫn được tính.</p></div></div>
+          <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M9 9a3 3 0 0 1 3-5h1a4 4 0 0 1 4 2M7 17c2 5 12 3 9-2"/></svg></span><div><h3>Loại trừ</h3><p>Bấm biểu tượng gạch ngang rồi chọn một phương án để gạch. Bấm vào phương án đã gạch để khôi phục. Cả hai thao tác đều không chấm bài.</p></div></div>
           <p class="guide-tip">Chương 6 có phần lý thuyết trong Sổ công thức. Bộ đề vi mô gốc chưa có câu thuộc chương này.</p>
         </section>
         <section id="guide2" aria-label="Ôn lại" hidden>
@@ -1640,12 +1755,14 @@
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></span><div><h3>Câu cần ôn</h3><p>Câu sai được gộp giữa các đề. Khi bạn trả lời đúng và nộp bài, câu đó tự rời danh sách cần ôn.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg></span><div><h3>Theo dõi tiến độ</h3><p>Mỗi câu từng làm đúng chỉ tính một lần. Biểu đồ 7 ngày và điểm cao nhất của bài làm trọn bộ dựa trên 50 lượt nộp gần nhất.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 13l5 5L20 6"/></svg></span><div><h3>Tiếp tục bài dở</h3><p>Chọn <b>Tiếp tục</b> trên trang chủ để quay lại đúng câu đang làm. Bắt đầu bài mới sẽ thay bài cũ và phần nháp.</p></div></div>
+          <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg></span><div><h3>Nhịp làm bài</h3><p>Đồng hồ từng câu dừng khi chấm. Đổi tab sẽ tạm dừng cả hai đồng hồ. Sau khi nộp bài, chọn một cột để mở câu tương ứng. Chuỗi đúng tính theo thứ tự kiểm tra. Khi thi thử hoặc nộp bài còn đáp án chưa kiểm tra, kết quả tính chuỗi theo thứ tự đề.</p></div></div>
           <p class="guide-tip">Tiến độ, câu đã lưu và nháp được lưu trên trình duyệt của thiết bị này.</p>
         </section>
         <section id="guide3" aria-label="Phím tắt" hidden>
           <div class="key-row">Chọn đáp án<span><kbd>A</kbd><kbd> </kbd><kbd>B</kbd><kbd> </kbd><kbd>C</kbd><kbd> </kbd><kbd>D</kbd></span></div>
           <div class="key-row">Kiểm tra hoặc tiếp tục<span><kbd>E</kbd><kbd>n</kbd><kbd>t</kbd><kbd>e</kbd><kbd>r</kbd></span></div>
           <div class="key-row">Câu trước hoặc câu tiếp<span><kbd>←</kbd><kbd> </kbd><kbd>→</kbd></span></div>
+          <div class="key-row">Gạch một phương án<span><kbd>X</kbd></span></div>
           <div class="key-row">Lưu hoặc bỏ lưu câu<span><kbd>S</kbd></span></div>
           <div class="key-row">Đóng cửa sổ<span><kbd>E</kbd><kbd>s</kbd><kbd>c</kbd></span></div>
           <p class="guide-tip">Phím tắt làm bài tạm ngưng khi bạn đang gõ trong nháp hoặc mở Sổ công thức.</p>
@@ -1675,13 +1792,17 @@
     <main class="quiz-layout">
       <div class="quiz-main">
         <article class="q-card">
-          <div class="topic-line"><span id="topicName"></span><span id="edition"></span></div>
+          <div class="topic-line"><span id="topicName"></span><span id="edition"></span>
+            <span id="streak" hidden role="status"><svg class="flame" viewBox="0 0 32 36" aria-hidden="true"><path fill="#ff813f" d="M14 1c8 4 11 10 10 15 2-1 3-3 3-5 8 12 1 24-11 24S-2 23 5 12c0 2 1 4 3 5C7 10 16 8 14 1Z"/><path fill="#ffca4a" d="M16 10c1 7-10 9-8 17a9 9 0 0 0 17-5l-3 2c1-6-2-11-6-14Z"/><path fill="#fff9b6" d="M16 21c1 4-4 5-4 9a5 5 0 0 0 10-1c0-3-3-6-6-8Z"/></svg><b id="streakCount"></b><span>câu liên tiếp</span></span>
+            <span class="solve-clock" title="Thời gian làm câu này"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg><span id="solveTime">00:00</span></span></div>
           <div class="q-head">
-            <span id="qCounter" class="q-counter">Câu 1</span>
-            <span id="qBadge" class="badge"></span>
+            <div class="q-position"><span id="qCounter" class="q-counter">Câu 1</span>
+            <span id="qBadge" class="badge"></span></div>
             <span class="q-head-spacer"></span>
             <span id="qStatus" class="status-pill hidden"></span>
-            <div class="question-tools"><button type="button" id="draftBtn" aria-label="Nháp và máy tính" title="Nháp và máy tính" class="link-btn" aria-expanded="false" aria-controls="scratch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg>Nháp</button><button id="questionNotes" title="Sổ công thức" aria-label="Sổ công thức" class="link-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Công thức</span></button><button type="button" id="bmBtn" class="icon-btn bm-btn" title="Lưu câu để xem lại sau khi nộp bài (phím S)" aria-label="Lưu câu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button></div>
+            <div class="question-tools">
+              <button type="button" id="strikeBtn" title="Gạch một phương án (X)" aria-label="Gạch một phương án" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M9 9a3 3 0 0 1 3-5h1a4 4 0 0 1 4 2M7 17c2 5 12 3 9-2"/></svg><span>Loại trừ</span></button>
+              <button type="button" id="draftBtn" aria-label="Nháp và máy tính" title="Nháp và máy tính" class="link-btn" aria-expanded="false" aria-controls="scratch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg>Nháp</button><button id="questionNotes" title="Sổ công thức" aria-label="Sổ công thức" class="link-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Công thức</span></button><button type="button" id="bmBtn" class="icon-btn bm-btn" title="Lưu câu để xem lại sau khi nộp bài (phím S)" aria-label="Lưu câu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button></div>
           </div>
           <h2 id="qText" class="q-text" tabindex="-1"></h2>
           <div id="scratch" hidden>
@@ -1695,6 +1816,7 @@
               <div id="keys"><button type="button">AC</button><button type="button">⌫</button><button type="button">±</button><button type="button">÷</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">×</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">−</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">+</button><button type="button">0</button><button type="button">,</button><button type="button">=</button></div>
             </div>
           </div>
+          <div id="strikeHelp" hidden role="status">Chọn một phương án để gạch. Bấm lại phương án đã gạch để khôi phục.<button type="button" id="cancelStrike">Hủy</button></div>
           <div id="options" class="options" role="group" aria-label="Các đáp án"></div>
           <div id="feedback" class="feedback hidden" aria-live="polite" tabindex="-1"></div>
           <div class="q-actions">
@@ -1705,7 +1827,7 @@
             <button type="button" id="nextBtn" class="btn btn-primary">Câu tiếp →</button>
           </div>
         </article>
-        <p class="kbd-hint"><kbd>A</kbd> – <kbd>D</kbd> Chọn đáp án　 <kbd>Enter</kbd> Kiểm tra hoặc tiếp tục　 <kbd>S</kbd> Lưu câu　 <kbd>←</kbd> <kbd>→</kbd> Chuyển câu</p>
+        <p class="kbd-hint"><kbd>A</kbd> – <kbd>D</kbd> Chọn đáp án　 <kbd>Enter</kbd> Kiểm tra hoặc tiếp tục　 <kbd>X</kbd> Loại trừ　 <kbd>S</kbd> Lưu câu　 <kbd>←</kbd> <kbd>→</kbd> Chuyển câu</p>
       </div>
       <aside class="quiz-side" id="sideDock">
         <div id="navigator" class="side-card">
@@ -1826,6 +1948,25 @@
         <button data-score="empty"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span>Bỏ trống</span><b id="statEmpty">0</b></button>
         <div><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span>Thời gian</span><b id="statTime">00:00</b></div>
       </div>
+      <section id="pace" aria-label="Nhịp làm bài" hidden>
+        <div class="pace-summary">
+          <h2><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l4-9 4 18 3-9h4"/></svg> Nhịp làm bài</h2>
+          <div><span>Trung bình mỗi câu đã xem</span><b id="meanTime"></b></div>
+          <div><span id="bestLabel"></span><b><svg class="flame" viewBox="0 0 32 36" aria-hidden="true"><path fill="#ff813f" d="M14 1c8 4 11 10 10 15 2-1 3-3 3-5 8 12 1 24-11 24S-2 23 5 12c0 2 1 4 3 5C7 10 16 8 14 1Z"/><path fill="#ffca4a" d="M16 10c1 7-10 9-8 17a9 9 0 0 0 17-5l-3 2c1-6-2-11-6-14Z"/><path fill="#fff9b6" d="M16 21c1 4-4 5-4 9a5 5 0 0 0 10-1c0-3-3-6-6-8Z"/></svg><span id="bestRun"></span></b></div>
+          <div><span>Lâu nhất</span><button id="slowest" type="button"></button></div>
+        </div>
+        <div class="pace-plot">
+          <div class="pace-toolbar">
+            <span>Chọn cột để xem lại câu</span>
+            <div id="pacePages" hidden>
+              <button id="pacePrev" aria-label="Nhóm trước"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+              <select id="paceRange" aria-label="Chọn nhóm câu trên biểu đồ"></select>
+              <button id="paceNext" aria-label="Nhóm tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div id="timeBars" role="group" aria-label="Thời gian theo số câu"></div>
+        </div>
+      </section>
       <div class="report-body">
         <aside class="report-side">
           <section class="break-card">
@@ -2943,8 +3084,7 @@ function saveState() {
   if (!state) return;
   try {
     if (!state.finished) {
-      state.timeBase = elapsedMs();
-      state.runSince = Date.now();
+      tickSession();
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) { /* ignore */ }
@@ -3701,6 +3841,145 @@ function makeOptsOrder(shuffleOptions) {
   }
   return out;
 }
+// Time spent thinking ends when a question is checked. The session clock also includes reading feedback.
+function tickSession() {
+  const now = Date.now();
+  if (state.runSince) {
+    const dt = Math.max(0,now-state.runSince);
+    const id = state.order[state.idx];
+    state.timeBase += dt;
+    if (!state.checked[id]) state.spent[id] = (state.spent[id] || 0) + dt;
+  }
+  state.runSince = document.hidden ? null : now;
+}
+function updateQuestionTime() {
+  const id = state.order[state.idx];
+  const live = !state.checked[id] && state.runSince ? Math.max(0,Date.now()-state.runSince) : 0;
+  $("#solveTime").textContent = formatTime((state.spent[id] || 0)+live);
+}
+function streakFor(ids) {
+  let current = 0, best = 0;
+  for (const id of ids) {
+    current = resultKind(id) === "correct" ? current+1 : 0;
+    best = Math.max(best,current);
+  }
+  return {current,best};
+}
+function showStreak() {
+  const badge = $("#streak");
+  const count = state.mode === "exam" ? 0 : streakFor(state.checkOrder).current;
+  badge.hidden = !count;
+  $("#streakCount").textContent = count;
+  badge.title = count + " câu đúng liên tiếp theo thứ tự kiểm tra";
+  badge.setAttribute("aria-label",badge.title);
+  badge.classList.toggle("hot",count>=3);
+}
+
+function setStrike(enabled) {
+  $("#strikeBtn").setAttribute("aria-pressed",String(enabled));
+  $("#strikeHelp").hidden = !enabled;
+  $("#options").classList.toggle("striking",enabled);
+}
+$("#strikeBtn").onclick = () => setStrike($("#strikeHelp").hidden);
+function markExcluded(q,orig,excluded) {
+  if (state.answers[q.id]?.includes(orig)) {
+    toast("Bỏ chọn đáp án này trước khi gạch.");
+    return;
+  }
+  state.excluded[q.id] = excluded.includes(orig) ? excluded.filter(x=>x!==orig) : [...excluded,orig];
+  setStrike(false);
+  saveState();
+  renderQuestion();
+  restoreOptionFocus(orig);
+}
+
+function durationText(ms) {
+  if (ms == null) return "—";
+  if (ms < 1000) return "<1s";
+  return ms < 60000 ? Math.floor(ms/1000)+"s" : formatTime(ms);
+}
+let paceFirst = 0, paceSize = 0, paceMax = 0;
+function renderPace() {
+  const times = state.order.map(id=>state.spent?.[id]);
+  const seen = times.filter(Number.isFinite);
+  $("#pace").hidden = !seen.length;
+  if (!seen.length) return;
+  paceFirst = 0;
+  paceMax = Math.max(...seen);
+  const mean = seen.reduce((sum,t)=>sum+t,0)/seen.length;
+  $("#meanTime").textContent = durationText(mean);
+  const longest = times.indexOf(paceMax);
+  $("#slowest").dataset.jump = longest;
+  $("#slowest").textContent = `Câu ${longest+1} · ${durationText(paceMax)} ↗`;
+  const byOrder = state.mode === "exam" || state.order.some(id=>state.answers[id]?.length && !state.checked[id]);
+  $("#bestRun").textContent = streakFor(byOrder ? state.order : state.checkOrder).best + " câu";
+  $("#bestLabel").textContent = byOrder ? "Chuỗi đúng theo đề" : "Chuỗi đúng dài nhất";
+  drawPace();
+}
+function drawPace() {
+  const chart = $("#timeBars");
+  if (!state?.finished || !chart.clientWidth) return;
+  const total = state.order.length;
+  const size = Math.max(1,Math.min(20,Math.floor(chart.clientWidth / 34)));
+  paceSize = size;
+  paceFirst = Math.floor(paceFirst/size)*size;
+  const end = Math.min(total,paceFirst+size);
+  $("#pacePages").hidden = total <= size;
+  const pages = $("#paceRange");
+  pages.innerHTML = Array.from({length:Math.ceil(total/size)},(_,i)=>{
+    const start = i*size;
+    return `<option value="${start}">${start+1}–${Math.min(start+size,total)} / ${total}</option>`;
+  }).join("");
+  pages.value = String(paceFirst);
+  $("#pacePrev").disabled = !paceFirst;
+  $("#paceNext").disabled = end===total;
+  chart.innerHTML = state.order.slice(paceFirst,end).map((id,i)=>{
+    const kind = resultKind(id), ms = state.spent[id], index = i+paceFirst;
+    const [symbol,status] = {correct:["✓","Đúng"],wrong:["×","Sai"],empty:["–","Bỏ trống"]}[kind];
+    const label = `Câu ${index+1} · ${status} · ${ms == null ? "Chưa ghi thời gian" : formatTime(ms)}`;
+    const height = ms == null ? 0 : Math.max(5,Math.round(100*ms/(paceMax || 1)));
+    return `<button type="button" class="bar ${kind}" data-jump="${index}" title="${label}" aria-label="Xem ${label}">
+      <span>${symbol}</span><small>${esc(durationText(ms))}</small><i><b style="height:${height}%"></b></i><strong>${index+1}</strong></button>`;
+  }).join("");
+}
+$("#paceRange").onchange = e => { paceFirst = Number(e.target.value); drawPace(); };
+$("#pacePrev").onclick = () => { paceFirst -= paceSize; drawPace(); };
+$("#paceNext").onclick = () => { paceFirst += paceSize; drawPace(); };
+new ResizeObserver(() => {
+  if (state?.finished && !$("#pace").hidden) drawPace();
+}).observe($("#timeBars"));
+$("#pace").onclick = e => {
+  const jump = e.target.closest("[data-jump]");
+  if (!jump) return;
+  const id = state.order[Number(jump.dataset.jump)];
+  if ($("#reviewChapter").value || reviewFilter !== "all") {
+    $("#reviewChapter").value = "";
+    applyReview("all",false);
+  }
+  const item = document.querySelector(`[data-review="${id}"]`);
+  if (!item.classList.contains("testing")) {
+    revealSolution(item,true);
+    syncExpand();
+  }
+  $(".to-chart")?.remove();
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "to-chart";
+  back.textContent = "↑ Trở lại biểu đồ";
+  back.onclick = () => {
+    paceFirst = Number(jump.dataset.jump);
+    drawPace();
+    $("#pace").scrollIntoView({block:"center",behavior:"instant"});
+    $("#timeBars").querySelector(`[data-jump="${jump.dataset.jump}"]`)?.focus({preventScroll:true});
+  };
+  item.append(back);
+  item.tabIndex = -1;
+  item.focus({preventScroll:true});
+  item.scrollIntoView({block:"start",behavior:"instant"});
+};
+
+
+$("#cancelStrike").onclick = () => { setStrike(false); $("#strikeBtn").focus(); };
 function startQuiz(mode, shuffleQuestions, shuffleOptions, ids, customLabel = "") {
   clearAdvance();
   const order = (ids && ids.length ? ids.slice() : poolIds());
@@ -3718,6 +3997,9 @@ function startQuiz(mode, shuffleQuestions, shuffleOptions, ids, customLabel = ""
     optsOrder: makeOptsOrder(shuffleOptions),
     answers: {},
     checked: {},
+    checkOrder: [],
+    excluded: {},
+    spent: {},
     bookmarks: loadBookmarks(),
     idx: 0,
     timeBase: 0,
@@ -3739,6 +4021,10 @@ function resumeQuiz(saved) {
   mapFilter = "all";
   $("#scratch").dataset.id = "";
   state = saved;
+  state.checked ??= {};
+  state.spent ??= {};
+  state.excluded ??= {};
+  state.checkOrder ??= [];
   state.bookmarks = Object.assign({}, state.bookmarks || {}, loadBookmarks());
   saveBookmarks(state.bookmarks);
   state.runSince = state.finished ? null : Date.now();
@@ -3772,6 +4058,7 @@ function stopTimer() {
 function updateTimer() {
   const el = $("#timer");
   if (!state) { el.textContent = "00:00"; return; }
+  if (!state.finished) updateQuestionTime();
   el.textContent = formatTime(state.finished ? state.timeBase : elapsedMs());
 }
 
@@ -3803,6 +4090,7 @@ function renderQuestion(autoPending) {
   const isCorrect = checked && sameSet(ans, q.a);
   const required = q.a.length;
 
+  updateQuestionTime();
   $("#qCounter").textContent = `Câu ${idx + 1} / ${total}`;
 
   $("#topicName").innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${topicIcons[q.ch]}"/></svg>Chương ${q.ch} · ${CHAPTERS[q.ch]}`;
@@ -3819,6 +4107,9 @@ function renderQuestion(autoPending) {
     status.classList.remove("hidden");
   }
 
+  if (focusQuestionOnRender || checked) setStrike(false);
+  $("#strikeBtn").hidden = checked;
+  showStreak();
   $("#questionNotes").hidden = state.mode === "exam";
   $("#edition").textContent = q.edit ? "Đã hiệu chỉnh" : q.lesson ? "Vừa bổ sung" : "";
   updateDraft(q);
@@ -3831,6 +4122,8 @@ function renderQuestion(autoPending) {
     const isKey = q.a.includes(orig);
     let cls = "option" + (required > 1 ? " multi" : "");
     if (selected) cls += " selected";
+    const crossed = !checked && state.excluded[q.id]?.includes(orig);
+    if (crossed) cls += " crossed";
     if (checked) {
       if (isKey) cls += " correct";
       if (selected && !isKey) cls += " wrong";
@@ -3839,6 +4132,7 @@ function renderQuestion(autoPending) {
     }
     return `<button type="button" class="${cls}" data-orig="${orig}" aria-pressed="${selected}" ${checked ? "disabled" : ""}>
       <span class="letter">${letter}</span>
+      ${crossed ? '<span class="restore-label">Bấm để khôi phục</span>' : ""}
       <span class="opt-text">${fmt(q.opts[orig])}</span>
     </button>`;
   }).join("");
@@ -4017,6 +4311,11 @@ function toggleOption(orig) {
   if (!state) return;
   const q = currentQ();
   if (state.checked[q.id]) return;
+  const excluded = state.excluded[q.id] || [];
+  if (!$("#strikeHelp").hidden || excluded.includes(orig)) {
+    markExcluded(q,orig,excluded);
+    return;
+  }
   const required = q.a.length;
   let arr = (state.answers[q.id] || []).slice();
   if (required === 1) {
@@ -4051,7 +4350,9 @@ function checkAnswer() {
   const q = currentQ();
   if (state.checked[q.id]) return;
   if (!(state.answers[q.id] || []).length) return;
+  tickSession();
   state.checked[q.id] = true;
+  state.checkOrder.push(q.id);
   saveState();
   const autoNext = state.mode === "quiz" && state.auto !== false && !q.lesson && $("#scratch").hidden;
   renderQuestion(autoNext);
@@ -4068,6 +4369,7 @@ function goTo(idx) {
   if (idx < 0 || idx >= state.order.length) return;
   closeMap();
   clearAdvance();
+  tickSession();
   state.idx = idx;
   saveState();
   focusQuestionOnRender = true;
@@ -4103,9 +4405,9 @@ async function requestSubmit() {
 function finishQuiz() {
   if (!state) return;
   clearAdvance();
+  tickSession();
   state.finished = true;
   state.submittedAt = Date.now();
-  state.timeBase = elapsedMs();
   state.runSince = null;
   stopTimer();
   const stats = computeStats();
@@ -4192,6 +4494,7 @@ function renderResults() {
   renderReview();
   renderBreakdown();
   renderAnalysis(s);
+  renderPace();
   $("#resultTitle").focus({preventScroll:true});
 }
 $("#toggleChapters").onclick = e => {
@@ -4241,6 +4544,7 @@ function renderReview() {
         <span class="rev-num">Câu ${order.get(id)}</span>
         <span class="rev-source">Ch. ${q.ch} · ${sourceLabel(id)}</span>
         <span class="rev-tag ${kind}">${label}</span>
+        ${state.spent?.[id] == null ? "" : `<span class="rev-time" title="Thời gian làm câu này"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg>${durationText(state.spent[id])}</span>`}
         <button type="button" class="mark-review" data-mark="${id}" aria-pressed="${saved}" aria-label="${saved ? "Bỏ lưu" : "Lưu"} câu ${order.get(id)}">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>
         </button>
@@ -4631,6 +4935,11 @@ document.addEventListener("keydown", (e) => {
     if (state.mode === "exam" || state.checked[q.id]) nextQuestion();
     return;
   }
+  if (!state.checked[q.id] && (e.key.toLowerCase() === "x" || (e.key === "Escape" && !$("#strikeHelp").hidden))) {
+    e.preventDefault();
+    if (!e.repeat) setStrike($("#strikeHelp").hidden);
+    return;
+  }
   if (e.key === "s" || e.key === "S") {
     e.preventDefault();
     toggleBookmark();
@@ -4657,11 +4966,15 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Boot ---------- */
-window.addEventListener("beforeunload", () => { if (state && !state.finished) saveState(); });
+window.addEventListener("beforeunload", () => { if (state && !state.finished && !$("#quizScreen").classList.contains("hidden")) saveState(); });
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden" && state && !state.finished) {
+  if (!state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
+  if (document.hidden) {
     stopCountdown();
     saveState();
+  } else {
+    state.runSince = Date.now();
+    updateTimer();
   }
 });
 

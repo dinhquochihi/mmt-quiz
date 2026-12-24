@@ -26,6 +26,11 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 
 ## Làm bài và xem kết quả
 
+- **Loại trừ** hoặc phím **X** cho phép gạch một phương án chưa chọn. Bấm lại phương án đã gạch để khôi phục. Cả hai thao tác đều giữ nguyên câu trả lời và không kích hoạt chấm nhanh. Dấu gạch được lưu theo từng câu của bài dở.
+- **Đồng hồ từng câu** cộng thời gian các lần quay lại, kể cả lúc dùng nháp hoặc tra công thức. Đồng hồ này dừng khi kiểm tra đáp án. Tổng thời gian vẫn tính lúc đọc lời giải trong bài. Cả hai tạm dừng khi tab bị ẩn hoặc khi thoát về trang chủ.
+- **Chuỗi đúng** khi luyện tính theo thứ tự kiểm tra. Nếu thi thử hoặc nộp bài còn đáp án chưa kiểm tra, báo cáo tính chuỗi theo thứ tự đề. Thi thử chỉ hiển thị chuỗi sau khi nộp bài.
+- **Nhịp làm bài** hiển thị thời gian trung bình trên những câu đã xem, câu lâu nhất và biểu đồ từng câu. Bấm cột để mở đáp án, dùng **Trở lại biểu đồ** để quay về đúng nhóm câu. Có thể chọn nhóm trực tiếp ở bài dài. Thời gian từng câu chỉ được ghi nhận từ phiên bản này.
+
 - Chọn biểu tượng lưới trên điện thoại để mở bảng câu hỏi. Trên máy tính, bảng nằm bên phải. Lọc **Tất cả**, **Trống** hoặc **Đã lưu** để chuyển đến câu cần xem. Khi thi thử, bảng chỉ hiển thị trạng thái đã chọn hay bỏ trống.
 - Trong **Quiz nhanh**, dùng công tắc **Tự chuyển** để chọn nhịp làm bài. Lựa chọn được lưu theo bài dở. Khi bật, thời gian chờ là 5 giây. Câu có lời giải hoặc đang mở nháp vẫn chờ bạn bấm tiếp.
 - Kết quả hiển thị tỉ lệ đúng và điểm quy đổi theo thang 10. Mỗi lượt câu có trọng số bằng nhau, câu trống vẫn nằm trong tổng số câu. Bấm số câu đúng, sai hoặc bỏ trống để xem nhóm tương ứng. Có thể lọc tiếp theo chương và mở hoặc thu gọn lời giải.
