@@ -151,8 +151,6 @@
     .drills button{font-size:13px}
   }
 
-  .q-guide{display:flex;align-items:center;gap:12px;color:var(--amber);font-size:13px;font-weight:800}
-  .q-guide:has(#edition:empty):has([hidden]){display:none}
   #questionNotes{margin-left:auto;min-height:32px}
   .reason{font-size:15px;line-height:1.6;color:var(--text);margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
   .reason b{display:block;font-weight:900}
@@ -177,7 +175,6 @@
   #picker h2,.setup #setupTitle{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:900;letter-spacing:-.025em;margin:0 0 16px}
   #notesBtn{color:var(--accent);font-weight:800}
   #newTotal{background:var(--solid);color:white;border-radius:8px;padding:1px 6px;font-size:12px;margin-left:3px}
-  .q-card{border-top:4px solid var(--solid)}
   .option:not(:disabled):hover{box-shadow:0 4px 14px #3147910f}
   .option:active:not(:disabled){transform:scale(.995)}
 
@@ -468,59 +465,11 @@
   .pal-btn.current{outline:2px solid var(--accent); outline-offset:2px}
 
   /* ---------- Result ---------- */
-  .result-wrap{max-width:1020px; margin:0 auto; padding:40px 22px 80px}
-  .score-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:26px;
-    box-shadow:var(--shadow); padding:34px;
-    display:grid; grid-template-columns:210px minmax(0,1fr); gap:38px; align-items:center;
-  }
-  .ring{
-    --pct:0; width:190px; height:190px; border-radius:50%; margin:0 auto;
-    background:conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--surface-2) 0);
-    display:grid; place-items:center; position:relative;
-    box-shadow:inset 0 0 0 1px var(--line);
-  }
-  .ring-inner{
-    width:144px; height:144px; border-radius:50%; background:var(--surface);
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    border:1px solid var(--line);
-  }
-  .ring-inner strong{font-size:38px; letter-spacing:-.04em; line-height:1}
-  .ring-inner span{font-size:11.5px; color:var(--muted); margin-top:5px}
-  .score-copy h1{margin:12px 0 6px; font-size:32px; letter-spacing:-.03em}
-  .score-copy > p{margin:0; color:var(--muted); font-size:14.5px}
-  .score-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:22px 0}
-  .score-stats div{background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:11px 12px}
-  .score-stats b{display:block; font-size:21px; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
-  .score-stats span{font-size:11px; color:var(--muted)}
-  .result-actions{display:flex; gap:9px; flex-wrap:wrap}
-  .review-section{margin-top:30px}
-  .review-head{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
-  .review-head h2{margin:0; font-size:20px; letter-spacing:-.02em}
-  .tabs{display:flex; flex-wrap:wrap; gap:4px; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:4px}
-  .tab{
-    border:0; background:transparent; color:var(--muted); padding:7px 11px;
-    border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer;
-  }
-  .tab.active{background:var(--surface); color:var(--text); box-shadow:0 2px 6px rgba(15,23,42,.08)}
-  .tab span{font-size:10.5px; opacity:.7; margin-left:4px}
-  .review-list{display:grid; gap:11px}
-  .rev-item{
-    background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--muted);
-    border-radius:14px; padding:16px 18px;
-  }
-  .rev-item.correct{border-left-color:var(--green)}
-  .rev-item.wrong{border-left-color:var(--red)}
-  .rev-item.empty{border-left-color:var(--amber)}
-  .rev-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
-  .rev-num{font-size:12px; font-weight:800; color:var(--accent)}
+  .review-list{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
   .rev-tag{font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px}
   .rev-tag.correct{color:var(--green); background:var(--green-soft)}
   .rev-tag.wrong{color:var(--red); background:var(--red-soft)}
   .rev-tag.empty{color:var(--amber); background:var(--amber-soft)}
-  .rev-tag.bm{color:var(--accent); background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
-  button.rev-unbookmark{font:inherit; cursor:pointer}
-  .rev-item.pinned{border-left-color:var(--accent); box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)}
   .rev-q{margin:9px 0 11px; font-size:15.5px; font-weight:650; line-height:1.55; white-space:pre-line}
   .rev-opt{
     display:flex; align-items:center; gap:9px; padding:7px 10px; margin:5px 0;
@@ -619,11 +568,6 @@
   @media (max-width:980px){
     .quiz-layout{grid-template-columns:1fr; gap:16px}
     .quiz-side{position:static; order:2}
-    .score-card{grid-template-columns:1fr; text-align:center; gap:24px}
-    .score-copy h1{font-size:27px}
-    .score-stats{grid-template-columns:repeat(2,1fr)}
-    .result-actions{justify-content:center}
-    .review-head{align-items:flex-start}
   }
   @media (max-width:620px){
     .topbar{padding:10px 13px; gap:8px}
@@ -635,10 +579,6 @@
     .q-actions .btn{flex:1}
     .q-actions .btn-ghost{flex:0 0 auto}
     .kbd-hint{display:none}
-    .score-card{padding:24px 18px}
-    .ring{width:160px; height:160px}
-    .ring-inner{width:120px; height:120px}
-    .ring-inner strong{font-size:31px}
     .rev-item{padding:14px}
     .rev-opt{flex-wrap:wrap}
     .rev-tags{justify-content:flex-start; width:100%; margin-left:34px}
@@ -666,7 +606,6 @@
   .legend span,.pal-btn,.tab span,.rev-tag,.mini{font-size:12px}
   .stats-line,.link-btn,.rev-opt,.mistake-chip{font-size:14px}
   .mistake-chip{min-height:38px}
-  .result-actions .btn{min-height:44px}
   .q-card,.side-card,.start-card,.review-list{overflow-wrap:anywhere}
   .option .opt-text,.rev-opt-text{font-weight:550}
   .mode-card.selected::after{pointer-events:none}
@@ -679,7 +618,6 @@
   }
   .btn-sm{min-height:40px}
   .icon-btn{height:40px;width:40px}
-  .result-theme{position:absolute;top:12px;right:12px}
   #resultScreen{position:relative}
   .eyebrow{font-size:14px;font-weight:700;color:var(--accent)}
   .progress-line{top:65px}
@@ -736,12 +674,7 @@
     .fb-auto{font-size:13px;gap:6px}
     .fb-stop{font-size:13px;min-height:40px}
     .fb-auto-bar{flex-basis:100%}
-    .score-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-    .score-stats div{padding:10px 1px;border:0}
-    .score-stats b{font-size:16px}
     .result-wrap{padding-inline:12px}
-    .result-actions .btn{flex:1;padding-inline:8px;font-size:13px}
-    .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}
     .rev-tags:empty{display:none}
     .rev-opt-text{flex:1}
   }
@@ -870,7 +803,6 @@
   .progress-line{height:4px}
   .q-card{border-radius:22px}
   .q-counter{font-size:15px}
-  .q-guide{justify-content:flex-end;gap:6px;flex-wrap:wrap}
   #edition{margin-right:auto;font-weight:750}
   #draftBtn,#questionNotes{margin:0;min-height:34px;text-decoration:none;background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;border-radius:10px;font-size:13px}
   #draftBtn{display:inline-flex;align-items:center;gap:5px}
@@ -882,9 +814,6 @@
   .option .opt-text{font-weight:650}
   .option .letter{border-radius:10px}
   .feedback{scroll-margin-block:85px}
-  .rev-head button[data-mark]{cursor:pointer;border:1px solid var(--line);border-radius:9px;color:var(--accent);background:var(--surface-2);min-height:34px}
-  .rev-head button[aria-pressed=true]{background:var(--amber-soft);color:var(--amber)}
-  .rev-head button[data-mark]:hover{border-color:currentColor}
   .draft-review{background:var(--surface-2);padding:12px;border-radius:10px;margin-top:12px}
   .draft-review summary{font-weight:800;color:var(--accent);cursor:pointer}
   .draft-review p{white-space:pre-wrap;line-height:1.6;margin-bottom:2px}
@@ -902,11 +831,6 @@
   #keys button:last-child{grid-column:span 2;background:var(--solid);color:white}
   #keys button:hover{border-color:var(--accent)}
   #keys button:active{transform:scale(.96)}
-  .score-card{background:linear-gradient(120deg,var(--accent-soft),var(--surface) 48%)}
-  .ring{background:conic-gradient(#059175 calc(var(--pct) * 1%),var(--line) 0)}
-  .ring-inner strong{color:var(--accent)}
-  .score-copy h1{letter-spacing:-.04em}
-  .score-stats div{background:var(--surface)}
   #statCorrect{color:var(--green)}
   #statWrong{color:var(--red)}
   #statEmpty{color:var(--amber)}
@@ -953,15 +877,10 @@
     #draft{max-height:160px}
     .topbar{padding-inline:9px;gap:4px}
     .q-counter{font-size:13px}
-    .q-guide{margin-top:7px}
     .q-head .badge{padding:3px 5px;font-size:11px}
     #draftBtn,#questionNotes{font-size:12px;padding:5px 7px;min-height:37px}
     #edition{font-size:12px}
     #topicBars button{gap:6px 10px;font-size:13px}
-    .score-card{gap:14px}
-    .score-copy h1{font-size:25px}
-    .ring{width:132px;height:132px}
-    .ring-inner{width:108px;height:108px}
   }
   @media(max-width:396px){
     .tools{gap:1px}
@@ -1156,6 +1075,346 @@
     .refine select{height:34px;padding-block:3px}
     .found-summary{min-height:30px}
     #resetFilters{padding:3px}
+  }
+
+  /* Quiz */
+  #quizScreen,#resultScreen{background:linear-gradient(180deg,var(--accent-soft),transparent 360px),var(--bg)}
+  .topbar,.report-nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;background:#073942;color:#fff;border:none;gap:14px;padding:10px max(20px,calc((100% - 1152px)/2))}
+  .topbar .icon-btn,.report-nav .icon-btn{color:#fff;background:#ffffff0c;border-color:#ffffff32;border-radius:12px}
+  .topbar .icon-btn:hover,.report-nav .icon-btn:hover{background:#ffffff22}
+  .topbar button:focus-visible,.report-nav button:focus-visible,.result-actions button:focus-visible{outline:3px solid white;outline-offset:2px}
+  .topbar-right{flex-shrink:0}
+  .brand{font-weight:850;font-size:17px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+  #modeChip{background:#16605e;color:#b7fbe1;padding:5px 12px;font-size:13px;border:none}
+  #focusBtn[aria-pressed=true]{background:#baf3dd;color:#103b41}
+  .timer{display:flex;align-items:center;gap:7px;font:800 16px "Nunito Variable",sans-serif;font-variant-numeric:tabular-nums;color:white;border:none;background:none;padding:0 8px}
+  .timer svg{color:#98dece;width:18px}
+  #submitBtn{background:#dff98a;color:#183a26;padding:9px 21px;font-size:15px}
+  .progress-line{top:68px;height:4px;background:var(--line)}
+  #progressFill{background:linear-gradient(90deg,#04a287,#8dd789)}
+  .quiz-layout{max-width:1196px;grid-template-columns:minmax(0,1fr) 322px;gap:24px;padding-top:26px}
+  .quiz-main{min-width:0}
+  .q-card{border:1px solid var(--line);border-radius:24px;padding:0 29px}
+  .topic-line{display:flex;align-items:center;gap:8px;margin:0 -29px;padding:15px 29px;border-bottom:1px solid var(--line);border-radius:24px 24px 0 0;background:color-mix(in srgb,var(--accent-soft) 40%,var(--surface))}
+  #topicName{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.35;font-weight:830;color:var(--accent-2)}
+  #topicName svg{flex:none}
+  #edition:not(:empty){margin:0 0 0 auto;white-space:nowrap;border-radius:7px;font-size:12px;color:var(--amber);background:var(--amber-soft);padding:4px 9px}
+  .q-head{padding-top:17px;gap:10px}
+  .q-counter{background:var(--accent-soft);color:var(--accent);font-size:15px;padding:6px 11px;border-radius:9px;letter-spacing:0;font-weight:900}
+  .q-head .badge{padding:0;border:none;background:none;font-size:14px}
+  .question-tools{display:flex;align-items:center;gap:7px}
+  #draftBtn,#questionNotes,.bm-btn{border-radius:10px;background:transparent;color:var(--muted);min-height:38px;font-weight:750}
+  #draftBtn,#questionNotes:not([hidden]){display:inline-flex;gap:6px;align-items:center}
+  #draftBtn:hover,#questionNotes:hover,#draftBtn[aria-expanded=true]{color:var(--accent);background:var(--accent-soft)}
+  #questionNotes svg{width:17px}
+  .bm-btn{width:38px;height:38px}
+  .bm-btn.bm-active,.mark-review[aria-pressed=true]{color:var(--amber);background:var(--amber-soft);border-color:var(--amber)}
+  .q-text{font-size:clamp(19px,1.6vw,23px);line-height:1.49;letter-spacing:-.016em;margin:18px 0 22px;font-weight:800}
+  #qText:focus-visible{outline:none}
+  .options{gap:11px}
+  button.option{border:1.5px solid var(--line);padding:13px 17px;border-radius:15px;min-height:65px;transition:background .16s,box-shadow .16s,transform .16s}
+  button.option .letter{width:36px;height:36px;flex-basis:36px;border-radius:11px;border:none;font-size:15px;font-weight:900}
+  .option .opt-text{font-size:17px;font-weight:630}
+  .option:enabled::after{content:"";border:1.5px solid color-mix(in srgb,var(--muted) 50%,transparent);width:18px;height:18px;flex-shrink:0;border-radius:50%}
+  .option.selected:enabled::after{background:var(--accent);border:1px solid var(--accent);box-shadow:0 0 0 4px inset var(--surface)}
+  .option:enabled:hover .letter,.option.selected:enabled .letter{background:var(--solid);color:white}
+  button.option.correct,button.option.missed{background:var(--green-soft);border-color:var(--green)}
+  button.option.wrong{border-color:var(--red);background:var(--red-soft)}
+  button.option.dim{opacity:1;color:var(--muted)}
+  .feedback{scroll-margin-block:84px 100px}
+  .fb-head b{font-size:17px}
+  .fb-key{font-size:14px}
+  .feedback .rightAnswer{font-weight:800;font-size:16px}
+  .q-actions{position:sticky;bottom:0;z-index:3;margin:22px -12px 0;padding:15px 12px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 20px 20px;flex-wrap:nowrap}
+  .q-actions .btn{min-height:47px;padding:11px 19px;font-size:15px;font-weight:850}
+  #checkBtn{background:var(--solid);color:#fff}
+  #nextBtn.secondary-next{background:var(--surface-2);color:var(--muted)}
+  #autoChoice{gap:7px;margin-right:6px;color:var(--muted);font-size:13px;font-weight:700;min-height:38px}
+  #autoChoice[hidden]{display:none}
+  body:has(#quizScreen:not(.hidden)) .toast{bottom:90px;pointer-events:none}
+  .quiz-layout .switch span{flex:none}
+  .q-card .q-head .badge{font-variant-numeric:tabular-nums}
+  @media(min-width:641px) and (max-width:980px){
+    .report-body .break-card h2{margin-bottom:5px}
+    .score-card .score-copy{z-index:1}
+  }
+  .kbd-hint{text-align:center;font-size:13px}
+  .kbd-hint kbd{font-size:12px}
+  /* The same navigator moves into a native dialog on a small screen. */
+  .quiz-side{top:90px}
+  #navigator{padding:0 17px 16px;display:flex;flex-direction:column;max-height:calc(100dvh - 108px);border-radius:21px}
+  .ascent{background:#063942;position:relative;isolation:isolate;overflow:hidden;flex:none;border-radius:20px 20px 0 0;color:white;margin:0 -17px 16px;padding:19px 19px 17px}
+  .summit{position:absolute;z-index:-1;pointer-events:none;right:0;bottom:0;height:100%}
+  .ascent span{display:block;font-size:14px;font-weight:750;color:#d3f3ea}
+  .ascent strong{font-size:32px;letter-spacing:-.04em;font-weight:950;font-variant-numeric:tabular-nums}
+  .map-title{display:flex;justify-content:space-between;align-items:center;font-size:18px;letter-spacing:-.02em}
+  .map-title b{font-weight:900}
+  #closeMap{display:none}
+  #mapFilters{display:flex;align-items:center;background:var(--surface-2);gap:2px;padding:3px;margin:12px 0;border-radius:11px}
+  #mapFilters button{flex:1;padding:5px 1px;min-height:35px;border:0;cursor:pointer;color:var(--muted);font-size:12px;font-weight:800;background:none;border-radius:8px}
+  #mapFilters button[aria-pressed=true]{color:var(--accent);background:var(--surface);box-shadow:var(--shadow)}
+  #palette{min-height:0;padding:5px;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;overscroll-behavior:contain;scrollbar-width:thin}
+  #palette button{width:100%;height:auto;aspect-ratio:1;font-size:14px;font-weight:850;border-radius:10px}
+  #palette .pal-btn.empty{background:var(--surface)}
+  #palette .current{outline-offset:1px}
+  .map-empty{grid-column:1/-1;line-height:1.55;font-size:14px;color:var(--muted);margin:4px 0 8px}
+  #mapKey{margin:10px 0 0;gap:12px}
+  #mapKey span{font-size:12px;gap:4px}
+  #mapKey .empty{background:var(--line);border:1px solid var(--muted)}
+  #jumpEmpty{flex:none;margin:14px 0 0;min-height:42px}
+  #mapSheet{width:min(450px,96vw);border:0;background:var(--surface)}
+  #mapSheet #navigator{max-height:89dvh;min-height:0}
+  #mapSheet #closeMap{display:grid;width:36px;height:36px}
+  #mapSheet .ascent{display:none}
+  .map-progress{font-size:14px;font-weight:750;color:var(--muted);margin-left:5px}
+  #sideDock .map-progress{display:none}
+  #mapSheet .map-title{margin-top:14px}
+  #mapSheet .palette{max-height:55dvh}
+  .concentrate #jumpList{display:grid}
+  .concentrate .timer{display:none}
+  /* Results */
+  .report-nav{min-height:64px;position:sticky;top:0;z-index:10}
+  .report-nav strong{font-size:18px;font-weight:850;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+  #homeBtn{background:none;color:white;border:0;display:flex;gap:8px;align-items:center;font-weight:800;min-height:42px;cursor:pointer;padding:0 5px}
+  #homeBtn:hover{color:#dffa87}
+  .result-wrap{width:min(1152px,95%);margin:auto;padding:24px 0 70px}
+  .score-card{border-radius:24px;background:#063942;position:relative;isolation:isolate;overflow:hidden;padding:28px 32px;display:flex;gap:31px;align-items:center;color:white}
+  .score-card .summit{right:0}
+  .ring{display:grid;place-items:center;flex:none;width:165px;height:165px;border-radius:50%;background:conic-gradient(#aafbcb 0 var(--right),#ff9a81 var(--right) var(--attempted),#607e83 var(--attempted));animation:scoreIn .48s ease-out}
+  @keyframes scoreIn{from{transform:scale(.91);opacity:.5}}
+  .ring-inner{width:85%;height:85%;background:#063942;border-radius:50%;display:grid;align-content:center;text-align:center}
+  .ring-inner strong{color:#fff;font-size:40px;line-height:1.18;font-weight:950;letter-spacing:-.04em}
+  .ring.fraction strong{font-size:clamp(18px,3.2vw,31px)}
+  .ring-inner span{margin-top:4px;color:#d0ece4;font-size:14px;font-weight:800}
+  .score-copy{max-width:calc(100% - 473px);min-width:0}
+  .score-copy p{font-size:15px;line-height:1.45;margin:0;color:#d0ece4;font-weight:600}
+  #resultSub{color:#a2edcf;font-weight:850;font-size:14px}
+  #resultTitle{font-size:clamp(30px,3vw,40px);font-weight:950;letter-spacing:-.04em;line-height:1.2;margin:6px 0;outline:none}
+  .result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+  .result-actions .btn{min-height:43px;font-weight:800;background:#ffffff10;border:1px solid #ffffff45;color:white;padding:9px 14px}
+  .result-actions .btn:not(.hidden):first-child,#retryWrongBtn.hidden+#retryEmptyBtn,#retryWrongBtn.hidden+#retryEmptyBtn.hidden+#retryAllBtn{background:#def98a;color:#173922;border-color:transparent}
+  .result-actions .btn:hover{transform:translateY(-2px)}
+  .score-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+  .score-stats>*{display:flex;align-items:center;gap:10px;border-radius:17px;padding:16px;background:var(--surface);border:1px solid var(--line);color:var(--muted);box-shadow:var(--shadow);font-weight:750;font-size:15px}
+  .score-stats button{cursor:pointer}
+  .score-stats button:hover{border-color:var(--accent)}
+  .score-stats svg{width:34px;height:34px;flex:none;background:var(--surface-2);padding:7px;border-radius:11px;stroke-width:2.5}
+  [data-score=correct] svg{background:var(--green-soft);color:var(--green)}
+  [data-score=wrong] svg{background:var(--red-soft);color:var(--red)}
+  [data-score=empty] svg{background:var(--amber-soft);color:var(--amber)}
+  .score-stats b{margin-left:auto;font-weight:950;font-size:23px;color:var(--text);letter-spacing:-.035em;line-height:1.2;font-variant-numeric:tabular-nums}
+  #statTime{font-size:19px}
+  .report-body{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:22px;align-items:start}
+  #toggleChapters{display:none}
+  .report-side{grid-column:2;grid-row:1;min-width:0}
+  .break-card{margin:0;padding:19px;border-radius:19px}
+  .break-card h2{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;margin:0 0 12px}
+  .break-card h2 svg{color:var(--accent)}
+  #breakdown button{font-size:14px;gap:6px 10px;padding:13px 0}
+  #breakdown button b{color:var(--text)}
+  #breakdown progress{height:6px}
+  #breakdown strong{font-size:12.5px}
+  .analysis-panel{border-top:1px solid var(--line);margin:8px 0 0;padding-top:5px}
+  .analysis-panel summary{font-weight:800;font-size:14px}
+  #analysisCard .side-card{padding:0!important;box-shadow:none;border:none}
+  #analysisCard .history-row{flex-wrap:wrap}
+  .review-section{min-width:0;grid-column:1;grid-row:1;scroll-margin-top:70px}
+  .review-head{display:block;position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0 12px;margin:0}
+  .review-tools,.tabs,.rev-head,.review-options,.trial-head{display:flex;align-items:center;gap:9px}
+  .review-tools{margin-bottom:11px;flex-wrap:wrap}
+  .review-tools h2{margin:0 auto 0 0;font-size:22px;letter-spacing:-.035em;font-weight:900}
+  #reviewChapter{border:1px solid var(--line);background:var(--surface);border-radius:10px;color:var(--text);padding:8px 10px;cursor:pointer;font:750 14px "Nunito Variable",sans-serif}
+  #expandReview{min-width:79px;font-size:14px;text-decoration:none;min-height:38px}
+  #reviewTabs{gap:4px;display:flex;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  #reviewTabs .tab{flex:1;cursor:pointer;min-width:0;background:transparent;border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800;color:var(--muted);padding:6px 2px}
+  #reviewTabs .tab:hover{background:var(--surface-2)}
+  #reviewTabs .tab.active{background:var(--solid);color:white}
+  .tab span{padding:2px 6px;background:var(--surface-2);border-radius:6px;font-size:12px}
+  .tab.active span{background:#ffffff26}
+  .rev-item{min-width:0;max-width:100%;background:var(--surface);border-radius:18px;border:1px solid var(--line);padding:17px 20px;scroll-margin-block:190px 22px;contain-intrinsic-height:auto 240px}
+  .rev-num{font-size:15px;font-weight:900;color:var(--text)}
+  .rev-source{font-size:13px;font-weight:650;color:var(--muted)}
+  .rev-tag{padding:4px 9px}
+  .mark-review{display:grid;place-items:center;margin-left:auto;cursor:pointer;color:var(--muted);border-radius:10px;background:none;border:1px solid var(--line);height:36px;width:36px}
+  .mark-review:hover{border-color:var(--accent)}
+  .mark-review[aria-pressed=true] svg{fill:currentColor}
+  .rev-item .rev-q{font-size:17px;font-weight:770;margin-block:10px;line-height:1.55}
+  .review-options{justify-content:space-between}
+  .review-options button,.trial-head button{display:flex;align-items:center;gap:6px;padding:7px 0;border:none;background:none;color:var(--accent);font-size:14px;font-weight:850;cursor:pointer;text-align:left}
+  .review-options [data-recall]{min-height:40px;background:var(--accent-soft);border-radius:10px;padding:9px 12px;white-space:nowrap}
+  .reveal[aria-expanded=true] svg{transform:rotate(180deg)}
+  .solution{margin-top:12px}
+  .solution .rev-opt{font-size:15px;padding:10px 12px}
+  .testing .review-options,.testing .solution,.testing .rev-tag{display:none}
+  .trial-head{justify-content:space-between;color:var(--muted);font-weight:750;font-size:14px}
+  .trial-option{width:100%;display:flex;gap:12px;align-items:center;background:var(--surface-2);color:var(--text);border:1px solid transparent;border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:6px;font-size:15px;text-align:left}
+  .trial-option:enabled:hover{border-color:var(--accent)}
+  .trial-option b{font-weight:900}
+  .trial-option.key{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+  .trial-option.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .trial-feedback{scroll-margin-block:200px 32px}
+  .trial-option.key::after{content:"✓";margin-left:auto;font-weight:900}
+  .trial-option.wrong::after{content:"✕";margin-left:auto;font-weight:900}
+  .rev-item .reveal[aria-expanded=true] .show-text,.rev-item .reveal[aria-expanded=false] .key-text{display:none}
+  .trial-feedback:not(:empty){margin-top:15px;line-height:1.55}
+  .trial-feedback .btn{display:flex;margin-top:10px}
+  #clearReview{font-size:15px;padding:12px}
+  @media(min-width:981px) and (max-height:720px){
+    .quiz-layout{padding-top:16px}
+    .topic-line{padding-block:11px}
+    .q-head{padding-top:11px}
+    .q-text{margin-block:13px 15px;font-size:20px}
+    button.option{min-height:56px;padding:9px 13px}
+    .options{gap:8px}
+    .q-actions{margin-top:14px;padding-block:10px}
+    .ascent{padding-block:10px;margin-bottom:10px}
+    #mapFilters{margin:8px 0}
+  }
+  @media(max-width:1100px){
+    .score-card{gap:19px;padding:25px}
+    .score-copy{max-width:calc(100% - 370px)}
+    .score-card .summit{right:0;max-width:37%;mask-image:linear-gradient(90deg,transparent 22%,black 72%)}
+    .score-stats>*{gap:7px;padding:13px}
+    .report-body{grid-template-columns:minmax(0,1fr) 295px;gap:16px}
+  }
+  @media(max-width:980px){
+    #sideDock{display:none}
+    .brand{display:none}
+    .quiz-layout{grid-template-columns:minmax(0,1fr);max-width:780px}
+    .report-body{display:flex;flex-direction:column;gap:13px}
+    .report-body>*{width:100%}
+    .score-copy{max-width:none}
+    .score-card{background:#063942}
+    .score-card .summit{right:0;max-width:34%;height:auto;bottom:auto;top:0;mask-image:linear-gradient(90deg,transparent,black 70%);opacity:.33}
+    .score-card .summit{mask-image:linear-gradient(90deg,transparent,black 70%),linear-gradient(black 30%,transparent);mask-composite:intersect}
+    .score-stats{gap:8px;margin:12px 0}
+    .score-stats>*{display:grid;grid-template-columns:auto 1fr;gap:4px 6px}
+    .score-stats svg{width:26px;height:26px;padding:5px;border-radius:8px}
+    .score-stats b{grid-column:span 2;margin:0 auto;font-size:20px}
+    #toggleChapters{display:inline-block;margin-left:auto;min-height:38px;text-decoration:none;font-size:14px}
+    .break-card:has(#toggleChapters[aria-expanded=false]) #breakdown{display:none}
+    .break-card h2{margin:0}
+    .report-side #breakdown button{min-height:55px;padding-block:10px;gap:5px 12px}
+    .break-card{padding:6px 16px}
+    .analysis-panel{margin-top:0;padding:0}
+  }
+  @media(max-width:640px){
+    .topbar,.report-nav{min-height:59px;height:59px;gap:4px;padding:8px 10px}
+    .report-nav strong{font-size:15px}
+    #homeBtn{font-size:13px;gap:4px;padding:0}
+    .topbar .icon-btn{width:37px;height:38px}
+    .timer{font-size:13px;padding:3px;gap:3px}
+    .timer svg,#modeChip{display:none}
+    .progress-line{top:59px}
+    #submitBtn{padding:9px 11px;font-size:14px}
+    .quiz-layout{padding:12px 10px 20px}
+    .q-card{padding-inline:14px;border-radius:19px}
+    .topic-line{margin-inline:-14px;padding:12px 14px;border-radius:19px 19px 0 0;gap:6px}
+    #topicName{font-size:13px;gap:7px}
+    #edition:not(:empty){font-size:10px;padding:4px 6px;flex-basis:auto}
+    .q-head{gap:5px;padding-top:11px}
+    .q-counter{font-size:13px;padding:6px 7px}
+    .q-head .badge{font-size:12px;padding:0}
+    .q-head .status-pill{display:none}
+    .question-tools{gap:5px}
+    #draftBtn,#questionNotes,.bm-btn{width:37px;height:38px;min-height:38px;justify-content:center;gap:0;padding:5px;font-size:0}
+    #draftBtn svg,#questionNotes svg,.bm-btn svg{width:19px;height:19px}
+    .q-text{margin:13px 0 16px;font-size:18px;line-height:1.48}
+    button.option{min-height:56px;gap:11px;padding:11px 12px;border-radius:13px}
+    button.option .letter{width:30px;height:30px;flex-basis:30px;font-size:14px;border-radius:9px}
+    .option .opt-text{font-size:16px}
+    .option:enabled::after{width:15px;height:15px}
+    .options{gap:9px}
+    .q-actions{margin:14px -10px 0;gap:5px;padding:10px 5px max(env(safe-area-inset-bottom),12px);justify-content:space-between}
+    .q-actions .btn{font-size:13px;padding:9px 7px;min-height:44px}
+    .q-actions #autoChoice span{flex:none;width:32px;height:20px}
+    .q-actions #autoChoice span::after{height:16px;width:16px}
+    .q-actions #autoChoice input:checked + span::after{transform:translateX(12px)}
+    #autoChoice{font-size:12px;margin:0 3px;gap:5px}
+    .fb-key{font-size:12px}
+    #mapSheet{margin:auto auto 0;width:100%;max-width:520px;border-radius:22px 22px 0 0}
+    #mapSheet #navigator{border-radius:22px 22px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+    #mapSheet #palette{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+    .result-wrap{padding-top:12px;width:calc(100% - 22px)}
+    .score-card{display:grid;grid-template-columns:93px minmax(0,1fr);padding:17px;gap:12px;border-radius:20px}
+    .score-copy{display:contents}
+    .ring{grid-row:1/3;width:93px;height:93px}
+    .ring-inner strong{font-size:25px}
+    .ring-inner span{font-size:11px;margin-top:1px}
+    #resultTitle{font-size:23px;margin:0;align-self:start}
+    #resultSub{align-self:end;line-height:1.3;font-size:13px}
+    #resultAdvice,.result-actions{grid-column:1/-1;font-size:14px;text-align:left}
+    .result-actions{margin-top:0;gap:7px}
+    .result-actions .btn{flex:1;font-size:13px;padding:9px 8px}
+    .score-stats{gap:5px}
+    .score-stats>*{padding:9px 2px;display:flex;flex-direction:column;gap:4px;font-size:12px;border-radius:12px}
+    .score-stats b,#statTime{font-size:16px}
+    #statTime{font-size:clamp(13px,4vw,16px)}
+    .score-stats svg{width:24px;height:24px}
+    .break-card h2{font-size:17px}
+    #breakdown button{font-size:13px}
+    .review-section{scroll-margin-top:59px}
+    .review-head{top:59px;padding:5px 0 8px}
+    .review-tools{gap:4px;margin-bottom:7px}
+    .review-tools h2{font-size:17px}
+    #expandReview{min-width:62px;font-size:12px}
+    #reviewChapter{font-size:12px;padding:8px 4px}
+    #reviewTabs{padding:3px;gap:2px}
+    #reviewTabs .tab{flex-direction:column-reverse;font-size:12px;gap:1px;padding:3px 0;white-space:nowrap}
+    .tab span{background:none;font-size:14px;font-weight:900;padding:0}
+    .tab.active span{background:none}
+    .rev-item{padding:12px;border-radius:15px}
+    .rev-head{gap:6px}
+    .rev-num{font-size:13px}
+    .rev-source{font-size:11px}
+    .rev-tag{padding:3px 6px;font-size:11px}
+    .rev-item .rev-q{font-size:16px}
+    .review-options button{font-size:13px}
+    .solution .rev-opt{font-size:15px}
+    .trial-head{font-size:13px}
+  }
+  @media(max-width:396px){
+    #quizScreen .theme-toggle{display:none}
+    .report-nav strong{position:static;transform:none;font-size:14px}
+    .q-card{padding-inline:10px}
+    .topic-line{margin-inline:-10px;padding-inline:10px}
+    .q-head .badge{font-size:11px}
+    #draftBtn,#questionNotes,.bm-btn{width:34px}
+    .q-actions .btn{font-size:12px;padding-inline:6px}
+    #autoChoice{font-size:11px;gap:4px}
+    #autoChoice span{width:30px}
+    #autoChoice input:checked + span::after{transform:translateX(10px)}
+    .review-tools h2{font-size:15px}
+    .review-tools{gap:2px}
+    #reviewChapter{max-width:102px}
+    #resultTitle{font-size:20px}
+    .rev-source{font-size:10px}
+  }
+  @media(max-width:350px){
+    .review-tools h2{width:100%;font-size:17px}
+    .review-tools{justify-content:space-between}
+    .review-head{padding-top:4px}
+    #reviewChapter{max-width:145px}
+    .rev-head{gap:4px}
+    .rev-source{font-size:10.5px}
+    .q-actions #autoChoice{margin:0}
+    .q-actions .btn{min-width:0}
+    .rev-item{padding:10px}
+    .timer{font-size:12px}
+    .q-head{column-gap:4px}
+    .q-actions .btn{padding-inline:5px}
+    #resultScreen .ring.fraction strong{font-size:18px}
+    #autoChoice{margin-inline:0}
+  }
+  @media(max-height:490px){
+    .review-head{position:static}
+    .q-actions{position:static}
+    #mapSheet #navigator{max-height:94dvh}
+    #mapSheet .map-title{margin-top:5px}
+    #mapFilters{margin-block:5px}
+    #mapKey{display:none}
+    .quiz-side{position:static}
+    .quiz-side #navigator{max-height:none}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -1399,15 +1658,15 @@
   <section id="quizScreen" class="screen hidden">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" id="exitBtn" class="icon-btn" title="Thoát bài làm" aria-label="Thoát bài làm">←</button>
+        <button type="button" id="exitBtn" class="icon-btn" title="Thoát bài làm" aria-label="Thoát bài làm"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
         <button class="icon-btn" id="jumpList" aria-label="Danh sách câu hỏi"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg></button>
-        <div class="brand"><span class="brand-dot"></span><span>Kinh tế học</span></div>
+        <div class="brand" id="sessionName">Kinh tế học</div>
         <span id="modeChip" class="chip">Luyện tập</span>
       </div>
       <div class="topbar-right">
         <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
         <button id="focusBtn" class="icon-btn" type="button" title="Chế độ tập trung" aria-label="Chế độ tập trung" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></button>
-        <span id="timer" class="timer">00:00</span>
+        <div class="timer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span id="timer">00:00</span></div>
         <button type="button" id="submitBtn" class="btn btn-primary btn-sm">Nộp bài</button>
       </div>
     </header>
@@ -1416,14 +1675,14 @@
     <main class="quiz-layout">
       <div class="quiz-main">
         <article class="q-card">
+          <div class="topic-line"><span id="topicName"></span><span id="edition"></span></div>
           <div class="q-head">
             <span id="qCounter" class="q-counter">Câu 1</span>
             <span id="qBadge" class="badge"></span>
             <span class="q-head-spacer"></span>
             <span id="qStatus" class="status-pill hidden"></span>
-            <button type="button" id="bmBtn" class="icon-btn bm-btn" title="Lưu câu để xem lại sau khi nộp bài (phím S)" aria-label="Lưu câu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button>
+            <div class="question-tools"><button type="button" id="draftBtn" aria-label="Nháp và máy tính" title="Nháp và máy tính" class="link-btn" aria-expanded="false" aria-controls="scratch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg>Nháp</button><button id="questionNotes" title="Sổ công thức" aria-label="Sổ công thức" class="link-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Công thức</span></button><button type="button" id="bmBtn" class="icon-btn bm-btn" title="Lưu câu để xem lại sau khi nộp bài (phím S)" aria-label="Lưu câu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button></div>
           </div>
-          <div class="q-guide"><span id="edition"></span><button type="button" id="draftBtn" class="link-btn" aria-expanded="false" aria-controls="scratch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg>Nháp</button><button id="questionNotes" class="link-btn" type="button">Sổ công thức ↗</button></div>
           <h2 id="qText" class="q-text" tabindex="-1"></h2>
           <div id="scratch" hidden>
             <div class="paper">
@@ -1441,77 +1700,163 @@
           <div class="q-actions">
             <button type="button" id="prevBtn" class="btn btn-ghost">← Câu trước</button>
             <span class="q-actions-spacer"></span>
+            <label id="autoChoice" class="switch"><input id="autoAdvance" type="checkbox" checked><span></span>Tự chuyển</label>
             <button type="button" id="checkBtn" class="btn btn-check hidden">Kiểm tra</button>
             <button type="button" id="nextBtn" class="btn btn-primary">Câu tiếp →</button>
           </div>
         </article>
-        <p class="kbd-hint">Phím tắt: <kbd>A</kbd>–<kbd>D</kbd> chọn · <kbd>Enter</kbd> kiểm tra/tiếp · <kbd>Space</kbd> câu tiếp · <kbd>S</kbd> lưu câu · <kbd>←</kbd><kbd>→</kbd> chuyển câu</p>
+        <p class="kbd-hint"><kbd>A</kbd> – <kbd>D</kbd> Chọn đáp án　 <kbd>Enter</kbd> Kiểm tra hoặc tiếp tục　 <kbd>S</kbd> Lưu câu　 <kbd>←</kbd> <kbd>→</kbd> Chuyển câu</p>
       </div>
-
-      <aside class="quiz-side">
-        <div class="side-card">
-          <div class="side-head"><b>Danh sách câu</b><span id="answeredCount">0</span></div>
-          <div class="legend">
-            <span><i class="dot answered"></i>Đã làm</span>
-            <span><i class="dot correct"></i>Đúng</span>
-            <span><i class="dot wrong"></i>Sai</span>
+      <aside class="quiz-side" id="sideDock">
+        <div id="navigator" class="side-card">
+          <div class="ascent">
+            <svg class="summit" aria-hidden="true" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="map-horizon" x2="0" y2="1"><stop stop-color="#087177"/><stop offset=".62" stop-color="#8ad9c0"/><stop offset="1" stop-color="#ffcb88"/></linearGradient>
+    <linearGradient id="map-sunrise" x2="0" y2="1"><stop stop-color="#fff7be"/><stop offset="1" stop-color="#ffa854"/></linearGradient>
+    <linearGradient id="map-fade"><stop stop-color="#063942"/><stop offset=".58" stop-color="#063942" stop-opacity="0"/></linearGradient>
+    <path id="map-pine" d="M0 0V-5H-7L-3-14H-6L-2-22H-4L0-35 5-22H3L7-14H4L9-5H2V0Z"/>
+  </defs>
+  <path fill="url(#map-horizon)" d="M0 0h400v240H0z"/>
+  <circle cx="304" cy="106" r="96" fill="#f7ffc5" opacity=".13"/>
+  <circle cx="304" cy="106" r="73" fill="#f7ffc5" opacity=".24"/>
+  <circle cx="304" cy="106" r="57" fill="url(#map-sunrise)"/>
+  <g fill="#e8f9ce">
+    <path opacity=".7" d="M101 81h126l-13-4h-24q-6-12-19-7-12-5-21 5h-22ZM318 75h82V61h-15q-13-13-27 3-13-4-19 5Z"/>
+    <path opacity=".64" d="M171 93h64l-20 3h-54Zm160 8h63l-34 4h-47Z"/>
+    <path d="M199 36l2 5 5 1-5 1-2 5-2-5-5-1 5-1ZM361 17l1 4 5 1-5 1-1 5-1-5-5-1 5-1ZM151 54l1 3 4 1-4 1-1 3-1-3-3-1 3-1Z"/>
+  </g>
+  <path stroke="#12565d" stroke-width="2.2" stroke-linecap="round" d="M226 53q6-1 10 4 2-6 9-7M215 43q4-1 7 3 2-4 6-5M380 85q5-1 9 4 1-5 7-7"/>
+  <path fill="#459797" d="M0 180 109 111 179 144 236 100 337 156 400 97V240H0Z"/>
+  <path fill="#1c757d" d="M0 177 126 133 159 147 198 112 247 151 303 130 343 161 400 118V240H0Z"/>
+  <path fill="#0a505d" d="M99 229 221 159 246 145 277 109 306 80 326 112 352 135 400 171V240H0Z"/>
+  <path fill="#208887" d="M306 80 294 122 307 119 270 164 243 172 205 211 103 232 221 159 246 145 277 109Z"/>
+  <path fill="#e1ffea" d="m250 141 27-32 29-29 20 32 22 19-22-11-12 2-13-15-20 24 5-17Z"/>
+  <path fill="#b5ded2" d="m306 80 20 32 22 19-22-11-12 2-13-15Z"/>
+  <path stroke="#143e4a" stroke-width="3" d="M306 81V30"/>
+  <path fill="#fb7145" d="M307 32c17 5 21-6 42 2l-9 9 9 11c-20-8-26 3-42-2Z"/>
+  <circle cx="306" cy="30" r="3" fill="#fff9db"/>
+  <path fill="#0b414c" d="M0 192 153 152 220 179 273 201 332 165 400 150V240H0Z"/>
+  <path fill="#092f3a" d="M0 187Q150 161 227 204t173-25v61H0Z"/>
+  <g fill="#092f3a">
+    <use href="#map-pine" transform="translate(385 194) scale(2.5)"/><use href="#map-pine" transform="translate(361 202) scale(2)"/><use href="#map-pine" transform="translate(343 204) scale(1.3)"/>
+    <use href="#map-pine" transform="translate(195 200) scale(1.55)"/><use href="#map-pine" transform="translate(211 206) scale(1.1)"/>
+  </g>
+  <path fill="#063942" d="M0 208q132-20 260 12t140-12v32H0Z"/>
+  <path fill="url(#map-fade)" d="M0 0h400v240H0z"/>
+</svg>
+            <span id="answeredCount"></span><strong id="donePct">0%</strong>
           </div>
-          <button type="button" class="btn btn-soft" id="jumpEmpty">Đến câu chưa làm</button>
+          <div class="map-title"><b>Danh sách câu<span id="mapProgress" class="map-progress"></span></b><button type="button" id="closeMap" class="icon-btn" aria-label="Đóng danh sách"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+          <div id="mapFilters" role="group" aria-label="Lọc danh sách câu">
+            <button data-show="all" aria-pressed="true">Tất cả</button>
+            <button data-show="empty" aria-pressed="false">Chưa làm</button>
+            <button data-show="marked" aria-pressed="false">Đã lưu</button>
+          </div>
           <div id="palette" class="palette"></div>
+          <div class="legend" id="mapKey"></div>
+          <button type="button" class="btn btn-soft" id="jumpEmpty">Đến câu chưa làm →</button>
         </div>
       </aside>
+      <dialog id="mapSheet" class="study-window" aria-label="Danh sách câu hỏi"></dialog>
     </main>
   </section>
 
-  <!-- ================= RESULT ================= -->
+    <!-- ================= RESULT ================= -->
   <section id="resultScreen" class="screen hidden">
-    <button type="button" class="icon-btn result-theme theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <header class="report-nav">
+      <button type="button" id="homeBtn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Trang chủ</button>
+      <strong>Kết quả bài làm</strong>
+          <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </header>
     <main class="result-wrap">
       <section class="score-card">
-        <div class="ring" id="scoreRing" style="--pct:0">
-          <div class="ring-inner"><strong id="scorePct">0%</strong><span>kết quả</span></div>
+        <svg class="summit" aria-hidden="true" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="horizon" x2="0" y2="1"><stop stop-color="#087177"/><stop offset=".62" stop-color="#8ad9c0"/><stop offset="1" stop-color="#ffcb88"/></linearGradient>
+    <linearGradient id="sunrise" x2="0" y2="1"><stop stop-color="#fff7be"/><stop offset="1" stop-color="#ffa854"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="#063942"/><stop offset=".58" stop-color="#063942" stop-opacity="0"/></linearGradient>
+    <path id="pine" d="M0 0V-5H-7L-3-14H-6L-2-22H-4L0-35 5-22H3L7-14H4L9-5H2V0Z"/>
+  </defs>
+  <path fill="url(#horizon)" d="M0 0h400v240H0z"/>
+  <circle cx="304" cy="106" r="96" fill="#f7ffc5" opacity=".13"/>
+  <circle cx="304" cy="106" r="73" fill="#f7ffc5" opacity=".24"/>
+  <circle cx="304" cy="106" r="57" fill="url(#sunrise)"/>
+  <g fill="#e8f9ce">
+    <path opacity=".7" d="M101 81h126l-13-4h-24q-6-12-19-7-12-5-21 5h-22ZM318 75h82V61h-15q-13-13-27 3-13-4-19 5Z"/>
+    <path opacity=".64" d="M171 93h64l-20 3h-54Zm160 8h63l-34 4h-47Z"/>
+    <path d="M199 36l2 5 5 1-5 1-2 5-2-5-5-1 5-1ZM361 17l1 4 5 1-5 1-1 5-1-5-5-1 5-1ZM151 54l1 3 4 1-4 1-1 3-1-3-3-1 3-1Z"/>
+  </g>
+  <path stroke="#12565d" stroke-width="2.2" stroke-linecap="round" d="M226 53q6-1 10 4 2-6 9-7M215 43q4-1 7 3 2-4 6-5M380 85q5-1 9 4 1-5 7-7"/>
+  <path fill="#459797" d="M0 180 109 111 179 144 236 100 337 156 400 97V240H0Z"/>
+  <path fill="#1c757d" d="M0 177 126 133 159 147 198 112 247 151 303 130 343 161 400 118V240H0Z"/>
+  <path fill="#0a505d" d="M99 229 221 159 246 145 277 109 306 80 326 112 352 135 400 171V240H0Z"/>
+  <path fill="#208887" d="M306 80 294 122 307 119 270 164 243 172 205 211 103 232 221 159 246 145 277 109Z"/>
+  <path fill="#e1ffea" d="m250 141 27-32 29-29 20 32 22 19-22-11-12 2-13-15-20 24 5-17Z"/>
+  <path fill="#b5ded2" d="m306 80 20 32 22 19-22-11-12 2-13-15Z"/>
+  <path stroke="#143e4a" stroke-width="3" d="M306 81V30"/>
+  <path fill="#fb7145" d="M307 32c17 5 21-6 42 2l-9 9 9 11c-20-8-26 3-42-2Z"/>
+  <circle cx="306" cy="30" r="3" fill="#fff9db"/>
+  <path fill="#0b414c" d="M0 192 153 152 220 179 273 201 332 165 400 150V240H0Z"/>
+  <path fill="#092f3a" d="M0 187Q150 161 227 204t173-25v61H0Z"/>
+  <g fill="#092f3a">
+    <use href="#pine" transform="translate(385 194) scale(2.5)"/><use href="#pine" transform="translate(361 202) scale(2)"/><use href="#pine" transform="translate(343 204) scale(1.3)"/>
+    <use href="#pine" transform="translate(195 200) scale(1.55)"/><use href="#pine" transform="translate(211 206) scale(1.1)"/>
+  </g>
+  <path fill="#063942" d="M0 208q132-20 260 12t140-12v32H0Z"/>
+  <path fill="url(#fade)" d="M0 0h400v240H0z"/>
+</svg>
+        <div class="ring" id="scoreRing">
+          <div class="ring-inner"><strong id="scorePct">0%</strong><span id="gradeTen"></span></div>
         </div>
         <div class="score-copy">
-          <span class="eyebrow">Kết quả bài làm</span>
-          <h1 id="resultTitle">Hoàn thành!</h1>
           <p id="resultSub"></p>
-          <div class="score-stats">
-            <div><b id="statCorrect">0</b><span>Đúng</span></div>
-            <div><b id="statWrong">0</b><span>Sai</span></div>
-            <div><b id="statEmpty">0</b><span>Chưa làm</span></div>
-            <div><b id="statTime">00:00</b><span>Thời gian</span></div>
-          </div>
+          <h1 id="resultTitle" tabindex="-1"></h1>
+          <p id="resultAdvice"></p>
           <div class="result-actions">
-            <button type="button" id="retryEmptyBtn" class="btn btn-soft">Làm câu bỏ trống</button>
-            <button type="button" id="retryWrongBtn" class="btn btn-soft">Làm lại câu sai</button>
-            <button type="button" id="retryAllBtn" class="btn btn-primary">Làm lại cả bài</button>
-            <button type="button" id="homeBtn" class="btn btn-ghost">Trang chủ</button>
+            <button type="button" id="retryWrongBtn" class="btn">Ôn câu sai</button>
+            <button type="button" id="retryEmptyBtn" class="btn">Làm câu bỏ trống</button>
+            <button type="button" id="retryAllBtn" class="btn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg> Làm lại cả bài</button>
           </div>
         </div>
       </section>
-
-
-
-      <section class="break-card"><h2>Kết quả theo chương</h2><div id="breakdown"></div></section>
-      <section class="review-section">
-        <div class="review-head">
-          <h2>Xem lại bài làm</h2>
-          <div class="tabs" id="reviewTabs">
-            <button type="button" class="tab active" data-filter="all">Tất cả <span id="tabAll"></span></button>
-            <button type="button" class="tab" data-filter="wrong">Câu sai <span id="tabWrong"></span></button>
-            <button type="button" class="tab" data-filter="empty">Chưa làm <span id="tabEmpty"></span></button>
-            <button type="button" class="tab" data-filter="bookmarks">Đã lưu <span id="tabBookmarks"></span></button>
+      <div class="score-stats">
+        <button data-score="correct"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Đúng</span><b id="statCorrect">0</b></button>
+        <button data-score="wrong"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Sai</span><b id="statWrong">0</b></button>
+        <button data-score="empty"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span>Bỏ trống</span><b id="statEmpty">0</b></button>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span>Thời gian</span><b id="statTime">00:00</b></div>
+      </div>
+      <div class="report-body">
+        <aside class="report-side">
+          <section class="break-card">
+            <h2><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg> Theo chương<button id="toggleChapters" class="link-btn" type="button" aria-controls="breakdown" aria-expanded="false">Xem chi tiết</button></h2>
+            <div id="breakdown"></div>
+            <details class="analysis-panel">
+              <summary>Phân tích và lịch sử</summary>
+              <div id="analysisCard" class="hidden"></div>
+            </details>
+          </section>
+        </aside>
+        <section class="review-section">
+          <div class="review-head">
+            <div class="review-tools">
+              <h2>Xem lại bài làm</h2>
+              <select id="reviewChapter" aria-label="Lọc câu theo chương"></select>
+              <button type="button" id="expandReview" class="link-btn">Mở tất cả</button>
+            </div>
+            <div class="tabs" id="reviewTabs" role="group" aria-label="Lọc câu theo kết quả">
+              <button type="button" class="tab active" data-filter="all">Tất cả <span id="tabAll"></span></button>
+              <button type="button" class="tab" data-filter="wrong">Sai <span id="tabWrong"></span></button>
+              <button type="button" class="tab" data-filter="empty">Bỏ trống <span id="tabEmpty"></span></button>
+              <button type="button" class="tab" data-filter="correct">Đúng <span id="tabCorrect"></span></button>
+              <button type="button" class="tab" data-filter="bookmarks">Đã lưu <span id="tabBookmarks"></span></button>
+            </div>
           </div>
-        </div>
-        <details class="analysis-panel">
-          <summary>Phân tích và lịch sử làm bài</summary>
-          <div id="analysisCard" class="hidden"></div>
-        </details>
-        <div id="reviewList" class="review-list"></div>
-      </section>
+          <div id="reviewList" class="review-list"></div>
+        </section>
+      </div>
     </main>
   </section>
-
 </div>
 
 <dialog id="hub" aria-labelledby="hubTitle">
@@ -2712,8 +3057,8 @@ function historyStats(history) {
 function suggestionsFor(s, history) {
   const out = [];
   if (!s.wrong) out.push(s.empty ? "Chọn <b>Chưa làm</b> để xem các câu bỏ trống." : "Bạn đã trả lời đúng tất cả các câu trong bài.");
-  else if (s.pct >= 80) out.push("🎯 Điểm khá tốt — bấm <b>Làm lại câu sai</b> để hướng tới tuyệt đối.");
-  else out.push("🔁 Bấm <b>Làm lại câu sai</b> và làm đi làm lại đến khi hết câu sai.");
+  else if (s.pct >= 80) out.push("🎯 Điểm khá tốt — bấm <b>Làm lại các câu sai</b> để hướng tới tuyệt đối.");
+  else out.push("🔁 Bấm <b>Làm lại các câu sai</b> và làm đi làm lại đến khi hết câu sai.");
   if (history.length >= 2) {
     const prev = history[history.length - 2];
     const delta = s.pct - (prev.pct || 0);
@@ -3151,10 +3496,10 @@ function renderBreakdown() {
     const row = document.createElement("button");
     row.type = "button";
     row.disabled = !redo.length;
-    row.innerHTML = `<span>Chương ${ch} · ${CHAPTERS[ch]}</span><b>${good}/${ids.length} đúng</b>
+    row.innerHTML = `<span>${ch}. ${CHAPTERS[ch]}</span><b>${good}/${ids.length}</b>
       <progress value="${good}" max="${ids.length}"></progress>
-      <strong>${redo.length ? `Ôn lại ${redo.length} câu →` : "Hoàn thành ✓"}</strong>`;
-    row.addEventListener("click", () => startPractice(redo, {scope:"c"+ch}));
+      <strong>${redo.length ? `Ôn ${redo.length} câu →` : "Đạt 100%"}</strong>`;
+    row.addEventListener("click", () => startPractice(redo, {scope:"c"+ch, label:"Ôn lại chương "+ch}));
     wrap.append(row);
   }
 }
@@ -3360,6 +3705,7 @@ function startQuiz(mode, shuffleQuestions, shuffleOptions, ids, customLabel = ""
   clearAdvance();
   const order = (ids && ids.length ? ids.slice() : poolIds());
   if (shuffleQuestions) shuffle(order);
+  mapFilter = "all";
   $("#scratch").dataset.id = "";
   state = {
     v: 1,
@@ -3390,6 +3736,7 @@ function startQuiz(mode, shuffleQuestions, shuffleOptions, ids, customLabel = ""
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function resumeQuiz(saved) {
+  mapFilter = "all";
   $("#scratch").dataset.id = "";
   state = saved;
   state.bookmarks = Object.assign({}, state.bookmarks || {}, loadBookmarks());
@@ -3439,6 +3786,8 @@ function updateProgress() {
   const total = state.order.length;
   const done = answeredCount(state);
   $("#answeredCount").textContent = `Đã làm ${done}/${total}`;
+  $("#mapProgress").textContent = `${done}/${total}`;
+  $("#donePct").textContent = `${Math.floor(done / total * 100)}%`;
   $("#jumpEmpty").classList.toggle("hidden", done === total);
   $("#jumpList").ariaLabel = `Danh sách câu hỏi, đã làm ${done} trên ${total}`;
   $("#progressFill").parentElement.setAttribute("aria-valuenow",Math.round(100*done/total));
@@ -3456,7 +3805,11 @@ function renderQuestion(autoPending) {
 
   $("#qCounter").textContent = `Câu ${idx + 1} / ${total}`;
 
-  $("#qBadge").textContent = `Ch. ${q.ch} · ${sourceLabel(q.id)}`;
+  $("#topicName").innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${topicIcons[q.ch]}"/></svg>Chương ${q.ch} · ${CHAPTERS[q.ch]}`;
+  $("#qBadge").textContent = sourceLabel(q.id);
+  $("#sessionName").textContent = state.customLabel || scopeLabel(state.scope);
+  $("#autoChoice").hidden = state.mode !== "quiz";
+  $("#autoAdvance").checked = state.auto !== false;
 
   const status = $("#qStatus");
   status.className = "status-pill hidden";
@@ -3511,6 +3864,7 @@ function renderQuestion(autoPending) {
           <span class="fb-key">Đáp án đúng: ${displayLetters(q.id, q.a)}</span>
         </div>`;
     }
+    if (!isCorrect) fb.insertAdjacentHTML("beforeend", `<p class="rightAnswer">${fmt(q.opts[q.a[0]])}</p>`);
     fb.insertAdjacentHTML("beforeend", reasoning(q));
     fb.classList.remove("hidden");
   } else {
@@ -3525,6 +3879,7 @@ function renderQuestion(autoPending) {
 
   const nextBtn = $("#nextBtn");
   nextBtn.textContent = idx === total - 1 ? "Nộp bài" : "Câu tiếp →";
+  nextBtn.classList.toggle("secondary-next", showCheck);
 
 
   const bmBtn = $("#bmBtn");
@@ -3536,47 +3891,93 @@ function renderQuestion(autoPending) {
 
   if (focusQuestionOnRender) {
     focusQuestionOnRender = false;
+    const card = $(".q-card");
+    card.getAnimations().forEach(a => a.cancel());
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      card.animate([{opacity:.7, transform:"translateY(5px)"},{opacity:1,transform:"none"}], {duration:175,easing:"ease-out"});
     const heading = $("#qText");
     if (heading) heading.focus({ preventScroll: true });
   }
 }
-function renderPalette() {
-  if (!state) return;
-  $("#palette").innerHTML = state.order.map((id, i) => {
-    const ans = state.answers[id] || [];
-    const checked = !!state.checked[id];
-    let cls = "pal-btn";
-    if (ans.length) cls += " answered";
-    if (checked) cls += sameSet(ans, byId.get(id).a) ? " correct" : " wrong";
-    if (i === state.idx) cls += " current";
-    if (state.bookmarks?.[id]) cls += " marked";
-    const status = checked ? (sameSet(ans, byId.get(id).a) ? "Đúng" : "Sai") : ans.length ? "Đã làm" : "Chưa làm";
-    return `<button type="button" class="${cls}" data-i="${i}" title="${sourceLabel(id)}" aria-current="${i === state.idx}" aria-label="Câu ${i + 1}, ${status}${state.bookmarks?.[id] ? ', đã lưu' : ''}">${i + 1}</button>`;
-  }).join("");
-  const list = $("#palette");
-  const current = list.querySelector(".current");
-  const offset = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
-  if (offset < 4 || offset + current.offsetHeight > list.clientHeight - 4) {
-    list.scrollTop += offset - (list.clientHeight - current.offsetHeight) / 2;
-  }
-}
-
+let mapFilter = "all";
+const sheet = $("#mapSheet");
+const smallQuiz = matchMedia("(max-width:980px)");
 function stopCountdown() {
   if (!advanceTimer) return;
   clearAdvance();
   renderQuestion(false);
 }
-$("#jumpList").addEventListener("click", () => {
+function renderPalette() {
+  if (!state) return;
+  const list = $("#palette");
+  const exam = state.mode === "exam";
+  const totals = {all:state.order.length, empty:0, marked:0, correct:0, wrong:0, answered:0};
+  const cells = [];
+  state.order.forEach((id,i) => {
+    const ans = state.answers[id] || [];
+    const checked = !exam && state.checked[id];
+    const marked = state.bookmarks?.[id];
+    const kind = checked ? (sameSet(ans,byId.get(id).a) ? "correct" : "wrong") : ans.length ? "answered" : "empty";
+    totals[kind]++;
+    if (marked) totals.marked++;
+    if (mapFilter === "empty" && ans.length || mapFilter === "marked" && !marked) return;
+    const current = i === state.idx;
+    const status = {correct:"Đúng",wrong:"Sai",answered:"Đã chọn",empty:"Chưa làm"}[kind];
+    cells.push(`<button type="button" class="pal-btn ${kind}${current?" current":""}${marked?" marked":""}"
+      data-i="${i}" title="${sourceLabel(id)} · ${status}" aria-current="${current}"
+      aria-label="Câu ${i+1}, ${status}${marked?", đã lưu":""}">${i+1}</button>`);
+  });
+  const blank = mapFilter === "marked" ? "Bấm dấu trang để lưu câu cần xem lại." : "Bạn đã trả lời hết các câu.";
+  list.innerHTML = cells.join("") || `<p class="map-empty">${blank}</p>`;
+  for (const button of $$("#mapFilters button")) {
+    button.setAttribute("aria-pressed", button.dataset.show === mapFilter);
+    button.textContent = ({all:"Tất cả",empty:"Trống",marked:"Đã lưu"})[button.dataset.show] + " " + totals[button.dataset.show];
+  }
+  const legend = exam ? [["answered","Đã chọn"],["empty","Trống"]] :
+    [["correct","Đúng"],["wrong","Sai"],totals.answered ? ["answered","Đã chọn"] : ["empty","Trống"]];
+  $("#mapKey").innerHTML = legend.map(([kind,name]) =>
+    `<span><i class="dot ${kind}"></i>${name} <b>${totals[kind]}</b></span>`).join("");
+  const selected = list.querySelector(".current");
+  if (!selected || !list.clientHeight) return;
+  const offset = selected.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  if (offset < 3 || offset + selected.offsetHeight > list.clientHeight - 3)
+    list.scrollTop += offset - (list.clientHeight - selected.offsetHeight)/2;
+}
+$("#mapFilters").onclick = e => {
+  const btn = e.target.closest("[data-show]");
+  if (!btn) return;
   stopCountdown();
-  if ($("#quizScreen").classList.contains("concentrate")) $("#focusBtn").click();
-  $(".quiz-side").scrollIntoView({block:"start"});
-  $("#palette .current").focus({preventScroll:true});
-});
-$("#jumpEmpty").addEventListener("click", () => {
+  mapFilter = btn.dataset.show;
+  $("#palette").scrollTop = 0;
+  renderPalette();
+};
+function closeMap() {
+  if (sheet.open) sheet.close();
+  if ($("#navigator").parentNode === sheet) $("#sideDock").append($("#navigator"));
+}
+sheet.addEventListener("close", closeMap);
+smallQuiz.addEventListener("change",closeMap);
+$("#closeMap").onclick = closeMap;
+$("#jumpList").onclick = () => {
+  stopCountdown();
+  if (smallQuiz.matches) {
+    sheet.append($("#navigator"));
+    sheet.showModal();
+  } else if ($("#quizScreen").classList.contains("concentrate")) $("#focusBtn").click();
+  renderPalette();
+  ($("#palette .current") || $("#mapFilters [aria-pressed=true]")).focus({preventScroll:true});
+};
+$("#jumpEmpty").onclick = () => {
   const empty = id => !state.answers[id]?.length;
-  const next = state.order.findIndex((id, i) => i > state.idx && empty(id));
+  const next = state.order.findIndex((id,i) => i > state.idx && empty(id));
   goTo(next < 0 ? state.order.findIndex(empty) : next);
-});
+};
+$("#autoAdvance").onchange = e => {
+  state.auto = e.target.checked;
+  if (!state.auto) stopCountdown();
+  saveState();
+};
+
 
 /* ---------- Bookmark (lưu câu) ---------- */
 function toggleBookmark() {
@@ -3634,20 +4035,13 @@ function toggleOption(orig) {
   arr.sort((a, b) => a - b);
   if (arr.length) state.answers[q.id] = arr;
   else delete state.answers[q.id];
-  saveState();
-  renderQuestion();
-  renderPalette();
   updateProgress();
-
-  if (state.mode === "quiz") {
-    if (required === 1) {
-      if (arr.length === 1) checkAnswer();
-      else clearAdvance();
-    } else if (arr.length >= required) {
-      checkAnswer();
-    } else {
-      clearAdvance();
-    }
+  if (state.mode === "quiz" && arr.length === required) checkAnswer();
+  else {
+    clearAdvance();
+    saveState();
+    renderQuestion();
+    renderPalette();
   }
   restoreOptionFocus(orig);
 }
@@ -3659,7 +4053,7 @@ function checkAnswer() {
   if (!(state.answers[q.id] || []).length) return;
   state.checked[q.id] = true;
   saveState();
-  const autoNext = state.mode === "quiz" && !q.lesson && $("#scratch").hidden;
+  const autoNext = state.mode === "quiz" && state.auto !== false && !q.lesson && $("#scratch").hidden;
   renderQuestion(autoNext);
   renderPalette();
   if (autoNext) scheduleAdvance(AUTO_ADVANCE_MS);
@@ -3672,6 +4066,7 @@ function checkAnswer() {
 function goTo(idx) {
   if (!state) return;
   if (idx < 0 || idx >= state.order.length) return;
+  closeMap();
   clearAdvance();
   state.idx = idx;
   saveState();
@@ -3691,6 +4086,7 @@ function prevQuestion() {
 /* ---------- Submit / results ---------- */
 async function requestSubmit() {
   if (!state || state.finished) return;
+  closeMap();
   stopCountdown();
   const total = state.order.length;
   const empty = total - answeredCount(state);
@@ -3729,7 +4125,7 @@ function finishQuiz() {
       correct: stats.correct,
       wrong: stats.wrong,
       empty: stats.empty,
-      pct: state.order.length ? Math.round((stats.correct / state.order.length) * 100) : 0,
+      pct: stats.pct,
       time: state.timeBase,
       wrongIds
     });
@@ -3749,96 +4145,211 @@ function computeStats() {
     else if (sameSet(ans, byId.get(id).a)) correct++;
     else wrong++;
   }
-  return { total, correct, wrong, empty, pct: total ? Math.round((correct / total) * 100) : 0 };
+  const raw = total ? correct * 100 / total : 0;
+  const pct = (raw > 99 && raw < 100 || raw > 0 && raw < 1) ? Math.round(raw*10)/10 : Math.round(raw);
+  return {total, correct, wrong, empty, pct};
+}
+function resultKind(id) {
+  const answer = state.answers[id];
+  if (!answer?.length) return "empty";
+  return sameSet(answer,byId.get(id).a) ? "correct" : "wrong";
 }
 function renderResults() {
   if (!state) return;
   const s = computeStats();
-  $("#scoreRing").style.setProperty("--pct", s.pct);
-  $("#scorePct").textContent = `${s.pct}%`;
-  $("#resultSub").textContent = `${state.customLabel || scopeLabel(state.scope)} · ${s.correct}/${s.total} câu đúng`;
-
-  let title = s.empty === s.total ? "Bạn chưa chọn đáp án" : "Cùng ôn lại từng câu";
-  if (s.pct === 100) title = "Trọn điểm!";
-  else if (s.pct >= 80) title = "Làm tốt lắm!";
-  else if (s.pct >= 50) title = "Thêm một bước tiến";
-  $("#resultTitle").textContent = title;
-
+  const score = $("#scoreRing");
+  score.style.setProperty("--right",100*s.correct/s.total+"%");
+  score.style.setProperty("--attempted",100*(s.correct+s.wrong)/s.total+"%");
+  $("#scorePct").textContent = s.pct.toLocaleString("vi-VN") + "%";
+  score.classList.toggle("fraction",!Number.isInteger(s.pct));
+  $("#gradeTen").textContent = (10*s.correct/s.total).toLocaleString("vi-VN",{maximumFractionDigits:2})+" / 10 điểm";
+  $("#resultSub").textContent = `${modeLabel(state.mode)} · ${state.customLabel || scopeLabel(state.scope)}`;
+  $("#resultTitle").textContent = s.correct === s.total ? "Trọn điểm!" :
+    s.empty === s.total ? "Bạn chưa chọn đáp án" : `Đúng ${s.correct} trên ${s.total} câu`;
+  const byChapter = new Map();
+  state.order.forEach(id => {
+    const ch = byId.get(id).ch;
+    if (!byChapter.has(ch)) byChapter.set(ch,0);
+    if (resultKind(id) === "wrong") byChapter.set(ch,byChapter.get(ch)+1);
+  });
+  const [priority,count] = [...byChapter].sort((a,b)=>b[1]-a[1])[0];
+  $("#resultAdvice").textContent = count ? `Chương ${priority} có ${count} câu sai. Bạn có thể thử lại từng câu bên dưới.` :
+    s.empty ? `Còn ${s.empty} câu bỏ trống. Bạn có thể làm riêng các câu này.` : "Bạn đã trả lời đúng tất cả các câu trong bài.";
   $("#statCorrect").textContent = s.correct;
   $("#statWrong").textContent = s.wrong;
   $("#statEmpty").textContent = s.empty;
   $("#statTime").textContent = formatTime(state.timeBase);
-  $("#retryEmptyBtn").classList.toggle("hidden", s.empty === 0);
-  $("#retryWrongBtn").classList.toggle("hidden", s.wrong === 0);
-
-  $("#tabAll").textContent = s.total;
-  $("#tabWrong").textContent = s.wrong;
-  $("#tabEmpty").textContent = s.empty;
-  $("#tabBookmarks").textContent = bookmarkCount(state);
+  $("#retryEmptyBtn").classList.toggle("hidden", !s.empty);
+  $("#retryWrongBtn").classList.toggle("hidden", !s.wrong);
+  $("#retryWrongBtn").textContent = `Làm lại ${s.wrong} câu sai →`;
+  $("#retryEmptyBtn").textContent = `Làm ${s.empty} câu trống`;
+  $("#reviewChapter").innerHTML = '<option value="">Tất cả chương</option>' +
+    [...byChapter.keys()].sort().map(ch => `<option value="${ch}">Chương ${ch}</option>`).join("");
+  $(".analysis-panel").open = false;
+  $("#toggleChapters").setAttribute("aria-expanded","false");
+  $("#toggleChapters").textContent = "Xem chi tiết";
   selectFilter("all");
   renderReview();
   renderBreakdown();
   renderAnalysis(s);
+  $("#resultTitle").focus({preventScroll:true});
 }
+$("#toggleChapters").onclick = e => {
+  const button = e.currentTarget;
+  const show = button.getAttribute("aria-expanded") === "false";
+  button.setAttribute("aria-expanded",String(show));
+  button.textContent = show ? "Thu gọn" : "Xem chi tiết";
+};
 function selectFilter(filter) {
   reviewFilter = filter;
-  $$("#reviewTabs .tab").forEach(t => {
+  for (const t of $$("#reviewTabs .tab")) {
     const active = t.dataset.filter === filter;
-    t.classList.toggle("active", active);
-    t.setAttribute("aria-pressed", String(active));
-  });
+    t.classList.toggle("active",active);
+    t.setAttribute("aria-pressed",String(active));
+  }
+}
+function reviewAnswers(q) {
+  const ans = state.answers[q.id] || [];
+  return state.optsOrder[q.id].map((orig,j) => {
+    const key = q.a.includes(orig), selected = ans.includes(orig);
+    return `<div class="rev-opt${key ? " key" : selected ? " wrong" : ""}">
+      <span class="letter">${String.fromCharCode(65+j)}</span>
+      <span class="rev-opt-text">${fmt(q.opts[orig])}</span>
+      <span class="rev-tags">${selected ? '<i class="mini you">Bạn chọn</i>' : ""}${key ? '<i class="mini key">Đáp án</i>' : ""}</span>
+    </div>`;
+  }).join("");
+}
+function reviewIds() {
+  const chapter = Number($("#reviewChapter").value);
+  return state.order.filter(id => !chapter || byId.get(id).ch === chapter);
 }
 function renderReview() {
-  if (!state) return;
-  const total = state.order.length;
-  const items = [];
-  state.order.forEach((id, i) => {
-    const q = byId.get(id);
-    const ans = state.answers[id] || [];
-    const correct = sameSet(ans, q.a);
-    const empty = ans.length === 0;
-    const bm = !!(state.bookmarks && state.bookmarks[id]);
-    if (reviewFilter === "wrong" && (empty || correct)) return;
-    if (reviewFilter === "empty" && !empty) return;
-    if (reviewFilter === "bookmarks" && !bm) return;
-
-    const status = empty ? "empty" : (correct ? "correct" : "wrong");
-    const label = empty ? "Chưa làm" : (correct ? "Đúng" : "Sai");
-    const order = state.optsOrder[id];
-    const opts = order.map((orig, j) => {
-      const letter = String.fromCharCode(65 + j);
-      const isKey = q.a.includes(orig);
-      const isYou = ans.includes(orig);
-      let cls = "rev-opt";
-      if (isKey) cls += " key";
-      if (isYou && !isKey) cls += " wrong";
-      return `<div class="${cls}">
-        <span class="letter">${letter}</span>
-        <span class="rev-opt-text">${fmt(q.opts[orig])}</span>
-        <span class="rev-tags">
-          ${isYou ? '<i class="mini you">Bạn chọn</i>' : ""}
-          ${isKey ? '<i class="mini key">Đáp án</i>' : ""}
-        </span>
-      </div>`;
-    }).join("");
-
-    items.push({ i, bm, html: `<article class="rev-item ${status}${bm ? " pinned" : ""}">
+  const ids = reviewIds(), items = [];
+  const counts = {wrong:0,empty:0,correct:0};
+  const order = new Map(state.order.map((id,i)=>[id,i+1]));
+  for (const id of ids) {
+    const q = byId.get(id), kind = resultKind(id), saved = !!state.bookmarks?.[id];
+    counts[kind]++;
+    if (reviewFilter === "bookmarks" ? !saved : reviewFilter !== "all" && kind !== reviewFilter) continue;
+    const label = {empty:"Bỏ trống",correct:"Đúng",wrong:"Sai"}[kind];
+    const draft = state.drafts?.[id];
+    const expand = !items.length || kind === "wrong";
+    const letters = displayLetters(id,q.a);
+    const choice = kind === "wrong" ? `Bạn chọn ${displayLetters(id,state.answers[id])} · ` : "";
+    items.push(`<article class="rev-item ${kind}${saved ? " pinned" : ""}" data-review="${id}">
       <div class="rev-head">
-        <span class="rev-num">${i + 1}. Chương ${q.ch} · ${sourceLabel(q.id)}</span>
-        <button type="button" class="rev-tag rev-unbookmark${bm ? " bm" : ""}" data-mark="${id}" aria-pressed="${bm}">${bm ? "Đã lưu ✓" : "Lưu câu"}</button>
-        <span class="rev-tag ${status}">${label}</span>
+        <span class="rev-num">Câu ${order.get(id)}</span>
+        <span class="rev-source">Ch. ${q.ch} · ${sourceLabel(id)}</span>
+        <span class="rev-tag ${kind}">${label}</span>
+        <button type="button" class="mark-review" data-mark="${id}" aria-pressed="${saved}" aria-label="${saved ? "Bỏ lưu" : "Lưu"} câu ${order.get(id)}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>
+        </button>
       </div>
-      <p class="rev-q">${promptHtml(q)}</p>
-      ${opts}${reasoning(q)}
-      ${state.drafts?.[id]?.trim() ? `<details class="draft-review"><summary>Xem nháp của bạn</summary><p>${esc(state.drafts[id])}</p></details>` : ""}
-    </article>`});
-  });
-
-  items.sort((a, b) => (Number(b.bm) - Number(a.bm)) || (a.i - b.i));
-  $("#reviewList").innerHTML = items.length
-    ? items.map(x => x.html).join("")
-    : `<div class="empty-state">Không có câu nào trong mục này.</div>`;
+      <div class="rev-q">${promptHtml(q)}</div>
+      <div class="review-options">
+        <button class="reveal" type="button" aria-expanded="${expand}" aria-controls="explain${id}">
+          <span class="key-text">${choice}Đáp án ${letters}</span><span class="show-text">Xem đáp án</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button type="button" data-recall="${id}">Thử lại ↻</button>
+      </div>
+      <div id="explain${id}" class="solution" ${expand?"":"hidden"}>
+        ${reviewAnswers(q)}${reasoning(q)}
+        ${draft?.trim() ? `<details class="draft-review"><summary>Xem nháp của bạn</summary><p>${esc(draft)}</p></details>` : ""}
+      </div>
+    </article>`);
+  }
+  $("#tabAll").textContent = ids.length;
+  $("#tabWrong").textContent = counts.wrong;
+  $("#tabCorrect").textContent = counts.correct;
+  $("#tabEmpty").textContent = counts.empty;
+  $("#tabBookmarks").textContent = ids.filter(id=>state.bookmarks?.[id]).length;
+  $("#reviewList").innerHTML = items.join("") || `<div class="empty-state">${reviewFilter === "bookmarks" ? "Bạn chưa lưu câu nào trong phần này." : "Không có câu nào khớp với bộ lọc."}<br><button type="button" class="link-btn" id="clearReview">Xem tất cả câu</button></div>`;
+  $("#expandReview").hidden = !items.length;
+  syncExpand();
 }
+function syncExpand() {
+  const all = !$("#reviewList .solution[hidden]");
+  $("#expandReview").textContent = all ? "Thu gọn" : "Mở tất cả";
+  $("#expandReview").setAttribute("aria-expanded",String(all));
+}
+function revealSolution(article, open) {
+  article.querySelector(".reveal").setAttribute("aria-expanded",String(open));
+  article.querySelector(".solution").hidden = !open;
+}
+function applyReview(filter, scroll = true) {
+  selectFilter(filter);
+  renderReview();
+  if (scroll) $(".review-section").scrollIntoView({block:"start",behavior:"instant"});
+}
+$("#expandReview").onclick = e => {
+  const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
+  for (const item of $$(".rev-item")) revealSolution(item,open);
+  syncExpand();
+};
+$("#reviewChapter").onchange = () => applyReview(reviewFilter);
+$("#reviewTabs").onclick = e => {
+  const tab = e.target.closest(".tab");
+  if (tab) applyReview(tab.dataset.filter);
+};
+for (const btn of $$("[data-score]")) btn.onclick = () => {
+  $("#reviewChapter").value = "";
+  applyReview(btn.dataset.score);
+};
+function stopRecall(article) {
+  article.querySelector(".recall")?.remove();
+  article.classList.remove("testing");
+  article.querySelector("[data-recall]").focus({preventScroll:true});
+}
+$("#reviewList").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  if (btn.id === "clearReview") { $("#reviewChapter").value = ""; applyReview("all"); return; }
+  const item = btn.closest(".rev-item");
+  const id = Number(item.dataset.review), q = byId.get(id);
+  if (btn.classList.contains("reveal")) {
+    revealSolution(item,btn.getAttribute("aria-expanded") !== "true");
+    syncExpand();
+  } else if (btn.hasAttribute("data-mark")) {
+    const all = loadBookmarks();
+    const active = !state.bookmarks[id];
+    if (active) state.bookmarks[id] = all[id] = true;
+    else { delete state.bookmarks[id]; delete all[id]; }
+    saveBookmarks(all);
+    saveState();
+    $("#tabBookmarks").textContent = reviewIds().filter(x=>state.bookmarks[x]).length;
+    if (reviewFilter === "bookmarks") renderReview();
+    else {
+      btn.setAttribute("aria-pressed",String(active));
+      btn.setAttribute("aria-label",`${active ? "Bỏ lưu" : "Lưu"} câu ${state.order.indexOf(id)+1}`);
+      item.classList.toggle("pinned",active);
+    }
+    toast(active ? "Đã lưu " + sourceLabel(id) : "Đã bỏ lưu câu này.");
+  } else if (btn.hasAttribute("data-recall")) {
+    // A self-check is local to this card. Never write back into the submitted attempt.
+    item.classList.add("testing");
+    item.insertAdjacentHTML("beforeend",`<div class="recall">
+      <div class="trial-head"><span>Thử lại · Giữ nguyên điểm đã nộp</span><button type="button" data-back>Đóng</button></div>
+      ${(q.fixedOrder ? q.opts.map((_,i)=>i) : shuffle(q.opts.map((_,i)=>i))).map((orig,i)=>`<button type="button" class="trial-option" data-trial="${orig}">
+        <b>${String.fromCharCode(65+i)}</b><span>${fmt(q.opts[orig])}</span></button>`).join("")}
+      <div class="trial-feedback" role="status"></div></div>`);
+    item.querySelector(".trial-option").focus({preventScroll:true});
+    item.scrollIntoView({block:"nearest"});
+  } else if (btn.hasAttribute("data-back")) stopRecall(item);
+  else if (btn.hasAttribute("data-trial")) {
+    const good = q.a.includes(Number(btn.dataset.trial));
+    for (const choice of item.querySelectorAll(".trial-option")) {
+      choice.disabled = true;
+      if (q.a.includes(Number(choice.dataset.trial))) choice.classList.add("key");
+      else if (choice === btn) choice.classList.add("wrong");
+    }
+    const fb = item.querySelector(".trial-feedback");
+    fb.innerHTML = `<b>${good ? "Chính xác!" : "Chưa đúng. Đáp án là " + fmt(q.opts[q.a[0]])}</b>${reasoning(q)}<button type="button" class="btn btn-soft" data-back>Về bài đã nộp</button>`;
+    fb.querySelector("button").focus({preventScroll:true});
+    fb.scrollIntoView({block:"nearest"});
+  }
+});
+
 
 /* ---------- Home / resume ---------- */
 function refreshResumeBox() {
@@ -4082,32 +4593,6 @@ $("#exitBtn").addEventListener("click", async () => {
 });
 
 /* ---------- Events: result ---------- */
-$("#reviewTabs").addEventListener("click", (e) => {
-  const tab = e.target.closest(".tab");
-  if (!tab) return;
-  selectFilter(tab.dataset.filter);
-  renderReview();
-});
-$("#reviewList").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-mark]");
-  if (!btn || !state) return;
-  const id = Number(btn.dataset.mark);
-  const all = loadBookmarks();
-  const active = !state.bookmarks[id];
-  if (active) state.bookmarks[id] = all[id] = true;
-  else { delete state.bookmarks[id]; delete all[id]; }
-  saveBookmarks(all);
-  saveState();
-  $("#tabBookmarks").textContent = bookmarkCount(state);
-  if (reviewFilter === "bookmarks") renderReview();
-  else {
-    btn.setAttribute("aria-pressed", String(active));
-    btn.classList.toggle("bm",active);
-    btn.textContent = active ? "Đã lưu ✓" : "Lưu câu";
-    btn.closest(".rev-item").classList.toggle("pinned",active);
-  }
-  toast(active ? "Đã lưu " + sourceLabel(id) : "Đã bỏ lưu câu này.");
-});
 $("#retryEmptyBtn").addEventListener("click", () => {
   const remaining = state.order.filter(id => !state.answers[id]?.length);
   if (remaining.length) startQuiz(state.mode, state.shuffleQ, state.shuffleO, remaining, "Câu bỏ trống");
@@ -4134,7 +4619,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal(false);
     return;
   }
-  if ($("#notes").open || $("#searchDialog").open || e.ctrlKey || e.altKey || e.metaKey || !state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
+  if ($("#mapSheet").open || $("#notes").open || $("#searchDialog").open || e.ctrlKey || e.altKey || e.metaKey || !state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
   const target = e.target;
   if (target instanceof Element && target.closest("input, textarea, select, #keys, [contenteditable='true']")) return;
 

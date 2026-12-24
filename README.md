@@ -24,6 +24,13 @@ Câu hỏi lấy từ tài liệu **16 bộ đề trắc nghiệm Kinh tế vi m
 
 Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. Các thay đổi gồm làm rõ giả thiết, sửa đáp án và bổ sung dữ kiện. Riêng bài xác định giai đoạn II với hàm sản xuất bậc ba là bản phỏng theo đề, đã đổi dấu hàm và ghi rõ trong lời giải.
 
+## Làm bài và xem kết quả
+
+- Chọn biểu tượng lưới trên điện thoại để mở bảng câu hỏi. Trên máy tính, bảng nằm bên phải. Lọc **Tất cả**, **Trống** hoặc **Đã lưu** để chuyển đến câu cần xem. Khi thi thử, bảng chỉ hiển thị trạng thái đã chọn hay bỏ trống.
+- Trong **Quiz nhanh**, dùng công tắc **Tự chuyển** để chọn nhịp làm bài. Lựa chọn được lưu theo bài dở. Khi bật, thời gian chờ là 5 giây. Câu có lời giải hoặc đang mở nháp vẫn chờ bạn bấm tiếp.
+- Kết quả hiển thị tỉ lệ đúng và điểm quy đổi theo thang 10. Mỗi lượt câu có trọng số bằng nhau, câu trống vẫn nằm trong tổng số câu. Bấm số câu đúng, sai hoặc bỏ trống để xem nhóm tương ứng. Có thể lọc tiếp theo chương và mở hoặc thu gọn lời giải.
+- **Thử lại** ở từng câu che đáp án cũ và cho tự kiểm tra ngay tại chỗ. Thao tác này giữ nguyên bài đã nộp, lịch sử và danh sách cần ôn. Dùng **Làm lại** hoặc **Ôn** theo chương để bắt đầu bài mới được chấm và lưu khi nộp.
+
 ## Cách ôn
 
 - **Tiến độ** hiển thị số câu đã làm đúng theo chương và biểu đồ 7 ngày qua, tính trên 50 bài nộp gần nhất. Chọn một chương để luyện các câu sai còn lại hoặc ôn toàn chương.
