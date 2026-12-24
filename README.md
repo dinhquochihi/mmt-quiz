@@ -1,21 +1,35 @@
 # Ôn trắc nghiệm Kinh tế học
 
-Mở [trang ôn tập](https://dinhquochihi.github.io/quiz/) hoặc mở `index.html` cùng thư mục `fonts`.
+[Mở trang ôn tập](https://dinhquochihi.github.io/quiz/) hoặc mở `index.html` cùng thư mục `fonts`.
 
-- **Theo chương** có 132 câu sau khi gộp những phiên bản lặp giữa các đề.
-- **Theo đề** giữ 558 lượt câu trong 16 đề sau khi lọc. Mỗi đề còn từ 28 đến 39 câu. Nhãn đề và số câu trong bài làm dùng thứ tự của PDF gốc.
+## Chọn bài
+
+- **Theo chương** gồm 178 câu sau khi gộp các bản lặp giữa các đề.
+- **Theo đề** giữ 754 trong số 800 lượt câu của 16 đề gốc. Mỗi đề còn 43–49 câu. Số đề và số câu luôn theo PDF.
+- **Vừa bổ sung** gồm 46 câu ôn mới với lời giải, tương ứng 196 lượt được đưa lại vào các đề. Các bản lặp đã có câu tương đương từ trước chỉ được đưa lại trong phần theo đề.
+- **Tìm câu hỏi** nhận từ khóa có dấu hoặc không dấu, hoặc vị trí như “Đề 1 câu 26”. Chọn một kết quả để luyện câu đó.
 
 | Chương | Câu ôn tập | Lượt câu trong 16 đề |
 | --- | ---: | ---: |
 | 1. Kinh tế học và các vấn đề cơ bản | 8 | 64 |
 | 2. Cung, cầu và cân bằng thị trường | 16 | 43 |
-| 3. Độ co giãn và chính sách chính phủ | 29 | 91 |
-| 4. Chi phí sản xuất | 46 | 177 |
-| 5. Cấu trúc thị trường | 33 | 183 |
+| 3. Độ co giãn và chính sách chính phủ | 35 | 110 |
+| 4. Chi phí sản xuất | 64 | 237 |
+| 5. Cấu trúc thị trường | 55 | 300 |
 | 6. Đo lường sản lượng quốc gia | 0 | 0 |
 
-Câu hỏi và đáp án lấy từ tài liệu **16 bộ đề trắc nghiệm Kinh tế vi mô có đáp án**. Đã loại 215 lượt ngoài phạm vi bài giảng và tạm loại 27 lượt có dữ kiện hoặc đáp án cần kiểm tra. PDF chưa có câu thuộc chương 6.
+## Phạm vi và hiệu chỉnh
 
-Tiến độ lưu trên trình duyệt. Điểm cao nhất theo chương hoặc đề tính từ các bài mới làm trọn bộ trong 50 lượt gần nhất.
+Câu hỏi lấy từ tài liệu **16 bộ đề trắc nghiệm Kinh tế vi mô có đáp án**. Giữ các câu có thể suy luận bằng kiến thức trong sáu chương, kể cả khi đề dùng thuật ngữ khác. Loại 46 lượt đòi hỏi kiến thức riêng về đường cầu gãy, doanh nghiệp dẫn dắt, trò chơi chiến lược, phân biệt giá trên hai thị trường, tách tác động thu nhập và thay thế hoặc đường Engel.
+
+Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. Các thay đổi gồm làm rõ giả thiết, sửa đáp án và bổ sung dữ kiện. Riêng bài xác định giai đoạn II với hàm sản xuất bậc ba là bản phỏng theo đề, đã đổi dấu hàm và ghi rõ trong lời giải.
+
+## Cách ôn
+
+- **Sổ công thức** tóm tắt sáu chương. Chương 2 có đồ thị cung cầu tương tác. Chương 6 chỉ có nội dung ôn lý thuyết do PDF chưa có câu tương ứng.
+- **Luyện tập** cho phép kiểm tra từng câu. **Quiz nhanh** chấm ngay và dừng ở câu có lời giải. **Thi thử** ẩn sổ công thức và chỉ chấm sau khi nộp.
+- Khi nộp bài, ứng dụng cập nhật số câu từng làm đúng từ phiên bản này. Các câu tương đương chỉ tính một lần. Nút luyện nhanh trên trang chủ ưu tiên câu chưa từng làm đúng.
+- Sau khi nộp có thể luyện lại riêng các câu sai và bỏ trống của từng chương. Điểm kỷ lục theo chương hoặc đề tính trên những bài làm trọn bộ trong 50 lượt gần nhất.
+- Tiến độ, câu đã lưu và lịch sử được lưu trên trình duyệt. Phím A–D chọn đáp án, Enter kiểm tra hoặc tiếp tục, S lưu câu, ← và → chuyển câu.
 
 Phông chữ Nunito được lưu cục bộ theo [giấy phép SIL Open Font License](fonts/OFL.txt).
