@@ -27,18 +27,18 @@
 
   :root{
     color-scheme:light;
-    --bg:#f3f5fc; --surface:#fff; --surface-2:#eff2fa;
-    --text:#14263d; --muted:#52647b; --line:#dce4ed;
-    --accent:#3547c4; --solid:#4252da; --accent-2:#283ba3; --accent-soft:#edf0ff;
+    --bg:#f3f6f4; --surface:#fff; --surface-2:#f0f4f2;
+    --text:#102f35; --muted:#52696c; --line:#dce6e2;
+    --accent:#006c5e; --solid:#006c5e; --accent-2:#005145; --accent-soft:#e1f5ed;
     --green:#167441; --green-soft:#e9f9ed; --red:#bc3535; --red-soft:#fff2ef;
     --amber:#a55700; --amber-soft:#fff7dd;
     --shadow:0 6px 24px rgba(30,52,88,.055); --radius:18px;
   }
   [data-theme="dark"]{
     color-scheme:dark;
-    --bg:#0c1225; --surface:#151e37; --surface-2:#1c2844;
-    --text:#f5f6ff; --muted:#b4c1dc; --line:#354463;
-    --accent:#afbcff; --solid:#4c59db; --accent-2:#c8cfff; --accent-soft:#293566;
+    --bg:#0b171d; --surface:#12262d; --surface-2:#1c343c;
+    --text:#f5f6ff; --muted:#afc5c7; --line:#2c474e;
+    --accent:#84efd0; --solid:#057564; --accent-2:#aaffea; --accent-soft:#17433e;
     --green:#74e7aa; --green-soft:#103e2f; --red:#ff968d; --red-soft:#462524;
     --amber:#ffce76; --amber-soft:#463519; --shadow:none;
   }
@@ -87,24 +87,75 @@
   .start-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(392px,1fr);gap:22px;align-items:start;padding:8px 0 48px}
   .setup,.library{min-width:0}
   .course{
-    display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:12px;
-    position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:14px 3.2%;
-    background:radial-gradient(ellipse at 54% 110%,#3157bc 0%,transparent 64%),linear-gradient(100deg,#111d45,#213b85 58%,#142551);
-    color:white;box-shadow:0 8px 22px #1c357115;
+    --bay:#063c45;grid-column:1/-1;isolation:isolate;overflow:hidden;position:relative;
+    display:flex;align-items:center;color:#fff;background:var(--bay);border-radius:24px;
+    min-height:clamp(182px,16vw,214px);padding:20px 3.6%;
   }
-  .course::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#b7c6ff21 1px,transparent 1px),linear-gradient(90deg,#b7c6ff21 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 12%,black 46%,transparent 98%)}
-  .course h1{font-size:clamp(38px,4.2vw,54px);letter-spacing:-.045em;line-height:1.17;margin:6px 0;font-weight:950}
-  .course p{margin:0;font-weight:700;color:#e0e9ff;font-size:16px;white-space:pre}
-  .kicker{display:block;font-size:11px;letter-spacing:.14em;color:#86f4d4;font-weight:900}
-  #labLink{min-width:0;padding:0;border:0;background:none;cursor:pointer;width:32%;border-radius:12px;transition:transform .22s}
-  #labLink:hover{transform:scale(1.05)}
-  #labLink svg{display:block;width:100%}
-  .master-card{display:flex;align-items:center;gap:18px;padding:19px 22px;border-radius:18px;background:#0c1b463d;border:1px solid #c7d9ff44}
-  .master-card b{display:block;font-size:16px;margin:4px 0}
-  #mastery{width:74px;height:74px;display:grid;place-items:center;font-size:20px;font-weight:900;border-radius:50%;background:radial-gradient(closest-side,#182c62 82%,transparent 84%),conic-gradient(#69f0c6 var(--done),#a3baff47 0)}
-  #continueStudy{border:0;background:none;color:#a8ccff;font-size:14px;padding:4px 0 0;cursor:pointer;font-weight:800}
-  #continueStudy:hover{text-decoration:underline;color:white}
-  .course button:focus-visible{outline:2px solid white;outline-offset:3px}
+  .panorama{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .river{position:absolute;right:0;bottom:0;height:100%;width:auto;pointer-events:none}
+  .nightSky{opacity:0;transition:opacity .38s}
+  [data-theme="dark"] .course{--bay:#101f33}
+  [data-theme="dark"] .nightSky{opacity:1}
+  .course h1{letter-spacing:-.045em;font-size:clamp(42px,4.55vw,58px);line-height:1.12;font-weight:950;margin:0}
+  .course p{color:#e4f6f2;margin:6px 0 18px;font-size:15px;font-weight:650}
+  .course button{cursor:pointer;transition:background .18s,transform .18s}
+  .course button:hover{transform:translateY(-2px)}
+  .course button:focus-visible{outline:2px solid white;outline-offset:2px}
+  .quick{display:flex;gap:10px}
+  .quick button{min-height:43px;font-weight:850;border-radius:12px;border:none;padding:9px 16px;font-size:15px}
+  #continueStudy{background:#e1fa82;color:#153723}
+  #continueStudy:hover{background:#f3ffa0}
+  #quickReview{background:#103b45bf;color:white;border:1px solid #ffffff70}
+  #labLink{display:flex;align-items:center;gap:6px;position:absolute;right:16px;bottom:14px;border:1px solid #ffffff60;background:#052f39df;backdrop-filter:blur(9px);color:white;border-radius:10px;min-height:36px;padding:7px 10px;font-size:13px;font-weight:800}
+  #labLink svg{width:16px;height:16px}
+  #labLink:hover,#quickReview:hover{background:#0c4954}
+  #mastery{display:grid;place-items:center;border-radius:50%;background:radial-gradient(closest-side,var(--bg) 80%,transparent 83%),conic-gradient(var(--accent) var(--done),var(--line) 0);font-size:11px;font-weight:850;min-width:37px;height:37px;color:var(--accent)}
+  #hubBtn{gap:8px;color:var(--text)}
+  #hub{padding:23px;border-radius:22px;border:1px solid var(--line);width:min(520px,96%);max-height:92dvh;color:var(--text);background:var(--surface);overscroll-behavior:contain}
+  #hub::backdrop{background:#051e2b88;backdrop-filter:blur(6px)}
+  #hub form{float:right}
+  #hub h2{font-weight:900;letter-spacing:-.035em;font-size:23px;margin:4px 0 18px}
+  #hub h3{font-size:17px;margin:16px 0 10px}
+  #hub>p{font-size:14px;color:var(--muted);line-height:1.5}
+  .week-card{background:var(--surface-2);border-radius:16px;padding:15px 12px}
+  .week-card>div{display:flex;justify-content:space-between;font-size:14px}
+  #week{margin-top:12px;align-items:end;color:var(--muted)}
+  #week div{width:14%;display:grid;justify-items:center;font-size:12px;font-weight:700;gap:4px}
+  #week i{background:var(--solid);width:55%;border-radius:5px 5px 1px 1px}
+  #week div:last-child i{background:#e59036}
+  #weekTotal{color:var(--accent);font-weight:850}
+  .drills{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .drills button{flex:1;padding:12px 9px;font-size:14px}
+  #topicBars button:hover span{color:var(--accent)}
+  .ferry{animation:sail 4s ease-in-out forwards}
+  @keyframes sail{to{transform:translateX(-57px)}}
+  @media(min-width:841px) and (max-width:1030px){
+    .course{min-height:177px}
+    .river{right:-30px}
+    .course p{font-size:14px}
+  }
+  @media(max-width:840px){
+    .course{border-radius:18px;min-height:165px;padding:17px}
+    .course h1{font-size:33px}
+    .course p{font-size:13px;margin:6px 0 14px;width:190px;text-wrap:balance}
+    .river{right:-60px}
+    .quick{gap:6px}
+    .quick button{font-size:13px;padding:7px 10px;min-height:38px}
+    #labLink{bottom:10px;right:10px;gap:4px}
+    #labLink span{display:none}
+  }
+  @media(max-width:480px){
+    .course{padding:14px;min-height:150px}
+    .river{right:-100px}
+    .panorama{mask-image:linear-gradient(to right,transparent 12%,#0004 35%,black 63%)}
+    .course h1{font-size:29px}
+    .course p{font-size:12px;margin:5px 0 12px;max-width:160px}
+    #labLink{right:8px;bottom:9px;padding:5px 8px}
+    .quick button{font-size:12px;padding:7px 9px}
+    #hub{padding:15px}
+    .drills button{font-size:13px}
+  }
+
   #notes{width:min(490px,94%);max-height:90dvh;background:var(--surface);color:var(--text);border-radius:20px;border:1px solid var(--line);padding:22px;overscroll-behavior:contain}
   #notes::backdrop,#help::backdrop{background:#080f2e99;backdrop-filter:blur(5px)}
   #notes form{float:right}
@@ -112,11 +163,11 @@
   #chapterSelect{font:inherit;font-weight:800;font-size:15px;width:100%;border-radius:10px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);padding:11px 7px}
   #noteBody h3{font-size:16px;margin:17px 0 3px}
   #noteBody p{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.55}
-  #lab{border-radius:16px;background:#162957;padding:12px;color:white}
+  #lab{border-radius:16px;background:#07363e;padding:12px;color:white}
   #lab svg{display:block;margin:auto;width:min(300px,100%)}
   #lab output{display:block;text-align:center;font-size:14px;margin:6px auto 12px;font-weight:750}
   #lab>div{display:flex;gap:5px}
-  #lab button{flex:1;color:white;background:#263f77;border:0;border-radius:8px;min-height:40px;cursor:pointer;font:inherit;font-size:13px;font-weight:750}
+  #lab button{flex:1;color:white;background:#165456;border:0;border-radius:8px;min-height:40px;cursor:pointer;font:inherit;font-size:13px;font-weight:750}
   #lab button[aria-pressed=true]{color:#0c3150;background:#83f4d3}
   .q-guide{display:flex;align-items:center;gap:12px;color:var(--amber);font-size:13px;font-weight:800}
   .q-guide:has(#edition:empty):has([hidden]){display:none}
@@ -126,13 +177,13 @@
   .reason small{display:block;font-size:13px;color:var(--muted);margin-top:6px}
   .break-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin:20px 0}
   .break-card h2{font-size:19px;margin:0 0 8px;letter-spacing:-.02em}
-  #breakdown button{cursor:pointer;border:none;border-top:1px solid var(--line);background:none;color:var(--text);width:100%;padding:12px 0;display:grid;align-items:center;grid-template-columns:1fr auto;text-align:left;gap:5px 20px;font-size:14px;font-weight:750}
+  :is(#breakdown,#topicBars) button{cursor:pointer;border:none;border-top:1px solid var(--line);background:none;color:var(--text);width:100%;padding:12px 0;display:grid;align-items:center;grid-template-columns:1fr auto;text-align:left;gap:5px 20px;font-size:14px;font-weight:750}
   #breakdown button:disabled{cursor:default}
-  #breakdown strong,#breakdown b{text-align:right}
-  #breakdown strong{color:var(--accent)}
+  :is(#breakdown,#topicBars) strong,:is(#breakdown,#topicBars) b{text-align:right}
+  :is(#breakdown,#topicBars) strong{color:var(--accent)}
   #breakdown button:disabled strong{color:var(--green)}
   #breakdown button:enabled:hover strong{text-decoration:underline}
-  #breakdown progress,#pools progress{display:block;appearance:none;width:100%;height:6px;border:none;border-radius:10px;overflow:hidden;background:var(--surface-2);accent-color:var(--solid)}
+  :is(#breakdown,#topicBars) progress,#pools progress{display:block;appearance:none;width:100%;height:6px;border:none;border-radius:10px;overflow:hidden;background:var(--surface-2);accent-color:var(--solid)}
   #pools progress{height:4px;margin-top:5px}
   progress::-webkit-progress-bar{background:var(--line)}
   progress::-webkit-progress-value{background:var(--solid);border-radius:20px}
@@ -142,7 +193,6 @@
   #pools.chapters [aria-pressed=true] .number{background:var(--solid);color:white}
   #pools.chapters button{min-height:49px}
   #picker h2,.setup #setupTitle{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:900;letter-spacing:-.025em;margin:0 0 16px}
-  .step{display:grid;place-items:center;color:var(--accent);font-size:15px;font-weight:900;background:var(--accent-soft);width:28px;height:28px;border-radius:50%}
   #notesBtn{color:var(--accent);font-weight:800}
   #newTotal{background:var(--solid);color:white;border-radius:8px;padding:1px 6px;font-size:12px;margin-left:3px}
   .q-card{border-top:4px solid var(--solid)}
@@ -193,13 +243,11 @@
   .count-row{height:44px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:16px}
   .switches{justify-content:space-between}
   .btn.btn-primary{font-weight:850}
-  #startBtn{box-shadow:0 6px 16px #3547c42c}
+  #startBtn{box-shadow:0 6px 16px #006c5e2c}
   #feedback.ok .fb-head b{animation:answerIn .22s ease-out}
   @keyframes answerIn{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
   @media(max-width:840px){
 
-    .course{padding:10px 5%;border-radius:16px}
-    .course h1{font-size:30px;margin-bottom:3px}
 
 
     #picker{padding:5px;margin:10px 0 12px;border-radius:13px}
@@ -727,7 +775,6 @@
 
   }
   @media(max-width:620px){
-    .course h1{font-size:clamp(24px,7.5vw,30px)}
     .mode-card.selected::after{content:"✓";height:15px;width:15px;line-height:15px;text-align:center;background:var(--solid);color:#fff}
     #pools button{gap:9px}
   }
@@ -743,23 +790,12 @@
     #picker,.start-card{min-height:536px}
   }
   @media(min-width:841px) and (max-width:1010px){
-    .master-card{padding:13px;gap:10px}
-    .course{padding:16px 2%}
     .scope-tabs button{font-size:13px;padding:0}
     #picker,.start-card{padding:18px 14px}
     .mode-copy{font-size:13px}
   }
   @media(max-width:840px){
-    #picker h2,#labLink,.course .kicker{display:none}
-    .course{padding:18px;gap:6px;min-height:112px}
-    .course p{font-size:13px;white-space:normal}
-    .course h1{font-size:29px}
-    .master-card{padding:0 0 0 12px;border:0;background:none;gap:9px}
-    #mastery{width:48px;height:48px;font-size:14px}
-    .master-card b,#continueStudy{font-size:13px}
-    #continueStudy{padding:4px 0;text-align:left}
     .setup #setupTitle{font-size:19px;margin-bottom:13px}
-    .step{display:none}
     #pools.chapters button{padding:6px}
     #newTotal{font-size:10px;margin-left:1px;padding:2px 4px}
     .scope-tabs button{font-size:13px;padding-inline:2px}
@@ -771,13 +807,6 @@
   }
   @media(max-width:510px){
     .wordmark{font-size:15px;gap:6px}
-    .course{padding:16px 13px}
-    .course p{font-size:12px}
-    .course h1{font-size:clamp(22px,6.5vw,30px);margin-bottom:6px}
-    .master-card{padding:0 0 0 12px;border-left:1px solid #8fb4ff55;border-radius:0;display:block}
-    .master-card b,#continueStudy{font-size:12px}
-    #mastery{height:auto;background:none;font-size:17px;color:#86f4d4;display:block}
-    #continueStudy{padding:2px 0}
     #pools .number{font-size:12px}
     .scope-tabs button{font-size:12px}
     #notes{padding:16px}
@@ -790,9 +819,6 @@
     #notesBtn{font-size:12px}
     #notesBtn svg{display:none}
     #newTotal{display:none}
-    .master-card{padding-left:7px}
-    #continueStudy,.course p,.master-card b{font-size:11px}
-    .course{padding:12px 9px}
     #pickToggle{font-size:14px}
   }
 
@@ -818,13 +844,10 @@
     .mode-grid{gap:7px}
     .count-box{margin-top:13px;padding-top:13px}
     .switches{margin:5px 0}
-    .course{padding-block:6px}
     #picker{min-height:554px}
   }
   @media(min-width:841px) and (max-height:800px){
     .mast{height:60px}
-    #labLink svg{max-height:125px}
-    .master-card{padding-block:10px}
     .start-wrap{row-gap:12px}
   }
   @media(max-width:840px){
@@ -840,11 +863,155 @@
   }
   @media(max-width:359px){
     .wordmark{font-size:0;gap:0}
-    .course p{font-size:10px}
-    #continueStudy{font-size:11px}
     #helpBtn,#findBtn{min-width:40px}
     #notesBtn{font-size:13px}
     .tools{gap:4px}
+  }
+
+  /* Study workspace */
+  .mast,.start-wrap{max-width:1120px}
+  .wordmark>span{color:#e1fa82;background:#073d42}
+  .wordmark{font-weight:900}
+  #notesBtn{color:var(--muted);font-weight:700}
+  .tools .help-link:hover{color:var(--accent)}
+  .tools .help-link{min-height:42px}
+  .start-card,#picker,.q-card,.side-card,.break-card{box-shadow:0 3px 4px #0a363007,0 13px 32px #0a363006}
+  #picker h2,.setup #setupTitle{letter-spacing:-.04em;font-size:22px}
+  #pools.chapters .number{width:32px;height:32px;border-radius:10px}
+  #pools.chapters button[data-pool$="1"] .number{color:#b25425;background:#ffeddb}
+  #pools.chapters button[data-pool$="2"] .number{color:#047663;background:#d3f4e9}
+  #pools.chapters button[data-pool$="3"] .number{color:#7051b0;background:#eee8ff}
+  #pools.chapters button[data-pool$="4"] .number{color:#2469b6;background:#dcecff}
+  #pools.chapters button[data-pool$="5"] .number{color:#ae4662;background:#fce2e8}
+  #pools.chapters button:not(:disabled)[aria-pressed=true] .number{background:var(--solid);color:#fff}
+  #pools button,.preset,.mode-card{transition:background .18s,border-color .18s,box-shadow .18s}
+  #pools button[aria-pressed=true]:hover{background:var(--accent-soft)}
+  #pools button[aria-pressed=true] .qty{color:var(--accent);font-weight:850}
+  .chapterNum{font-weight:800}
+  #newTotal{background:#fce7bb;color:#7a4516}
+  .switch span{background:#899e9c}
+  .mode-card b{letter-spacing:-.02em}
+  .mode-copy{font-weight:550}
+  #startBtn:hover{box-shadow:0 7px 18px #0155463b}
+  #startBtn{border-radius:13px}
+  #focusBtn[aria-pressed=true],#draftBtn[aria-expanded=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  .concentrate .quiz-side,.concentrate .kbd-hint,.concentrate #timer,.concentrate .brand,.concentrate #modeChip{display:none}
+  .concentrate .quiz-layout{grid-template-columns:1fr;max-width:864px}
+  .concentrate .q-card{box-shadow:none}
+  #progressFill{background:linear-gradient(90deg,#06806e,#58c5a0)}
+  .progress-line{height:4px}
+  .q-card{border-radius:22px}
+  .q-counter{font-size:15px}
+  .q-guide{justify-content:flex-end;gap:6px;flex-wrap:wrap}
+  #edition{margin-right:auto;font-weight:750}
+  #draftBtn,#questionNotes{margin:0;min-height:34px;text-decoration:none;background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;border-radius:10px;font-size:13px}
+  #draftBtn{display:inline-flex;align-items:center;gap:5px}
+  #draftBtn svg{width:16px;height:16px}
+  #draftBtn.written::after{content:"";width:7px;height:7px;border-radius:50%;background:#e89929}
+  #draftBtn:hover,#questionNotes:hover{border-color:var(--accent)}
+  .option{border-radius:15px}
+  .option.selected:not(.correct,.wrong){box-shadow:inset 0 0 0 1px var(--accent)}
+  .option .opt-text{font-weight:650}
+  .option .letter{border-radius:10px}
+  .feedback{scroll-margin-block:85px}
+  .rev-head button[data-mark]{cursor:pointer;border:1px solid var(--line);border-radius:9px;color:var(--accent);background:var(--surface-2);min-height:34px}
+  .rev-head button[aria-pressed=true]{background:var(--amber-soft);color:var(--amber)}
+  .rev-head button[data-mark]:hover{border-color:currentColor}
+  .draft-review{background:var(--surface-2);padding:12px;border-radius:10px;margin-top:12px}
+  .draft-review summary{font-weight:800;color:var(--accent);cursor:pointer}
+  .draft-review p{white-space:pre-wrap;line-height:1.6;margin-bottom:2px}
+  #scratch:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(232px,.75fr);gap:15px;background:var(--surface-2);padding:14px;border-radius:16px;margin-bottom:16px;scroll-margin-block:80px}
+  .paper{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:850}
+  #draft{resize:vertical;font:inherit;font-size:16px;font-weight:600;line-height:26px;padding:8px 10px;flex:1;min-height:100px;width:100%;border-radius:11px;color:var(--text);border:1px solid var(--line);background:repeating-linear-gradient(var(--surface) 0 25px,var(--line) 25px 26px) 0 8px}
+  #putResult{align-self:start;min-height:32px;font-size:13px}
+  .calculator{min-width:0}
+  .display{display:flex;flex-direction:column;text-align:right;padding:6px 10px;background:#103b40;color:#f1fff8;border-radius:10px;overflow-wrap:anywhere;font-weight:800}
+  .display small{min-height:16px;color:#a3dfd0;font-size:12px}
+  .display output{font-size:19px}
+  #keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px}
+  #keys button{min-height:37px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-weight:800;cursor:pointer}
+  #keys button:nth-child(4n){color:var(--accent);background:var(--accent-soft)}
+  #keys button:last-child{grid-column:span 2;background:var(--solid);color:white}
+  #keys button:hover{border-color:var(--accent)}
+  #keys button:active{transform:scale(.96)}
+  .score-card{background:linear-gradient(120deg,var(--accent-soft),var(--surface) 48%)}
+  .ring{background:conic-gradient(#059175 calc(var(--pct) * 1%),var(--line) 0)}
+  .ring-inner strong{color:var(--accent)}
+  .score-copy h1{letter-spacing:-.04em}
+  .score-stats div{background:var(--surface)}
+  #statCorrect{color:var(--green)}
+  #statWrong{color:var(--red)}
+  #statEmpty{color:var(--amber)}
+  @media(min-width:841px){
+    .start-wrap{gap:18px 20px}
+    .library,.setup{display:grid}
+    .library{align-self:stretch}
+    #picker,.start-card{min-height:0}
+    #picker{padding-block:20px}
+    #pools.chapters button{min-height:49px}
+    .setup{align-self:stretch}
+    .start-card{display:flex;flex-direction:column}
+    .start-card #startBtn{margin-top:auto}
+    .switches{margin:7px 0 11px}
+    #pools.chapters b{font-weight:780}
+  }
+  @media(min-width:841px) and (max-height:800px){
+    .course{min-height:162px;padding-block:14px}
+    .course h1{font-size:46px}
+    .course p{margin-bottom:13px}
+    .start-wrap{row-gap:12px}
+    #pools.chapters button{min-height:45px;padding-block:5px}
+    .mode-card{min-height:62px}
+    .start-card,#picker{padding-block:16px}
+    #picker h2,.setup #setupTitle{margin-bottom:11px}
+    .count-box{padding-top:11px;margin-top:11px;gap:9px}
+  }
+  @media(min-width:841px) and (max-width:980px){
+    .tools{gap:7px}
+    #helpBtn span{display:none}
+  }
+  @media(max-width:840px){
+    #picker h2{display:none}
+    .tools{gap:3px}
+    #hubBtn b,#notesBtn span{display:none}
+    #notesBtn svg,#findBtn svg,#helpBtn svg{display:inline-block;width:19px;height:19px}
+    .tools .help-link{justify-content:center;min-width:37px;padding:0}
+    #mastery{min-width:36px;height:36px}
+    .setup #setupTitle{font-size:19px}
+  }
+  @media(max-width:660px){
+    #scratch:not([hidden]){grid-template-columns:1fr;padding:10px;gap:8px}
+    #keys button{min-height:41px}
+    #draft{max-height:160px}
+    .topbar{padding-inline:9px;gap:4px}
+    .q-counter{font-size:13px}
+    .q-guide{margin-top:7px}
+    .q-head .badge{padding:3px 5px;font-size:11px}
+    #draftBtn,#questionNotes{font-size:12px;padding:5px 7px;min-height:37px}
+    #edition{font-size:12px}
+    #topicBars button{gap:6px 10px;font-size:13px}
+    .score-card{gap:14px}
+    .score-copy h1{font-size:25px}
+    .ring{width:132px;height:132px}
+    .ring-inner{width:108px;height:108px}
+  }
+  @media(max-width:396px){
+    .tools{gap:1px}
+    #quizScreen .theme-toggle{display:none}
+    .tools .help-link{min-width:36px}
+    .wordmark{font-size:13px}
+  }
+  @media(max-width:362px){
+    .wordmark{font-size:0;gap:0}
+    .tools .help-link{min-width:42px}
+    .course{padding:12px}
+    .panorama{mask-image:linear-gradient(to right,transparent 25%,#0003 45%,black 68%)}
+    .river{right:-120px}
+    .course p{font-size:11px}
+    .quick button{padding-inline:6px;font-size:11px}
+    #edition:not(:empty){flex-basis:100%}
+    #labLink{padding-inline:6px}
+    #labLink svg{width:14px}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -858,43 +1025,123 @@
   <!-- ================= START ================= -->
   <section id="startScreen" class="screen">
     <header class="mast">
-      <div class="wordmark"><span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg></span>Ôn trắc nghiệm</div>
+      <div class="wordmark"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span>Ôn trắc nghiệm</div>
       <div class="tools">
+        <button type="button" id="hubBtn" class="help-link" aria-label="Tiến độ và câu cần ôn"><span id="mastery"></span><b>Tiến độ</b></button>
         <button class="help-link" id="findBtn" aria-label="Tìm câu hỏi" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Tìm câu hỏi</span></button>
-        <button class="help-link" id="notesBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M2 7h6M2 12h6M2 17h6M11 8h6M11 12h4"/></svg>Sổ công thức</button>
+        <button class="help-link" id="notesBtn" aria-label="Sổ công thức" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M2 7h6M2 12h6M2 17h6M11 8h6M11 12h4"/></svg><span>Sổ công thức</span></button>
         <button class="help-link" type="button" id="helpBtn" aria-label="Hướng dẫn"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6q-1.5.9-1.5 2.4m0 3h.01"/></svg><span>Hướng dẫn</span></button>
         <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       </div>
     </header>
     <main class="start-wrap">
       <section class="course">
+        <div class="panorama"><svg class="river" aria-hidden="true" viewBox="0 0 880 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="day" x2="0" y2="1">
+      <stop stop-color="#28888c"/><stop offset=".43" stop-color="#8acbb0"/><stop offset=".8" stop-color="#ffca85"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#101e42"/><stop offset=".56" stop-color="#4a5d8d"/><stop offset=".85" stop-color="#ea8c73"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff7bc"/><stop offset="1" stop-color="#ffb04e"/></linearGradient>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#41a9a1"/><stop offset="1" stop-color="#146477"/></linearGradient>
+    <linearGradient id="blend"><stop stop-color="var(--bay)"/><stop offset=".75" stop-color="var(--bay)" stop-opacity=".08"/><stop offset="1" stop-color="var(--bay)" stop-opacity="0"/></linearGradient>
+    <pattern id="lights" width="10" height="13" patternUnits="userSpaceOnUse">
+      <path d="M1 1h3v6H1zM6 1h2v6H6z" fill="#7ed5ba" opacity=".45"/><path d="M7 1v3" stroke="#ffeaa0"/>
+    </pattern>
+    <pattern id="stripes" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H12" stroke="#97e6c2" opacity=".6"/></pattern>
+    <g id="block">
+      <path fill="#196275" d="M0 0v-66h8v-7h21v7h6V0Z"/>
+      <path fill="#12465c" d="M0 0v-66h21V0Z"/>
+      <path fill="url(#lights)" d="M2-62h16V0H2z"/>
+      <path stroke="#ffbe79" d="M35-66V0"/>
+    </g>
+    <g id="palm">
+      <path d="M6 0Q8-37 0-66Q14-41 13 0" fill="currentColor"/>
+      <path fill="currentColor" d="M0-63q-14-19-40-6 21-23 40 2-6-27-25-32 26 0 27 30 7-28 32-25-20 7-29 28 22-24 42 1-26-13-43 2 27-7 26 23-8-17-27-20-6 15-24 23 8-11 17-24-12-2-27 12 8-20 31-14"/>
+    </g>
+    <g id="cable" stroke="#fff1c6" stroke-width="1">
+      <path d="M-113 0 0-100 95 0M-94 0 0-93 78 0M-75 0 0-86 61 0M-56 0 0-79 44 0M-37 0 0-72 27 0"/>
+      <path fill="#103d4f" stroke="none" d="m-11 26 8-123 5-12 6 135Z"/>
+      <path stroke="#ffe0a6" stroke-width="2" d="m-10 23 9-124"/>
+    </g>
+  </defs>
+  <path fill="url(#day)" d="M0 0h880v260H0z"/>
+  <path class="nightSky" fill="url(#dusk)" d="M0 0h880v260H0z"/>
+  <circle cx="586" cy="128" r="121" fill="#ffe4a0" opacity=".12"/>
+  <circle cx="586" cy="128" r="95" fill="#ffe4a0" opacity=".22"/>
+  <circle cx="586" cy="128" r="73" fill="url(#sun)"/>
+  <g fill="#fff1c0" opacity=".66">
+    <path d="M412 66h110l-16-4h-15q-8-15-28-6-13-5-20 4h-14ZM622 102h161l-28-6h-26q-14-17-29-4-15-7-26 3h-28Z"/>
+    <path d="M289 120h169l-40-5h-9q-13-8-26-4-20-8-39 4ZM680 40h138l-20-4h-14q-16-18-30-4-14-6-28 4h-19Z" opacity=".6"/>
+    <path d="M588 116h70l-26 3h-57ZM499 87h54l-16 3h-52ZM372 75h68l-12 2h-52Z"/>
+  </g>
+  <g stroke="#175364" stroke-linecap="round" stroke-width="2">
+    <path d="M535 41q8 0 11 6 3-7 10-8M559 31q5 0 7 4 2-5 7-6M498 82q6 0 9 5 3-6 10-7"/>
+  </g>
+  <path fill="#378284" opacity=".55" d="M100 210v-63h80v-28h62v35h76v-42h13v35h24v-17h31v19h12v-27h23v34h20v-23h26v13h22v-40h17v37h12v9h14v-19h20v27h35v-13h16v-23h20v30h30v-33h18v13h22v-9h25v-27h22v29h68v-12h48v90Z"/>
+  <use href="#block" transform="translate(282 202) scale(1.4 1.5)"/>
+  <use href="#block" transform="translate(350 202) scale(1.3 1.8)"/>
+  <use href="#block" transform="translate(435 202) scale(.95 1.25)"/>
+  <use href="#block" transform="translate(485 202) scale(1.1 .66)"/>
+  <use href="#block" transform="translate(649 202) scale(1.05 1.14)"/>
+  <use href="#block" transform="translate(742 202) scale(1.1 1.57)"/>
+  <use href="#block" transform="translate(801 202) scale(1.33 2.15)"/>
+  <!-- Curved tower, cantilevered observation deck -->
+  <path fill="#135469" d="M392 204Q405 136 400 78l18-25q27 17 14 151Z"/>
+  <path fill="#247780" d="M417 54q29 17 15 150h-14Z"/>
+  <path fill="url(#stripes)" d="M396 204Q409 136 403 78l15-22q23 22 11 148Z"/>
+  <path stroke="#ffc479" stroke-width="2.5" d="M418 54q27 17 14 151"/>
+  <path fill="#123e55" d="m407 102 51-5-26 13Z"/><ellipse fill="#ffce80" cx="432" cy="98" rx="26" ry="3"/>
+  <!-- Stepped office tower -->
+  <path stroke="#f9d492" stroke-width="2" d="M709 9v50"/>
+  <path fill="#105263" d="M680 205V95h10V64h7V44h8V28h8v32h8v19h8v32h10v94Z"/>
+  <path fill="#093a55" d="M680 205V95h10V64h7V44h8V28h4v177Z"/>
+  <path stroke="#6fc5b1" stroke-width="2" d="M685 99V204M694 66v130M701 48v150M707 29v166M717 63v141M724 83v119M733 116v85"/>
+  <path stroke="#ffd597" stroke-width="2" d="M713 30v32m8-1v20m8-2v35m10-3v71"/>
+  <path fill="url(#lights)" opacity=".75" d="M697 68h23v132h-23z"/>
+  <path fill="#113e51" d="M240 203v-56h48v14h21v-53h32v64h32v-36h22v28h25v-24h29v-6h27v52h19v-25h22v7h33v30h61v-35h31v14h25v-24h27v-15h22v60h28v-73h29v9h13v-26h28v13h13v-36h53v134Z"/>
+  <path fill="url(#lights)" d="M315 116h22v63h-22zM425 147h17v44h-17zM453 139h19v44h-19zM671 155h19v39h-19zM747 130h21v66h-21zM796 112h14v51h-14z"/>
+  <path fill="url(#river)" d="M0 200h880v60H0z"/>
+  <path fill="#ffd282" opacity=".92" d="m540 202 97 1-8 3-32 1 54 4-14 2-75 1 51 4-30 2-76 1 26 3 96 1-28 3-72 2 8 3 17 2-57 2 20 3 53-1-8 4-24 2-50 4 71 2-3 2-69 7h-55l77-13-43-1 58-9-42-5 47-6-42-2 55-7-42-2 77-4-25-4 41-1Z"/>
+  <path stroke="#71d7c1" opacity=".83" stroke-width="2" d="M379 207h48m-84 8h62m27 2h42m-174 8h70m69 13h45m-69 9h48m200-39h43m-12 6h44m-87 2h31m25 8h42m-88 6h30m6 15h68m-102 6h26m-270-26h40"/>
+  <g transform="translate(10 0)">
+    <use href="#cable" transform="translate(535 180) scale(.78)"/>
+    <use href="#cable" transform="translate(646 180) scale(.52)"/>
+    <path stroke="#103d4f" stroke-width="6" d="M301 187Q513 172 802 184"/>
+    <path stroke="#ffcf80" stroke-width="2" d="M301 183Q513 168 802 180"/>
+    <path stroke="#103d4f" stroke-width="7" d="M487 181v23m103-25v24m109-22v23"/>
+  </g>
+  <g class="ferry">
+    <path fill="#103747" d="m625 225 67-1-11 8h-50Z"/>
+    <path fill="#fff2bf" d="M635 224v-8h38l9 8Z"/>
+    <path stroke="#1e5866" stroke-width="4" stroke-dasharray="4 2" d="M638 220h34"/>
+    <path fill="#ff9560" d="M645 216v-5h11v5Z"/><path stroke="#ffe9b5" d="M680 233h35m-15 3h32"/>
+  </g>
+  <path fill="#062f3e" d="M0 260V145q130-12 240 15t165 42q-30 5-75 4t-124 54Zm880 0v-98q-89 0-123 47l41 9-25 5-62 8-67 29Z"/>
+  <g color="#062f3e">
+    <use href="#palm" transform="translate(848 218) scale(1.32)"/>
+    <use href="#palm" transform="translate(807 217) scale(-.82 .9)"/>
+    <use href="#palm" transform="translate(323 200) scale(-.84 .94)"/>
+  </g>
+  <path fill="#0d5553" d="M880 260H684q20-17 62-14-14-16-32-16 28-4 51 9-3-18-19-32 34 6 41 28 11-21 25-26-10 12-9 23 25-19 38-13-15 5-18 15 36-16 57-15Z"/>
+  <path fill="url(#blend)" d="M0 0h485v260H0z"/>
+</svg></div>
         <div class="course-copy">
-          <span class="kicker">ÔN TẬP THEO BÀI GIẢNG</span>
           <h1>Kinh tế học</h1>
           <p id="heroTotal"></p>
+          <div class="quick">
+            <button id="continueStudy" type="button"></button>
+            <button id="quickReview" type="button" hidden></button>
+          </div>
         </div>
-        <button id="labLink" aria-label="Mở đồ thị cung cầu tương tác" title="Thử dịch chuyển đường cầu">
-          <svg viewBox="0 0 330 160" fill="none" aria-hidden="true">
-            <path stroke="#91adff" stroke-width="1.5" d="M35 11V142H310M30 17l5-6 5 6M304 137l6 5-6 5"/>
-            <path stroke="#91adff" stroke-dasharray="4 4" d="M35 76H164V142"/>
-            <path stroke="#58f4c9" stroke-width="4" stroke-linecap="round" d="M52 131L276 21"/>
-            <path stroke="#ffbf68" stroke-width="4" stroke-linecap="round" d="M52 21L276 131"/>
-            <circle cx="164" cy="76" r="17" fill="#ffffff24"/><circle cx="164" cy="76" r="7" fill="white"/>
-            <g font-size="15" font-weight="900" fill="#bfd2ff"><text x="16" y="17">P</text><text x="313" y="147">Q</text>
-              <text x="185" y="81" fill="white">E</text><text x="285" y="24" fill="#58f4c9">S</text><text x="285" y="135" fill="#ffbf68">D</text>
-            </g>
-          </svg>
-        </button>
-        <div class="master-card">
-          <div id="mastery"></div>
-          <div><span class="kicker">TIẾN ĐỘ CỦA BẠN</span><b id="masteryLabel"></b>
-          <button id="continueStudy" type="button"></button></div>
-        </div>
+        <button type="button" id="labLink" title="Thử dịch chuyển đường cầu" aria-label="Đồ thị cung cầu tương tác"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 7l13 10M6 17 19 7"/></svg><span>Đồ thị cung cầu</span> ↗</button>
       </section>
       <div id="resumeBox" class="resume-card hidden"></div>
       <div class="library">
         <section id="picker" aria-label="Phạm vi ôn tập">
-          <h2><span class="step">1</span>Chọn nội dung</h2>
+          <h2>Chọn nội dung</h2>
           <button type="button" id="pickToggle" aria-expanded="false" aria-controls="choices"></button>
           <div id="choices">
             <div class="scope-tabs">
@@ -909,7 +1156,7 @@
       </div>
       <div class="setup">
         <section class="start-card" aria-labelledby="setupTitle">
-        <h2 id="setupTitle"><span class="step">2</span>Thiết lập bài làm</h2>
+        <h2 id="setupTitle">Thiết lập bài làm</h2>
         <div class="mode-grid" role="group" aria-labelledby="setupTitle">
           <button type="button" class="mode-card" data-mode="practice" aria-pressed="false">
             <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg>
@@ -957,13 +1204,6 @@
 
         <button type="button" id="startBtn" class="btn btn-primary btn-block"><span id="startLabel">Bắt đầu làm bài</span> <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
         </section>
-        <div id="statsBox" class="stats-card hidden">
-          <div class="stats-head">
-            <b>Thống kê học tập</b>
-            <button type="button" id="clearStatsBtn" class="link-btn">Xóa thống kê</button>
-          </div>
-          <div id="statsBody"></div>
-        </div>
       </div>
     </main>
     <dialog id="help" aria-labelledby="helpTitle">
@@ -971,6 +1211,8 @@
       <h2 id="helpTitle">Cách làm bài</h2>
       <p>Chọn <b>Theo chương</b> để ôn các câu đã gộp bản trùng. Chọn <b>Theo đề</b> để làm phần còn lại của từng đề PDF theo thứ tự gốc.</p>
       <p>Mục <b>Vừa bổ sung</b> gồm các câu vận dụng được kiến thức trong bài giảng. Sau khi chấm, bạn có thể đọc cách giải và ghi chú các chỗ đã hiệu chỉnh. Quiz nhanh dừng ở câu có lời giải, các câu khác tự chuyển sau 5 giây.</p>
+      <p>Mở <b>Tiến độ</b> để xem hoạt động trong 7 ngày gần nhất, luyện câu sai hoặc câu đã lưu. Nếu một câu lặp trong cùng bài, chỉ cần làm đúng một lần để gỡ câu đó khỏi mục cần ôn.</p>
+      <p>Dùng <b>Nháp</b> để tính toán và ghi lại từng bước. Bạn có thể xem lại phần nháp khi nộp bài. Bài mới có nháp riêng.</p>
       <p>Tiến độ tính mỗi câu đã từng làm đúng một lần khi nộp bài từ phiên bản này, kể cả khi câu lặp ở nhiều đề. Nút luyện trên đầu trang ưu tiên câu chưa từng làm đúng.</p>
       <p>Mở <b>Sổ công thức</b> để ôn sáu chương và thử dịch chuyển cầu trong Chương 2. Sổ được ẩn khi thi thử.</p>
       <p>Chương 6 về đo lường sản lượng quốc gia chưa có câu tương ứng trong PDF. Số câu ở mỗi đề thay đổi sau khi lọc theo bài giảng.</p>
@@ -993,11 +1235,12 @@
       </div>
       <div class="topbar-right">
         <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <button id="focusBtn" class="icon-btn" type="button" title="Chế độ tập trung" aria-label="Chế độ tập trung" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></button>
         <span id="timer" class="timer">00:00</span>
         <button type="button" id="submitBtn" class="btn btn-primary btn-sm">Nộp bài</button>
       </div>
     </header>
-    <div class="progress-line"><div id="progressFill"></div></div>
+    <div class="progress-line" role="progressbar" aria-label="Tỷ lệ đã trả lời" aria-valuenow="0"><div id="progressFill"></div></div>
 
     <main class="quiz-layout">
       <div class="quiz-main">
@@ -1009,8 +1252,19 @@
             <span id="qStatus" class="status-pill hidden"></span>
             <button type="button" id="bmBtn" class="icon-btn bm-btn" title="Lưu câu để xem lại sau khi nộp bài (phím S)" aria-label="Lưu câu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button>
           </div>
-          <div class="q-guide"><span id="edition"></span><button id="questionNotes" class="link-btn" type="button">Sổ công thức ↗</button></div>
+          <div class="q-guide"><span id="edition"></span><button type="button" id="draftBtn" class="link-btn" aria-expanded="false" aria-controls="scratch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg>Nháp</button><button id="questionNotes" class="link-btn" type="button">Sổ công thức ↗</button></div>
           <h2 id="qText" class="q-text" tabindex="-1"></h2>
+          <div id="scratch" hidden>
+            <div class="paper">
+              <label for="draft">Nháp của câu này</label>
+              <textarea id="draft" placeholder="Ghi công thức, các bước giải…" rows="4" spellcheck="false" maxlength="1000"></textarea>
+              <button id="putResult" type="button" class="link-btn">Chèn kết quả vào nháp</button>
+            </div>
+            <div class="calculator" role="group" aria-label="Máy tính">
+              <div class="display"><small id="pendingOp"></small><output id="displayCalc" aria-live="polite">0</output></div>
+              <div id="keys"><button type="button">AC</button><button type="button">⌫</button><button type="button">±</button><button type="button">÷</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">×</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">−</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">+</button><button type="button">0</button><button type="button">,</button><button type="button">=</button></div>
+            </div>
+          </div>
           <div id="options" class="options" role="group" aria-label="Các đáp án"></div>
           <div id="feedback" class="feedback hidden" aria-live="polite" tabindex="-1"></div>
           <div class="q-actions">
@@ -1089,6 +1343,28 @@
 
 </div>
 
+<dialog id="hub" aria-labelledby="hubTitle">
+  <form method="dialog"><button aria-label="Đóng tiến độ" class="icon-btn">×</button></form>
+  <h2 id="hubTitle">Tiến độ học tập</h2>
+  <div class="week-card">
+    <div><b>7 ngày qua</b><span id="weekTotal"></span></div>
+    <div id="week"></div>
+  </div>
+  <div class="drills">
+    <button type="button" class="btn btn-primary" id="missed"></button>
+    <button type="button" class="btn btn-soft" id="savedStudy" data-bookmark-practice="1"></button>
+  </div>
+  <p>Biểu đồ tính trong 50 bài nộp gần nhất. Câu sai được gộp giữa các đề và tự rời mục cần ôn khi bạn làm đúng rồi nộp bài.</p>
+  <h3 id="masteryLabel"></h3>
+  <div id="topicBars"></div>
+        <div id="statsBox" class="stats-card hidden">
+          <div class="stats-head">
+            <b>Thống kê học tập</b>
+            <button type="button" id="clearStatsBtn" class="link-btn">Xóa thống kê</button>
+          </div>
+          <div id="statsBody"></div>
+        </div>
+</dialog>
 <dialog id="searchDialog" aria-labelledby="searchTitle">
   <form method="dialog"><button class="icon-btn" aria-label="Đóng tìm kiếm">×</button></form>
   <h2 id="searchTitle">Tìm câu hỏi</h2>
@@ -2248,21 +2524,18 @@ function renderStatsBox() {
   const history = loadHistory();
   const st = historyStats(history);
   const bmIds = Object.keys(loadBookmarks()).map(Number).filter(id => byId.has(id));
-  if (!st && !bmIds.length) { box.classList.add("hidden"); body.innerHTML = ""; return; }
+  if (!st && !bmIds.length && !readProgress().size && !reviewQueue().size) { box.classList.add("hidden"); body.innerHTML = ""; return; }
   const crit = st ? mistakeTally(history).slice(0, 5) : [];
   let html = "";
   if (st) {
     html += `<p class="stats-line">Đã làm <b>${st.played}</b> lần · điểm trung bình <b>${st.avg}%</b> · điểm cao nhất <b>${st.best}%</b></p>`;
     html += crit.length
-      ? `<p class="stats-line">Câu hay sai:</p>
+      ? `<p class="stats-line">Câu từng làm sai</p>
          <div class="mistake-chips">${crit.map(m =>
            `<button type="button" class="mistake-chip" data-qid="${m.id}" title="${esc(m.q.q.replace(/\{[_^]([^}]+)\}/g, "$1").slice(0, 90))}…">${sourceLabel(m.id)} · sai ${m.count} lần</button>`).join("")}</div>`
       : `<p class="stats-line">Chưa ghi nhận câu nào hay sai. Cứ làm bài nhé!</p>`;
   } else {
     html += `<p class="stats-line">Chưa có lịch sử làm bài.</p>`;
-  }
-  if (bmIds.length) {
-    html += `<p class="stats-line">🔖 Đã lưu <b>${bmIds.length}</b> câu · <button type="button" class="link-btn" data-bookmark-practice="1">Luyện ngay</button></p>`;
   }
   body.innerHTML = html;
   box.classList.remove("hidden");
@@ -2287,6 +2560,7 @@ function peekHtml(id) {
   </div>`;
 }
 async function startPractice(ids, opts = {}) {
+  if ($("#hub").open) $("#hub").close();
   const clean = (ids || []).map(Number).filter(id => byId.has(id));
   if (!clean.length) { toast("Không có câu nào để luyện."); return; }
   const saved = loadSaved();
@@ -2300,7 +2574,7 @@ async function startPractice(ids, opts = {}) {
     if (!ok) return;
   }
   scope = opts.scope || "s0";
-  startQuiz("practice", !!opts.shuffle, false, clean);
+  startQuiz("practice", !!opts.shuffle, false, clean, opts.label || (clean.length === 1 ? sourceLabel(clean[0]) : "Luyện tập riêng"));
 }
 function renderAnalysis(s) {
   const card = $("#analysisCard");
@@ -2390,12 +2664,179 @@ function readProgress() {
   try { return new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]")); }
   catch { return new Set(); }
 }
+// A repeated question has one place in the practice queue, even across different papers.
+const REVIEW_KEY = "ktvm-quiz-review-v1";
+function reviewQueue() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(REVIEW_KEY));
+    if (Array.isArray(saved)) return new Set(saved.filter(id => byId.get(id)?.core));
+  } catch {}
+  // Older records only identify wrong answers. Seed conservatively from unsolved items.
+  const learned = readProgress();
+  const queue = new Set();
+  for (const {q} of mistakeTally(loadHistory())) {
+    const id = q.ref || q.id;
+    if (!learned.has(id)) queue.add(id);
+  }
+  return queue;
+}
+function storeReview(queue) {
+  try { localStorage.setItem(REVIEW_KEY, JSON.stringify([...queue])); } catch {}
+}
+function renderHub() {
+  const history = loadHistory();
+  const learned = readProgress();
+  const pending = reviewQueue();
+  $("#quickReview").hidden = !pending.size;
+  $("#quickReview").textContent = `Ôn ${pending.size} câu sai`;
+  $("#missed").textContent = pending.size ? `Luyện ${pending.size} câu cần ôn →` : "Chưa có câu cần ôn";
+  $("#missed").disabled = !pending.size;
+  const saved = Object.keys(loadBookmarks()).filter(id => byId.has(Number(id))).length;
+  $("#savedStudy").textContent = saved ? `Luyện ${saved} câu đã lưu →` : "Chưa có câu đã lưu";
+  $("#savedStudy").disabled = !saved;
+  const days = Array.from({length:7}, (_,i) => {
+    const date = new Date();
+    date.setDate(date.getDate() - 6 + i);
+    const submissions = history.filter(r => new Date(r.ts).toDateString() === date.toDateString());
+    return { day: date.getDay() ? "T" + (date.getDay()+1) : "CN", count:submissions.reduce((n,r) => n + Math.max(0,r.total - (r.empty || 0)),0) };
+  });
+  const max = Math.max(1, ...days.map(d => d.count));
+  $("#weekTotal").textContent = days.reduce((sum,d) => sum+d.count,0) + " lượt trả lời";
+  $("#week").innerHTML = days.map(({day,count}, i) => `<div><b>${count}</b><i style="height:${Math.round(49*count/max)+3}px"></i>${i===6 ? "Hôm nay" : day}</div>`).join("");
+  $("#topicBars").innerHTML = CHAPTERS.slice(1,6).map((name,i) => {
+    const ids = pools.get("c"+(i+1));
+    const done = ids.filter(id => learned.has(id)).length;
+    const todo = ids.filter(id => pending.has(id)).length;
+    return `<button data-topic="${i+1}" type="button">
+      <span>${i+1}. ${name}</span><b>${done}/${ids.length}</b>
+      <progress aria-label="Đã làm đúng" value="${done}" max="${ids.length}"></progress>
+      <strong>${todo ? "Ôn " + todo + " câu sai" : "Luyện tập"} →</strong></button>`;
+  }).join("");
+}
+$("#hubBtn").onclick = () => {
+  renderHub();
+  renderStatsBox();
+  $("#hub").showModal();
+  $("#hub").scrollTop = 0;
+};
+function practiceMissed() { startPractice([...reviewQueue()], {scope:"c0", shuffle:true, label:"Ôn câu sai"}); }
+$("#missed").onclick = practiceMissed;
+$("#quickReview").onclick = practiceMissed;
+$("#topicBars").onclick = e => {
+  const row = e.target.closest("[data-topic]");
+  if (!row) return;
+  const key = "c" + row.dataset.topic;
+  const pending = reviewQueue();
+  const ids = pools.get(key);
+  const wrong = ids.filter(id => pending.has(id));
+  startPractice(wrong.length ? wrong : ids, {scope:key, shuffle:true});
+};
+
+// Each question keeps its own draft for the duration of this attempt.
+function updateDraft(q) {
+  const text = state.drafts?.[q.id] || "";
+  if ($("#scratch").dataset.id !== String(q.id)) {
+    $("#scratch").dataset.id = q.id;
+    $("#scratch").hidden = true;
+    $("#draftBtn").setAttribute("aria-expanded","false");
+    $("#draft").value = text;
+    calculate("AC");
+  }
+  $("#draftBtn").classList.toggle("written", !!text.trim());
+}
+$("#draftBtn").onclick = () => {
+  stopCountdown();
+  const paper = $("#scratch");
+  paper.hidden = !paper.hidden;
+  $("#draftBtn").setAttribute("aria-expanded", String(!paper.hidden));
+  if (!paper.hidden) paper.scrollIntoView({block:"nearest"});
+};
+$("#draft").oninput = () => {
+  state.drafts ||= {};
+  const id = currentQ().id;
+  const text = $("#draft").value;
+  if (text) state.drafts[id] = text;
+  else delete state.drafts[id];
+  $("#draftBtn").classList.toggle("written", !!text.trim());
+  saveState();
+};
+$("#draft").onfocus = stopCountdown;
+$("#putResult").onclick = () => {
+  const input = $("#draft");
+  const value = $("#displayCalc").textContent;
+  if (value === "Lỗi" || input.value.length + value.length > input.maxLength) return;
+  input.setRangeText(value,input.selectionStart,input.selectionEnd,"end");
+  input.oninput();
+  input.focus();
+};
+const operations = {"+":(a,b)=>a+b, "−":(a,b)=>a-b, "×":(a,b)=>a*b, "÷":(a,b)=>a/b};
+let entry, lhs, operator, replaceEntry;
+function calculate(key) {
+  if (key === "AC" || entry === "Lỗi") {
+    entry = "0";
+    operator = "";
+    replaceEntry = true;
+    lhs = 0;
+  }
+  if (/^\d$/.test(key) || key === ",") {
+    if (replaceEntry) entry = "0";
+    replaceEntry = false;
+    if (entry.includes("e")) entry = "0";
+    if (key === "," && !entry.includes(".")) entry += ".";
+    else if (key !== "," && entry.length < 14) entry = entry === "0" ? key : entry + key;
+  } else if (key === "⌫" && !replaceEntry) {
+    entry = entry.length <= 1 || entry.includes("e") ? "0" : entry.slice(0,-1);
+    if (entry === "-") entry = "0";
+  } else if (key === "±") {
+    entry = String(-Number(entry));
+    replaceEntry = false;
+  } else if (operations[key] || key === "=") {
+    if (operator && !replaceEntry) {
+      const value = operations[operator](lhs, Number(entry));
+      entry = Number.isFinite(value) ? String(Number(value.toPrecision(12))) : "Lỗi";
+    }
+    lhs = Number(entry);
+    operator = key === "=" || entry === "Lỗi" ? "" : key;
+    replaceEntry = true;
+  }
+  $("#displayCalc").textContent = entry.replace(".",",");
+  $("#pendingOp").textContent = operator ? String(lhs).replace(".",",") + " " + operator : "";
+}
+$("#keys").onkeydown = e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.key === "Tab") return;
+  const key = {".":",","*":"×","/":"÷","-":"−",Backspace:"⌫",Escape:"AC"}[e.key] || e.key;
+  if (/^[0-9,=]$/.test(key) || Object.hasOwn(operations,key) || key === "⌫" || key === "AC") {
+    e.preventDefault();
+    calculate(key);
+  }
+};
+$("#keys").onclick = e => {
+  const button = e.target.closest("button");
+  if (button) calculate(button.textContent);
+};
+$("#focusBtn").onclick = () => {
+  const focus = $("#quizScreen").classList.toggle("concentrate");
+  $("#focusBtn").setAttribute("aria-pressed",String(focus));
+  $("#focusBtn").title = focus ? "Thoát chế độ tập trung" : "Chế độ tập trung";
+  $("#focusBtn").ariaLabel = $("#focusBtn").title;
+  if (!focus) renderPalette();
+};
+
 function saveProgress() {
   const learned = readProgress();
+  const queue = reviewQueue();
+  const passed = new Set();
   for (const id of state.order) {
+    if (!state.answers[id]?.length) continue;
     const q = byId.get(id);
-    if (sameSet(state.answers[id] || [], q.a)) learned.add(q.ref || id);
+    const core = q.ref || id;
+    if (sameSet(state.answers[id], q.a)) {
+      learned.add(core);
+      passed.add(core);
+    } else queue.add(core);
   }
+  for (const id of passed) queue.delete(id);
+  storeReview(queue);
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify([...learned])); } catch {}
 }
 function remainingTopics() {
@@ -2408,12 +2849,14 @@ function renderProgress() {
   const pct = Math.round(100 * (total - left) / total);
   $("#mastery").style.setProperty("--done", pct + "%");
   $("#mastery").textContent = pct + "%";
+  $("#hubBtn").ariaLabel = `Tiến độ ${pct}%, mở thống kê và câu cần ôn`;
   $("#masteryLabel").textContent = `${total - left}/${total} câu đã làm đúng`;
-  $("#continueStudy").textContent = left ? `Luyện ${Math.min(10,left)} câu${left < total ? " tiếp theo" : " ngẫu nhiên"} →` : "Ôn ngẫu nhiên 10 câu →";
+  $("#continueStudy").textContent = left ? `Luyện nhanh ${Math.min(10,left)} câu →` : "Ôn ngẫu nhiên 10 câu →";
+  renderHub();
 }
 $("#continueStudy").addEventListener("click", () => {
   const left = remainingTopics();
-  startPractice(shuffle(left.length ? left : pools.get("c0").slice()).slice(0,10), {scope:"c0"});
+  startPractice(shuffle(left.length ? left : pools.get("c0").slice()).slice(0,10), {scope:"c0",label:"Luyện nhanh"});
 });
 
 function reasoning(q) {
@@ -2556,14 +2999,16 @@ function makeOptsOrder(shuffleOptions) {
   }
   return out;
 }
-function startQuiz(mode, shuffleQuestions, shuffleOptions, ids) {
+function startQuiz(mode, shuffleQuestions, shuffleOptions, ids, customLabel = "") {
   clearAdvance();
   const order = (ids && ids.length ? ids.slice() : poolIds());
   if (shuffleQuestions) shuffle(order);
+  $("#scratch").dataset.id = "";
   state = {
     v: 1,
     mode,
     scope,
+    customLabel,
     shuffleQ: !!shuffleQuestions,
     shuffleO: !!shuffleOptions,
     order,
@@ -2588,6 +3033,7 @@ function startQuiz(mode, shuffleQuestions, shuffleOptions, ids) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function resumeQuiz(saved) {
+  $("#scratch").dataset.id = "";
   state = saved;
   state.bookmarks = Object.assign({}, state.bookmarks || {}, loadBookmarks());
   saveBookmarks(state.bookmarks);
@@ -2638,6 +3084,7 @@ function updateProgress() {
   $("#answeredCount").textContent = `Đã làm ${done}/${total}`;
   $("#jumpEmpty").classList.toggle("hidden", done === total);
   $("#jumpList").ariaLabel = `Danh sách câu hỏi, đã làm ${done} trên ${total}`;
+  $("#progressFill").parentElement.setAttribute("aria-valuenow",Math.round(100*done/total));
   $("#progressFill").style.width = total ? `${(done / total) * 100}%` : "0%";
 }
 function renderQuestion(autoPending) {
@@ -2664,6 +3111,7 @@ function renderQuestion(autoPending) {
 
   $("#questionNotes").hidden = state.mode === "exam";
   $("#edition").textContent = q.edit ? "Đã hiệu chỉnh" : q.lesson ? "Vừa bổ sung" : "";
+  updateDraft(q);
   $("#qText").innerHTML = promptHtml(q);
 
   const order = state.optsOrder[q.id];
@@ -2763,6 +3211,7 @@ function stopCountdown() {
 }
 $("#jumpList").addEventListener("click", () => {
   stopCountdown();
+  if ($("#quizScreen").classList.contains("concentrate")) $("#focusBtn").click();
   $(".quiz-side").scrollIntoView({block:"start"});
   $("#palette .current").focus({preventScroll:true});
 });
@@ -2853,7 +3302,7 @@ function checkAnswer() {
   if (!(state.answers[q.id] || []).length) return;
   state.checked[q.id] = true;
   saveState();
-  const autoNext = state.mode === "quiz" && !q.lesson;
+  const autoNext = state.mode === "quiz" && !q.lesson && $("#scratch").hidden;
   renderQuestion(autoNext);
   renderPalette();
   if (autoNext) scheduleAdvance(AUTO_ADVANCE_MS);
@@ -2906,16 +3355,7 @@ function finishQuiz() {
   state.timeBase = elapsedMs();
   state.runSince = null;
   stopTimer();
-  const stats = (() => {
-    let correct = 0, wrong = 0, empty = 0;
-    for (const id of state.order) {
-      const ans = state.answers[id] || [];
-      if (!ans.length) empty++;
-      else if (sameSet(ans, byId.get(id).a)) correct++;
-      else wrong++;
-    }
-    return { correct, wrong, empty };
-  })();
+  const stats = computeStats();
   const wrongIds = state.order.filter(id => {
     const ans = state.answers[id] || [];
     return ans.length > 0 && !sameSet(ans, byId.get(id).a);
@@ -2959,12 +3399,12 @@ function renderResults() {
   const s = computeStats();
   $("#scoreRing").style.setProperty("--pct", s.pct);
   $("#scorePct").textContent = `${s.pct}%`;
-  $("#resultSub").textContent = `${scopeLabel(state.scope)} · ${s.correct}/${s.total} câu đúng`;
+  $("#resultSub").textContent = `${state.customLabel || scopeLabel(state.scope)} · ${s.correct}/${s.total} câu đúng`;
 
-  let title = "Đừng nản, luyện lại nhé";
-  if (s.pct === 100) title = "Xuất sắc! 🎉";
-  else if (s.pct >= 80) title = "Rất tốt! 👏";
-  else if (s.pct >= 50) title = "Khá ổn, cần ôn thêm";
+  let title = s.empty === s.total ? "Bạn chưa chọn đáp án" : "Cùng ôn lại từng câu";
+  if (s.pct === 100) title = "Trọn điểm!";
+  else if (s.pct >= 80) title = "Làm tốt lắm!";
+  else if (s.pct >= 50) title = "Thêm một bước tiến";
   $("#resultTitle").textContent = title;
 
   $("#statCorrect").textContent = s.correct;
@@ -3028,11 +3468,12 @@ function renderReview() {
     items.push({ i, bm, html: `<article class="rev-item ${status}${bm ? " pinned" : ""}">
       <div class="rev-head">
         <span class="rev-num">${i + 1}. Chương ${q.ch} · ${sourceLabel(q.id)}</span>
-        ${bm ? `<button type="button" class="rev-tag bm rev-unbookmark" data-unbookmark="${id}" title="Bỏ lưu câu này">🔖 Đã lưu ✕</button>` : ""}
+        <button type="button" class="rev-tag rev-unbookmark${bm ? " bm" : ""}" data-mark="${id}" aria-pressed="${bm}">${bm ? "Đã lưu ✓" : "Lưu câu"}</button>
         <span class="rev-tag ${status}">${label}</span>
       </div>
       <p class="rev-q">${promptHtml(q)}</p>
       ${opts}${reasoning(q)}
+      ${state.drafts?.[id]?.trim() ? `<details class="draft-review"><summary>Xem nháp của bạn</summary><p>${esc(state.drafts[id])}</p></details>` : ""}
     </article>`});
   });
 
@@ -3047,8 +3488,8 @@ function refreshResumeBox() {
   const box = $("#resumeBox");
   const saved = loadSaved();
   if (!saved) { box.classList.add("hidden"); box.innerHTML = ""; return; }
-  const label = saved.scope.startsWith("c") && saved.scope !== "c0"
-    ? `Chương ${Number(saved.scope.slice(1))}` : scopeLabel(saved.scope);
+  const label = saved.customLabel || (saved.scope.startsWith("c") && saved.scope !== "c0"
+    ? `Chương ${Number(saved.scope.slice(1))}` : scopeLabel(saved.scope));
   const total = saved.order.length;
   const done = answeredCount(saved);
   if (saved.finished) {
@@ -3078,13 +3519,21 @@ function backHome() {
 
 /* ---------- Events: stats & chips ---------- */
 $("#clearStatsBtn").addEventListener("click", async () => {
+  $("#hub").close();
   const ok = await confirmModal({
     title: "Xóa thống kê?",
     text: "Tiến độ theo chương, lịch sử làm bài và phân tích câu hay sai sẽ bị xóa. Không thể hoàn tác.",
     okText: "Xóa tất cả",
     danger: true
   });
-  if (ok) { clearHistory(); try { localStorage.removeItem(PROGRESS_KEY); } catch {} renderPicker(); renderStatsBox(); toast("Đã xóa thống kê."); }
+  if (ok) {
+    clearHistory();
+    storeReview(new Set());
+    try { localStorage.removeItem(PROGRESS_KEY); } catch {}
+    renderPicker();
+    renderStatsBox();
+    toast("Đã xóa thống kê.");
+  } else $("#hub").showModal();
 });
 document.addEventListener("click", (e) => {
   const chip = e.target.closest(".mistake-chip");
@@ -3114,7 +3563,7 @@ document.addEventListener("click", (e) => {
   const bmPractice = e.target.closest("[data-bookmark-practice]");
   if (bmPractice) {
     e.preventDefault();
-    startPractice(Object.keys(loadBookmarks()));
+    startPractice(Object.keys(loadBookmarks()), {label:"Câu đã lưu"});
   }
 });
 
@@ -3134,12 +3583,13 @@ $$(".mode-card").forEach(btn => {
 
 $("#countMinus").addEventListener("click", () => stepCount(-1));
 $("#countPlus").addEventListener("click", () => stepCount(1));
+const topicIcons = ["M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z", "M3 6q4-2 9 1 5-3 9-1v14q-4-2-9 0-5-2-9 0ZM12 7v13", "M3 3v18h18M6 6l13 11M6 17 19 6", "M6 18 18 6M8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0", "M3 21V10l6 3V9l6 4V4h4l2 17ZM7 17h1m4 0h1m4 0h1", "M3 9h18l-2-6H5ZM4 9v11h16V9M9 20v-6h6v6", "M3 21h18M5 17v-5h3v5m3 0V8h3v9m3 0V4h3v13"];
 function renderPicker() {
   const chapters = scope[0] !== "s";
   const added = scope[0] === "n";
   const learned = readProgress();
   renderProgress();
-  $("#heroTotal").textContent = `${pools.get("c0").length} câu ôn tập   ·   16 đề`;
+  $("#heroTotal").textContent = `${pools.get("c0").length} câu ôn tập  ·  16 đề  ·  6 chương lý thuyết`;
   $("#newTotal").textContent = pools.get("n0").length;
   const best = new Map();
   for (const rec of loadHistory()) {
@@ -3158,8 +3608,8 @@ function renderPicker() {
     const done = chapters ? ids.filter(id => learned.has(id)).length : 0;
     const count = ids.length ? `${ids.length} câu` : "Chưa có câu";
     return `<button type="button" data-pool="${key}" aria-pressed="${scope === key}" ${ids.length ? "" : "disabled"}>
-      ${chapters ? `<span class="number">${n ? String(n).padStart(2, "0") : "∑"}</span>` : ""}
-      <b>${added && n ? CHAPTERS[n] : scopeLabel(key)}${done ? `<progress aria-label="Đã làm đúng ${done} trên ${ids.length}" value="${done}" max="${ids.length}"></progress>` : ""}</b>${score}<span class="qty">${count}</span>
+      ${chapters ? `<span class="number"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${topicIcons[n]}"/></svg></span>` : ""}
+      <b>${chapters && n ? `<span class="chapterNum">${n}.</span> ${CHAPTERS[n]}` : scopeLabel(key)}${done ? `<progress aria-label="Đã làm đúng ${done} trên ${ids.length}" value="${done}" max="${ids.length}"></progress>` : ""}</b>${score}<span class="qty">${count}</span>
     </button>`;
   }).join("");
   $("#poolNote").textContent = added
@@ -3282,21 +3732,28 @@ $("#reviewTabs").addEventListener("click", (e) => {
   renderReview();
 });
 $("#reviewList").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-unbookmark]");
+  const btn = e.target.closest("[data-mark]");
   if (!btn || !state) return;
-  const id = Number(btn.dataset.unbookmark);
-  if (state.bookmarks) delete state.bookmarks[id];
+  const id = Number(btn.dataset.mark);
   const all = loadBookmarks();
-  delete all[id];
+  const active = !state.bookmarks[id];
+  if (active) state.bookmarks[id] = all[id] = true;
+  else { delete state.bookmarks[id]; delete all[id]; }
   saveBookmarks(all);
   saveState();
   $("#tabBookmarks").textContent = bookmarkCount(state);
-  renderReview();
-  toast("Đã bỏ lưu câu này.");
+  if (reviewFilter === "bookmarks") renderReview();
+  else {
+    btn.setAttribute("aria-pressed", String(active));
+    btn.classList.toggle("bm",active);
+    btn.textContent = active ? "Đã lưu ✓" : "Lưu câu";
+    btn.closest(".rev-item").classList.toggle("pinned",active);
+  }
+  toast(active ? "Đã lưu " + sourceLabel(id) : "Đã bỏ lưu câu này.");
 });
 $("#retryEmptyBtn").addEventListener("click", () => {
   const remaining = state.order.filter(id => !state.answers[id]?.length);
-  if (remaining.length) startQuiz(state.mode, state.shuffleQ, state.shuffleO, remaining);
+  if (remaining.length) startQuiz(state.mode, state.shuffleQ, state.shuffleO, remaining, "Câu bỏ trống");
 });
 $("#retryWrongBtn").addEventListener("click", () => {
   if (!state) return;
@@ -3305,11 +3762,11 @@ $("#retryWrongBtn").addEventListener("click", () => {
     return ans.length > 0 && !sameSet(ans, byId.get(id).a);
   });
   if (!ids.length) { toast("Không có câu sai để làm lại."); return; }
-  startQuiz(state.mode, state.shuffleQ, state.shuffleO, ids);
+  startQuiz(state.mode, state.shuffleQ, state.shuffleO, ids, "Ôn câu sai");
 });
 $("#retryAllBtn").addEventListener("click", () => {
   if (!state) return;
-  startQuiz(state.mode, state.shuffleQ, state.shuffleO, state.order);
+  startQuiz(state.mode, state.shuffleQ, state.shuffleO, state.order, state.customLabel);
 });
 $("#homeBtn").addEventListener("click", backHome);
 
@@ -3322,7 +3779,7 @@ document.addEventListener("keydown", (e) => {
   }
   if ($("#notes").open || $("#searchDialog").open || e.ctrlKey || e.altKey || e.metaKey || !state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
   const target = e.target;
-  if (target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) return;
+  if (target instanceof Element && target.closest("input, textarea, select, #keys, [contenteditable='true']")) return;
 
   const q = currentQ();
   const order = state.optsOrder[q.id];

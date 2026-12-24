@@ -26,10 +26,14 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 
 ## Cách ôn
 
+- **Tiến độ** hiển thị số câu đã làm đúng theo chương và biểu đồ 7 ngày qua, tính trên 50 bài nộp gần nhất. Chọn một chương để luyện các câu sai còn lại hoặc ôn toàn chương.
+- **Ôn câu sai** gộp các phiên bản trùng giữa các đề. Nộp bài có câu trả lời đúng sẽ gỡ câu tương ứng khỏi danh sách. Câu bỏ trống giữ nguyên trạng thái. Nếu có nhiều phiên bản trong cùng bài, một lần đúng là đủ. Với lịch sử trước bản cập nhật, danh sách ban đầu lấy các câu đã sai và chưa ghi nhận lần đúng nào.
+- **Nháp** có máy tính bốn phép tính theo thứ tự nhập. Chèn kết quả vào ghi chú riêng của từng câu. Nháp được lưu theo bài khi tải lại trang và có thể đọc khi xem kết quả. Bắt đầu bài mới sẽ thay thế bản nháp trước.
+- **Chế độ tập trung** ẩn đồng hồ, danh sách câu và gợi ý phím. Thời gian vẫn được tính. Bật hoặc tắt bằng nút hình khung ngắm trên thanh công cụ.
 - **Sổ công thức** tóm tắt sáu chương. Chương 2 có đồ thị cung cầu tương tác. Chương 6 chỉ có nội dung ôn lý thuyết do PDF chưa có câu tương ứng.
-- **Luyện tập** cho phép kiểm tra từng câu. **Quiz nhanh** chấm ngay và dừng ở câu có lời giải. **Thi thử** ẩn sổ công thức và chỉ chấm sau khi nộp.
+- **Luyện tập** cho phép kiểm tra từng câu. **Quiz nhanh** chấm ngay và dừng ở câu có lời giải hoặc khi đang mở nháp. **Thi thử** ẩn sổ công thức và chỉ chấm sau khi nộp.
 - Khi nộp bài, ứng dụng cập nhật số câu từng làm đúng từ phiên bản này. Các câu tương đương chỉ tính một lần. Nút luyện nhanh trên trang chủ ưu tiên câu chưa từng làm đúng.
-- Sau khi nộp có thể luyện lại riêng các câu sai và bỏ trống của từng chương. Điểm kỷ lục theo chương hoặc đề tính trên những bài làm trọn bộ trong 50 lượt gần nhất.
+- Sau khi nộp có thể lưu câu để ôn sau hoặc luyện lại riêng các câu sai và bỏ trống của từng chương. Điểm kỷ lục theo chương hoặc đề tính trên những bài làm trọn bộ trong 50 lượt gần nhất.
 - Tiến độ, câu đã lưu và lịch sử được lưu trên trình duyệt. Phím A–D chọn đáp án, Enter kiểm tra hoặc tiếp tục, S lưu câu, ← và → chuyển câu.
 
 Phông chữ Nunito được lưu cục bộ theo [giấy phép SIL Open Font License](fonts/OFL.txt).
