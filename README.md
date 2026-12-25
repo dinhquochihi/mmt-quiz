@@ -2,12 +2,19 @@
 
 [Mở trang ôn tập](https://dinhquochihi.github.io/quiz/) hoặc mở `index.html` cùng thư mục `fonts`.
 
+## Mục tiêu và tiến độ
+
+- Bấm vào hình ngọn hải đăng trên trang chủ hoặc trang kết quả để đổi mục tiêu trong ngày. Mặc định là 20 câu, có thể chọn từ 5 đến 100 câu.
+- Mỗi câu đã trả lời trong bài nộp được tính một lượt vào ngày nộp theo giờ của thiết bị. Câu trống và thẻ nhớ không tính. Các lần làm lại được tính vào mục tiêu hằng ngày. Tiến độ theo chương vẫn chỉ tính một lần cho mỗi câu đã làm đúng.
+- Biểu đồ 7 ngày được khởi tạo từ lịch sử còn lưu và tiếp tục đếm độc lập với giới hạn 50 bài. Trong **Tiến độ → Lịch sử làm bài**, bấm **Ôn câu sai** để luyện lại các câu đã sai trong một lượt nộp cụ thể.
+- Nút **Aa** trên màn hình làm bài, xem kết quả và thẻ nhớ thay đổi cỡ chữ. Cỡ chữ và mục tiêu được lưu trên trình duyệt.
+
 ## Chọn bài
 
 - **Theo chương** gồm 178 câu sau khi gộp các bản lặp giữa các đề.
 - **Theo đề** giữ 754 trong số 800 lượt câu của 16 đề gốc. Mỗi đề còn 43–49 câu. Số đề và số câu luôn theo PDF.
 - **Vừa bổ sung** gồm 46 câu ôn mới với lời giải, tương ứng 196 lượt được đưa lại vào các đề. Các bản lặp đã có câu tương đương từ trước chỉ được đưa lại trong phần theo đề.
-- **Tìm câu hỏi** nhận từ khóa có dấu hoặc không dấu, hoặc vị trí như “Đề 1 câu 26”. Có thể lọc theo chương và trạng thái, luyện một câu hoặc lấy tối đa 10 câu từ danh sách kết quả. Nhập “Đề 1” để xem các câu được giữ lại trong đề đầu tiên.
+- **Tìm câu hỏi** (phím `/` ở trang chủ) nhận từ khóa có dấu hoặc không dấu, hoặc vị trí như “Đề 1 câu 26”. Có thể lọc theo chương và trạng thái, luyện một câu hoặc lấy tối đa 10 câu từ danh sách kết quả. Nhập “Đề 1” để xem các câu được giữ lại trong đề đầu tiên. Bấm **Ôn thẻ** để tạo bộ thẻ từ các kết quả tìm được.
 
 | Chương | Câu ôn tập | Lượt câu trong 16 đề |
 | --- | ---: | ---: |
@@ -32,6 +39,8 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 - **Nhịp làm bài** hiển thị thời gian trung bình trên những câu đã xem, câu lâu nhất và biểu đồ từng câu. Bấm cột để mở đáp án, dùng **Trở lại biểu đồ** để quay về đúng nhóm câu. Có thể chọn nhóm trực tiếp ở bài dài. Thời gian từng câu chỉ được ghi nhận từ phiên bản này.
 
 - Chọn biểu tượng lưới trên điện thoại để mở bảng câu hỏi. Trên máy tính, bảng nằm bên phải. Lọc **Tất cả**, **Trống** hoặc **Đã lưu** để chuyển đến câu cần xem. Khi thi thử, bảng chỉ hiển thị trạng thái đã chọn hay bỏ trống.
+- Trên điện thoại, chọn số câu ở thanh phía trên đề hoặc bấm **Trống** để đến câu chưa làm. Với bài trên 30 câu, có thể nhập số thứ tự trong danh sách để nhảy thẳng đến câu. Khi nộp bài còn trống, có thể chọn một số câu ở hộp xác nhận để quay lại.
+- Khi xem kết quả, dùng hai mũi tên bên cạnh bộ lọc hoặc phím **J** và **K** để xem câu tiếp và câu trước trong nhóm đang lọc. Báo cáo ghi nhận số câu làm đúng lần đầu và số câu được gỡ khỏi danh sách cần ôn từ phiên bản này. Một câu có thể thuộc cả hai nhóm.
 - Trong **Quiz nhanh**, dùng công tắc **Tự chuyển** để chọn nhịp làm bài. Lựa chọn được lưu theo bài dở. Khi bật, thời gian chờ là 5 giây. Câu có lời giải hoặc đang mở nháp vẫn chờ bạn bấm tiếp.
 - Kết quả hiển thị tỉ lệ đúng và điểm quy đổi theo thang 10. Mỗi lượt câu có trọng số bằng nhau, câu trống vẫn nằm trong tổng số câu. Bấm số câu đúng, sai hoặc bỏ trống để xem nhóm tương ứng. Có thể lọc tiếp theo chương và mở hoặc thu gọn lời giải.
 - **Thử lại** ở từng câu che đáp án cũ và cho tự kiểm tra ngay tại chỗ. Thao tác này giữ nguyên bài đã nộp, lịch sử và danh sách cần ôn. Dùng **Làm lại** hoặc **Ôn** theo chương để bắt đầu bài mới được chấm và lưu khi nộp.
@@ -40,18 +49,18 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 
 - Từ trang chủ, chọn phạm vi ôn rồi bấm **Thẻ nhớ**. Danh sách ở đầu màn hình cho phép đổi bộ, mở các câu đã lưu, các câu cần ôn hoặc quay lại một bộ đang ôn dở.
 - Sau khi nộp bài, **Ôn thẻ** ưu tiên các câu đang lọc, tiếp đến là câu sai và bỏ trống. Có thể chọn cả bài hoặc câu đã lưu trong bài.
-- Chọn một phương án để đối chiếu hoặc tự nhẩm rồi bấm **Lật thẻ**. Phần cách giải hiện với những câu có sẵn lời giải. Bài dài có mục **Xem lại đề bài** ở mặt sau.
+- Chọn một phương án để đối chiếu hoặc bật **Ẩn phương án** rồi bấm **Lật thẻ**. Phần cách giải hiện với những câu có sẵn lời giải. Bài dài có mục **Xem lại đề bài** ở mặt sau.
 - Chọn **Ôn lại** để đưa thẻ trở lại sau tối đa ba thẻ khác. Chọn **Đã nhớ** để cất thẻ khỏi lượt ôn hiện tại. **Hoàn tác** phục hồi một lần đánh dấu gần nhất, kể cả khi vừa hết thẻ.
 - Trên máy tính, dùng A–D để chọn, phím cách để lật, ← để ôn lại và → để đánh dấu đã nhớ. Trên màn hình cảm ứng có thể vuốt trái hoặc phải sau khi lật.
 - Trình duyệt lưu tối đa tám bộ đang ôn dở sau khi đánh dấu thẻ. Khi danh sách câu của bộ thay đổi, lượt ôn của bộ đó bắt đầu lại. Đánh dấu nhớ do người học tự đánh giá, tách biệt với điểm thi, tiến độ làm đúng và danh sách câu sai. Xóa thống kê cũng xóa lượt ôn thẻ đang lưu.
 
 ## Cách ôn
 
-- **Tiến độ** hiển thị số câu đã làm đúng theo chương và biểu đồ 7 ngày qua, tính trên 50 bài nộp gần nhất. Chọn một chương để luyện các câu sai còn lại hoặc ôn toàn chương.
+- **Tiến độ** hiển thị số câu đã làm đúng theo chương và biểu đồ 7 ngày qua. Chọn một chương để luyện các câu sai còn lại hoặc ôn toàn chương.
 - **Ôn câu sai** gộp các phiên bản trùng giữa các đề. Nộp bài có câu trả lời đúng sẽ gỡ câu tương ứng khỏi danh sách. Câu bỏ trống giữ nguyên trạng thái. Nếu có nhiều phiên bản trong cùng bài, một lần đúng là đủ. Với lịch sử trước bản cập nhật, danh sách ban đầu lấy các câu đã sai và chưa ghi nhận lần đúng nào.
 - **Nháp** có máy tính bốn phép tính theo thứ tự nhập. Chèn kết quả vào ghi chú riêng của từng câu. Nháp được lưu theo bài khi tải lại trang và có thể đọc khi xem kết quả. Bắt đầu bài mới sẽ thay thế bản nháp trước.
 - **Chế độ tập trung** ẩn đồng hồ, danh sách câu và gợi ý phím. Thời gian vẫn được tính. Bật hoặc tắt bằng nút hình khung ngắm trên thanh công cụ.
-- **Sổ công thức** tóm tắt sáu chương. Chương 2 có đồ thị cung cầu tương tác. Các chương khác có ví dụ minh họa riêng để áp dụng công thức. Ví dụ trong sổ không tính vào ngân hàng câu hỏi.
+- **Sổ công thức** tóm tắt sáu chương. Chương 2 có đồ thị cung cầu tương tác. Các chương khác có ví dụ minh họa riêng để áp dụng công thức. Ví dụ trong sổ không tính vào ngân hàng câu hỏi. Mở sổ từ trang chủ để luyện nhanh 5 câu thuộc chương đang xem, trừ chương 6 chỉ có lý thuyết.
 - **Hướng dẫn** chia thành bốn mục Bắt đầu, Công cụ, Ôn lại và Phím tắt. Có thể nhấn Esc hoặc bấm ngoài cửa sổ để đóng.
 - **Luyện tập** cho phép kiểm tra từng câu. **Quiz nhanh** chấm ngay và dừng ở câu có lời giải hoặc khi đang mở nháp. **Thi thử** ẩn sổ công thức và chỉ chấm sau khi nộp.
 - Khi nộp bài, ứng dụng cập nhật số câu từng làm đúng từ phiên bản này. Các câu tương đương chỉ tính một lần. Nút luyện nhanh trên trang chủ ưu tiên câu chưa từng làm đúng.
