@@ -22,9 +22,9 @@
 
 - Bắt đầu bằng **Bản đồ ôn tập → Đánh giá 19 câu**. Mỗi lượt lấy ngẫu nhiên một câu từ mỗi chuyên đề của cả 5 chương có bài tập. Bài được trộn và chỉ chấm khi nộp. Kết quả một câu của mỗi dạng giúp chọn phần ôn tiếp, chưa đủ để đánh giá mức thành thạo.
 - Dùng **C1–C5** để lọc chuyên đề khi luyện. Chọn **Luyện nhanh** để lấy tối đa 5 câu, ưu tiên câu cần sửa rồi đến câu chưa làm. Chọn **Cả dạng** để làm toàn bộ chuyên đề hoặc **Thẻ nhớ** để tự kiểm tra. Chương 6 có lý thuyết trong Sổ công thức.
-- Bản đồ tổng hợp theo 178 câu đã gộp trùng. Câu thuộc danh sách cần sửa được ưu tiên xếp vào nhóm đỏ, kể cả khi từng làm đúng. Những câu đã làm đúng còn lại hiện màu xanh. Câu bỏ trống chưa từng được chấm vẫn tính là chưa làm.
+- Bản đồ tổng hợp theo 176 câu đã gộp trùng. Câu thuộc danh sách cần sửa được ưu tiên xếp vào nhóm đỏ, kể cả khi từng làm đúng. Những câu đã làm đúng còn lại hiện màu xanh. Câu bỏ trống chưa từng được chấm vẫn tính là chưa làm.
 - Từ trang kết quả, bấm vào thẻ chuyên đề để xem **Bài vừa làm**. Các con số ở đây tính từng lượt đề. Chọn số câu để xem lời giải hoặc sửa riêng các câu sai và bỏ trống của chuyên đề đó. Bài luyện lại gộp câu trùng.
-- Mỗi câu có lời giải sau khi chấm hoặc lật thẻ. 132 lời giải mới bổ sung cho 46 câu đã có lời giải. Đây là phần diễn giải phục vụ ôn tập. Một số đề dùng giả định ngầm, làm tròn hoặc có dữ kiện mâu thuẫn, chẳng hạn Đề 1 câu 23. Lời giải chỉ rõ cách tính theo đáp án và chỗ cần lưu ý. Dữ liệu chấm vẫn được giữ nguyên.
+- Mỗi câu có lời giải sau khi chấm hoặc lật thẻ. 130 lời giải mới bổ sung cho 46 câu đã có lời giải. Đây là phần diễn giải phục vụ ôn tập. Một số đề dùng giả định ngầm, làm tròn hoặc có dữ kiện mâu thuẫn, chẳng hạn Đề 1 câu 23. Lời giải chỉ rõ cách tính theo đáp án và chỗ cần lưu ý. Dữ liệu chấm vẫn được giữ nguyên.
 - Khi **Luyện tập**, chọn **Gợi ý cách làm** để xem nguyên tắc của dạng bài. Trong **Quiz nhanh**, mở **Đọc cách giải** để dừng đồng hồ tự chuyển. Từ lời giải ở trang kết quả, bấm **Thẻ cùng dạng** để tự thử các câu khác cùng chuyên đề mà không thay đổi điểm bài đã nộp.
 
 ## Sổ lỗi
@@ -51,8 +51,8 @@
 
 ## Chọn bài
 
-- **Theo chương** gồm 178 câu sau khi gộp các bản lặp giữa các đề.
-- **Theo đề** giữ 754 trong số 800 lượt câu của 16 đề gốc. Mỗi đề còn 43–49 câu. Số đề và số câu luôn theo PDF.
+- **Theo chương** gồm 176 câu sau khi gộp các bản lặp giữa các đề.
+- **Theo đề** giữ 742 trong số 800 lượt câu của 16 đề gốc. Mỗi đề còn 41–49 câu. Số đề và số câu luôn theo PDF.
 - **Vừa bổ sung** gồm 46 câu ôn mới với lời giải, tương ứng 196 lượt được đưa lại vào các đề. Các bản lặp đã có câu tương đương từ trước chỉ được đưa lại trong phần theo đề.
 - **Tìm câu hỏi** (phím `/` ở trang chủ) nhận từ khóa có dấu hoặc không dấu, hoặc vị trí như “Đề 1 câu 26”. Có thể lọc theo chương và trạng thái, luyện một câu hoặc lấy tối đa 10 câu từ danh sách kết quả. Nhập “Đề 1” để xem các câu được giữ lại trong đề đầu tiên. Bấm **Ôn thẻ** để tạo bộ thẻ từ các kết quả tìm được.
 
@@ -67,7 +67,7 @@
 
 ## Phạm vi và hiệu chỉnh
 
-Câu hỏi lấy từ tài liệu **16 bộ đề trắc nghiệm Kinh tế vi mô có đáp án**. Giữ các câu có thể suy luận bằng kiến thức trong sáu chương, kể cả khi đề dùng thuật ngữ khác. Loại 46 lượt đòi hỏi kiến thức riêng về đường cầu gãy, doanh nghiệp dẫn dắt, trò chơi chiến lược, phân biệt giá trên hai thị trường, tách tác động thu nhập và thay thế hoặc đường Engel.
+Câu hỏi lấy từ tài liệu **16 bộ đề trắc nghiệm Kinh tế vi mô có đáp án**. Giữ các câu có thể suy luận bằng kiến thức trong sáu chương, kể cả khi đề dùng thuật ngữ khác. Loại 46 lượt đòi hỏi kiến thức riêng về đường cầu gãy, doanh nghiệp dẫn dắt, trò chơi chiến lược, phân biệt giá trên hai thị trường, tách tác động thu nhập và thay thế hoặc đường Engel. Đã bỏ thêm 12 lượt của hai câu tính tổn thất vô ích (DWL) do thuế. Các câu tính thuế, giá cân bằng và thặng dư không yêu cầu DWL vẫn được giữ.
 
 Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. Các thay đổi gồm làm rõ giả thiết, sửa đáp án và bổ sung dữ kiện. Riêng bài xác định giai đoạn II với hàm sản xuất bậc ba là bản phỏng theo đề, đã đổi dấu hàm và ghi rõ trong lời giải.
 
