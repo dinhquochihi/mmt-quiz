@@ -2,6 +2,14 @@
 
 [Mở trang ôn tập](https://dinhquochihi.github.io/quiz/) hoặc mở `index.html` cùng thư mục `fonts`.
 
+## Ôn đúng phần cần học
+
+- **Chọn nội dung** hiển thị số câu đã từng làm đúng trên từng thẻ chương. Chọn Chương 6 để mở thẳng phần lý thuyết trong Sổ công thức.
+- Sau khi chọn chương hoặc đề, dùng **Lọc câu** để lấy tất cả, những câu chưa từng làm đúng, câu sai hoặc đến hạn, hay các câu đã lưu. Một câu có thể thuộc nhiều nhóm. Lọc theo chương tính chung các bản trùng. Với **Theo đề**, dấu lưu áp dụng đúng vị trí đã lưu trong đề gốc. Chọn nhóm mới sẽ đặt số câu bằng số câu hiện có trong nhóm. Bạn có thể chỉnh lại trước khi bắt đầu. Bộ lọc chỉ áp dụng cho nút bắt đầu trong phần thiết lập.
+- **Bút nhớ** (phím **H**) dùng được cả khi thi thử. Bật bút, chọn màu rồi chạm từng từ hoặc số trong đề. Chạm lại với cùng màu để bỏ tô, hoặc dùng **Xóa màu** để xóa toàn bộ dấu tô của câu hiện tại. Chọn **Xong** để trở lại làm bài. Dấu tô đi cùng bài đang lưu và hiện trong phần xem lại sau khi nộp.
+- Sau khi nộp, chọn **Chữa từng câu** để thử lại các câu sai, câu bỏ trống rồi đến câu đúng nhưng có cờ. Các bản trùng chỉ xuất hiện một lần. Bạn có thể dùng gợi ý trước khi chọn, đọc cách giải và ghi vào sổ lỗi. Cuối lượt, thử lại riêng những câu còn sai hoặc đã bỏ qua. Những câu chữa đúng được ghi nhận cùng bài vừa nộp. Điểm, lịch sử và lịch ôn chính thức giữ nguyên. Để cập nhật lịch ôn, làm và nộp một bài mới.
+- Trong **Sổ công thức**, chọn **Tự kiểm tra** để tự nhớ trước khi mở đáp án. Dùng chương hiện tại hoặc chọn **Trộn cả 6 chương** để ôn đủ 19 thẻ. Chọn **Ôn lại** cho thẻ còn vướng và **Đã nhớ** cho thẻ đã thuộc. Cuối lượt có thể ôn lại riêng các thẻ chưa nhớ. Lựa chọn này chỉ áp dụng cho lượt hiện tại và không tính vào điểm trắc nghiệm.
+
 ## Từ lúc chọn bài đến lúc xem điểm
 
 - Trên máy tính, thanh bên tập hợp công cụ ôn thi và mục tiêu trong ngày. Trên điện thoại, dùng thanh dưới để chuyển giữa Trang chủ, Bản đồ, Lịch ôn, Tiến độ và Công thức. Chạm vào dòng tên chương để đổi nội dung ôn.

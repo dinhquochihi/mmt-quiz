@@ -2954,6 +2954,256 @@
     #sheetList{min-height:42px}
   }
 
+
+  /* Chapter cards and selection */
+  @media(min-width:841px){
+    #startScreen .start-wrap{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+  }
+  #pools.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;max-height:none}
+  #pools.chapters>button:not(.unit){grid-column:1/-1;min-height:44px;padding-block:5px}
+  .unit[data-ch="1"]{--paint:#ef9446;--label:#a44d13}
+  .unit[data-ch="2"]{--paint:#27b794;--label:#016459}
+  .unit[data-ch="3"]{--paint:#9572e9;--label:#6840a5}
+  .unit[data-ch="4"]{--paint:#4e97ec;--label:#165ea9}
+  .unit[data-ch="5"]{--paint:#e76583;--label:#aa3159}
+  .unit[data-ch="6"]{--paint:#4daab8;--label:#236377}
+  [data-theme=dark] .unit[data-ch]{--label:color-mix(in srgb,var(--paint) 48%,white)}
+  #pools.chapters .unit{display:flex;flex-direction:column;position:relative;align-items:stretch;justify-content:flex-start;gap:0;min-height:116px;isolation:isolate;text-align:left;
+    background:linear-gradient(115deg,var(--surface),color-mix(in srgb,var(--paint) 14%,var(--surface)));
+    padding:13px 14px 10px;border:1px solid color-mix(in srgb,var(--paint) 29%,var(--surface));border-radius:15px;transition:border-color .18s,box-shadow .18s}
+  #pools.chapters .unit:after,#pools.chapters .unit button:after{display:none}
+  #pools.chapters .unit:hover{border-color:var(--paint);box-shadow:0 3px 12px #052c4011}
+  #pools.chapters .unit[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  #pools.chapters .unit[aria-pressed=true]:after{content:"✓";display:grid;place-items:center;position:absolute;right:7px;top:7px;background:var(--solid);color:white;border:none;width:18px;height:18px;font-size:12px}
+  .unit .meta,.unit-foot{display:flex;align-items:center;color:var(--label);font-size:12px;gap:6px;line-height:1.25;font-weight:810}
+  .unit .meta i{height:3px;width:3px;background:currentColor;border-radius:50%}
+  #pools .unit b{display:block;color:var(--text);font-size:15.5px;line-height:1.26;font-weight:860;margin:6px 60px 9px 0;text-wrap:pretty}
+  .unit .chapter-art{width:65px;position:absolute;right:9px;top:48%;transform:translateY(-50%);z-index:-1;transition:transform .25s ease}
+  .unit:hover .chapter-art{transform:translateY(-54%) rotate(-3deg)}
+  #pools .unit .unit-foot{margin-top:auto;font-size:11px}
+  #pools .unit-foot progress{margin:0;flex:1;width:0;max-width:104px;min-width:0;height:5px;color:var(--paint);background:var(--line)}
+  #pools .unit-foot progress::-webkit-progress-value{background:var(--paint)}
+  #pools .unit-foot small{font-size:11px;white-space:nowrap}
+  #pools.chapters .unit button{margin:0;background:none;display:block;border:0;opacity:1;min-height:0;min-width:0;text-align:left;box-shadow:none;padding:0}
+  #pools.chapters .unit .reading{font-weight:850;color:var(--label);font-size:12px;margin-top:auto;position:static}
+  #pools.chapters .unit .reading:before{content:"";position:absolute;inset:0}
+  #pools.chapters .unit:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+  #startScreen .setup #modeHint{margin-bottom:15px}
+  .refine{display:flex;gap:7px;align-items:center;min-height:45px;color:var(--text);font-weight:810;font-size:14px}
+  .refine svg{color:var(--accent)}
+  #subset{flex:1;max-width:68%;margin-left:auto;border-radius:11px;font:inherit;font-weight:760;padding:9px 11px;cursor:pointer;color:var(--text);background:var(--surface-2);border:1px solid var(--line);min-width:0}
+  #subset:hover{border-color:var(--accent)}
+  .setup .count-box{margin-top:14px;padding-top:14px}
+  @media(min-width:841px) and (max-height:840px){
+    #pools.chapters{gap:7px}
+    #pools.chapters .unit{min-height:98px;padding:9px 10px}
+    #pools .unit b{font-size:14px;margin:5px 55px 6px 0}
+    .unit .chapter-art{width:56px;right:7px}
+    #startScreen .setup #modeHint{margin-bottom:6px}
+    #startScreen .setup .count-box{margin:8px 0;padding:11px 0}
+    #startScreen .setup .switches{margin-bottom:15px}
+    #startScreen .setup #startBtn{min-height:46px}
+    #startScreen .start-wrap{gap:16px}
+  }
+  @media(min-width:841px) and (max-width:1210px){
+    #pools.chapters .unit{padding:10px}
+    #pools .unit b{font-size:14px;margin-right:35px}
+    .unit .chapter-art{width:42px;right:3px;top:61%}
+    #startScreen .start-wrap{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}
+    #countPresets .preset span{display:none}
+    #countPresets .preset{flex:1;min-width:0;padding-inline:2px}
+  }
+  @media(max-width:840px){
+    #startScreen .setup #modeHint{margin-bottom:6px}
+    .refine{font-size:13px}
+    #subset{padding:8px}
+    #pools.chapters .unit{min-height:102px;padding:10px}
+    #pools .unit b{font-size:14px;margin:5px 50px 8px 0}
+    .unit .chapter-art{width:52px;right:6px}
+  }
+  @media(max-width:540px){
+    #pools.chapters{gap:7px}
+    #pools.chapters .unit{padding:10px 9px;min-height:122px}
+    #pools .unit b{font-size:13px;margin:7px 0;line-height:1.27}
+    .unit .meta{font-size:11px;gap:4px}
+    .unit .chapter-art{top:auto;bottom:4px;width:40px;right:5px;transform:none}
+    .unit:hover .chapter-art{transform:none}
+    #pools .unit .unit-foot{margin-right:36px;font-size:10px;flex-wrap:wrap;min-height:25px}
+    #pools.chapters .unit .reading{padding-right:32px;font-size:11px}
+    .unit-foot small{display:none}
+    #pools.chapters .unit[aria-pressed=true]:after{width:13px;height:13px;font-size:10px;right:3px;top:3px}
+  }
+
+  @media(min-width:841px) and (max-width:1390px){
+    #countPresets .preset span{display:none}
+    #countPresets .preset{min-height:39px;white-space:nowrap;padding-inline:4px;flex:1}
+  }
+  @media(min-width:841px) and (min-height:841px){
+    #startScreen .start-wrap{padding-block:24px;gap:18px}
+    #pools.chapters .unit{min-height:110px}
+    #startScreen .course{min-height:clamp(210px,16vw,274px)}
+  }
+  /* Question workspace */
+  #inkBtn{color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:pointer;height:38px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:750;padding:0 8px}
+  #inkBtn:is(:hover,[aria-pressed=true]){color:var(--amber);background:var(--amber-soft);border-color:var(--amber)}
+  #inkBar:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:14px;padding:9px 12px;background:var(--surface-2);border-radius:13px;font-size:13px}
+  #inkBar strong{margin-right:auto}
+  #inkBar button{cursor:pointer;font:inherit;font-weight:800;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+  [data-ink="1"]{--ink:#ffe27b}
+  [data-ink="2"]{--ink:#89eace}
+  [data-ink="3"]{--ink:#ffbdcb}
+  #inkBar [data-ink]{width:30px;height:30px;border:3px solid var(--surface);background:var(--ink);border-radius:50%}
+  #inkBar [aria-pressed=true]{outline:2px solid var(--accent)}
+  #inkBar #inkOk{background:var(--solid);color:white}
+  #qText [data-word]{color:inherit;font:inherit;letter-spacing:inherit;margin:0;padding:0;border:0;background:transparent;cursor:pointer;display:inline;max-width:100%;overflow-wrap:anywhere}
+  #qText [data-word]:hover{outline:1px dashed var(--accent);border-radius:5px}
+  :is(#qText,.rev-q) mark[data-ink]{background:var(--ink);color:#112e35;box-shadow:0 0 0 1.5px var(--ink);border-radius:4px}
+  .q-card .topic-line{padding-block:9px}
+  #topicName svg{border:1px solid var(--line)}
+  #options .option{transition:box-shadow .14s,border-color .14s,background .14s}
+  #options button:nth-child(1){--key-color:#208a78}
+  #options button:nth-child(2){--key-color:#557bde}
+  #options button:nth-child(3){--key-color:#ad6b2e}
+  #options button:nth-child(4){--key-color:#9b59ba}
+  #options .option:not(.crossed,.selected):enabled .letter{color:color-mix(in srgb,var(--key-color) 74%,var(--text));background:color-mix(in srgb,var(--key-color) 13%,var(--surface))}
+  [data-theme=dark] #options .option:not(.crossed,.selected):enabled .letter{color:color-mix(in srgb,var(--key-color),white);background:color-mix(in srgb,var(--key-color) 26%,var(--surface))}
+  #options .option.selected:enabled .letter{color:#fff;background:var(--solid)}
+  #options .option:enabled:not(.crossed):hover{box-shadow:inset 0 0 0 1px var(--accent)}
+  #options .option.selected:enabled{box-shadow:inset 0 0 0 1px var(--accent)}
+  .q-card .q-head{flex-wrap:wrap}
+  @media(max-width:1260px){
+    #inkBtn span{display:none}
+    #inkBtn{width:37px;padding:0}
+  }
+  @media(max-width:720px){
+    #inkBtn{width:34px}
+    #inkBar strong{flex-basis:100%}
+    #inkBar{gap:5px;padding:8px}
+    #inkBar button{padding-inline:6px}
+    #inkBar #inkClear{margin-left:auto}
+    #quizScreen .question-tools{margin-left:auto}
+  }
+  @media(max-width:390px){
+    #quizScreen .question-tools button{width:31px;padding-inline:2px}
+    #inkBar:not([hidden]){gap:5px;padding:8px;font-size:12px}
+  }
+
+
+  @media(min-width:721px) {
+    .q-head .question-tools{gap:5px}
+    .q-head .question-tools #inkBtn,.q-head .question-tools #strikeBtn,.q-head .question-tools #flagBtn{padding-inline:6px}
+    .q-head .question-tools #inkBtn span{display:none}
+    #inkBtn{width:38px}
+  }
+  /* Guided correction */
+  #correctionRoute:not([hidden]){display:flex;align-items:center;gap:16px;background:linear-gradient(115deg,var(--accent-soft),var(--surface));padding:10px 22px;margin:-6px 0 22px;border-radius:18px;border:1px solid var(--line)}
+  #correctionRoute svg{flex:none}
+  #correctionRoute h2{margin:0;font-size:18px;font-weight:910}
+  #correctionRoute p{margin:3px 0 0;font-size:14px;font-weight:680;color:var(--muted)}
+  #openCorrection,#correction #correctionNext{background:var(--solid);border:0;color:white;border-radius:11px;padding:11px 16px;min-height:44px;margin-left:auto;white-space:nowrap;cursor:pointer;font-size:15px;font-weight:840}
+  #openCorrection:hover{filter:brightness(1.12)}
+  #correction[open]{display:flex;flex-direction:column;width:min(760px,96vw);overscroll-behavior:contain}
+  html:has(#correction[open]){overflow:hidden}
+  #correction header{background:linear-gradient(125deg,#064153,#077762);padding:21px 26px;color:white;display:flex;align-items:center;gap:10px;justify-content:space-between;position:relative}
+  #correctionName{margin:3px 0 0;font-size:22px;line-height:1.3;color:white}
+  #correctionCounter{font-size:14px;font-weight:820;color:#d9fa98}
+  #correctionBar{position:absolute;bottom:0;left:0;width:100%;height:5px;border:0;appearance:none}
+  #correctionBar::-webkit-progress-bar{background:#ffffff22}
+  #correctionBar::-webkit-progress-value{background:#d9fa98}
+  #correction header button{display:grid;place-items:center;color:white;background:#ffffff17;border:1px solid #ffffff61;width:38px;height:38px;font-size:22px}
+  #correctionBody{overscroll-behavior:contain;overflow:auto;padding:23px 26px;scrollbar-width:thin}
+  #correctionBody .origin{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:750}
+  #correctionBody .origin b{font-weight:850;font-size:12px;background:var(--amber-soft);color:var(--amber);padding:4px 10px;border-radius:7px}
+  #correctionBody h3{font-size:20px;line-height:1.5;letter-spacing:-.01em;margin:14px 0;outline:none}
+  #correctionBody .cue{background:var(--amber-soft);color:var(--amber);border-radius:10px;margin-bottom:17px;line-height:1.55;padding:9px 13px;font-size:15px}
+  #correctionBody summary{cursor:pointer;font-weight:820}
+  .drill-options{display:grid;gap:9px}
+  #correctionBody .trial-option{font-size:16px;min-height:52px;border-radius:13px;border:1px solid var(--line);margin:0;opacity:1;font-weight:670}
+  #correctionBody .trial-option:enabled{background:var(--surface)}
+  #correctionBody .trial-option:enabled:hover{background:var(--accent-soft);border-color:var(--accent)}
+  #correctionBody .trial-option b{display:grid;place-items:center;min-width:30px;height:30px;background:var(--surface-2);color:var(--text);border-radius:9px}
+  #correctionBody .trial-option.key{color:var(--green);background:var(--green-soft);border-color:currentColor}
+  #correctionBody .trial-option.wrong{color:var(--red);background:var(--red-soft);border-color:currentColor}
+  #correctionBody .trial-feedback{scroll-margin:5px}
+  #correctionBody .right{color:var(--green)}
+  #correctionBody .incorrect{color:var(--red)}
+  #correction footer{display:flex;align-items:center;color:var(--muted);gap:10px;font-size:14px;font-weight:730;padding:14px 26px;border-top:1px solid var(--line)}
+  #correctionBody .round-end{text-align:center;padding:28px 4px}
+  .round-end strong{font-size:44px;font-weight:940;color:var(--accent)}
+  .round-end p{color:var(--muted)}
+  @media(max-width:720px){
+    #correctionRoute:not([hidden]){gap:8px;padding:12px;margin:0 0 11px;display:grid;grid-template-columns:45px minmax(0,1fr)}
+    #correctionRoute svg{width:45px}
+    #correctionRoute h2{font-size:16px}
+    #correctionRoute p{font-size:12px}
+    #openCorrection{grid-column:1/-1;width:100%;padding:8px 10px;min-height:39px;font-size:14px}
+    #correction header,#correction footer,#correctionBody{padding:14px}
+    #correctionName,#correctionBody h3{font-size:17px}
+    #correctionBody .trial-option{font-size:15px;padding:9px 11px}
+    #correction footer{font-size:13px}
+    #correction #correctionNext{font-size:14px;padding:8px 10px}
+  }
+
+
+  /* Reference windows and active recall */
+  .guide-view{position:absolute;right:0;top:0;height:100%;width:min(310px,40%);z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 55%);opacity:.8}
+  .study-window .window-top,#hub .window-top{isolation:isolate;position:relative;overflow:hidden}
+  #hub .window-top .icon-btn,.study-window .window-top .icon-btn{background:#063240c9}
+  #notes[open] #tryRules{margin:0 12px 0 auto;cursor:pointer;border:1px solid #ffffff90;font-weight:850;font-size:14px;color:white;border-radius:11px;min-height:39px;padding:6px 14px;background:#083337dc}
+  #notes[open] #tryRules:is(:hover,[aria-pressed=true]){background:#e4fa92;color:#092f34}
+  #notes .note-spread[hidden],#notes .note-picker[hidden],#notes #ruleDeck [hidden]{display:none}
+  #ruleDeck{padding:0 var(--gutter) 20px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+  #notes:has(#ruleDeck:not([hidden])) .note-picker{margin-bottom:14px}
+  .rule-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:14px;color:var(--muted);font-weight:780}
+  .rule-top label{display:flex;align-items:center;gap:5px;cursor:pointer}
+  .rule-top input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+  #ruleTrack{display:flex;gap:4px;margin:9px 0 13px}
+  #ruleTrack i{flex:1;height:5px;border-radius:8px;background:var(--line)}
+  #ruleTrack .current{background:var(--accent)}
+  #ruleTrack .known{background:#2db98d}
+  #ruleTrack .repeat{background:#efae4c}
+  #rulePage{border-radius:19px;padding:22px 7%;background:linear-gradient(140deg,var(--accent-soft),var(--surface-2));text-align:center;min-height:274px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  #rulePage svg{width:82px}
+  #rulePage small{font-size:14px;font-weight:810;color:var(--accent);margin-top:10px}
+  #rulePage h3{font-size:clamp(21px,2.3vw,29px);line-height:1.25;letter-spacing:-.03em;font-weight:910;margin:7px 0}
+  #rulePage p{margin:8px 0;color:var(--muted);line-height:1.6;font-size:16px}
+  #ruleAnswer .equation{margin:9px 0;font-size:20px}
+  .rule-actions{display:flex;justify-content:center;gap:9px;padding:15px 0 0}
+  .rule-actions button{flex:1;max-width:320px;min-height:47px;border:1px solid var(--line);border-radius:12px;background:var(--solid);color:#fff;font-weight:850;cursor:pointer}
+  .rule-actions #repeatRule{background:var(--amber-soft);color:var(--amber)}
+  #notes #ruleDeck button:hover{filter:brightness(1.09)}
+  @media(max-width:600px){
+    #notes[open] #tryRules{font-size:13px;padding-inline:9px;margin-right:7px}
+    #notes .window-top h2 span{display:none}
+    #notes .window-top h2{font-size:17px}
+    #notes .window-top{gap:4px}
+    #rulePage{min-height:240px;padding:16px 11px}
+    #rulePage p{font-size:15px}
+    .rule-top{font-size:13px}
+    .study-window .window-top .guide-view,#hub .guide-view{width:47%;opacity:.55}
+  }
+  @media(max-height:480px){
+    #rulePage{min-height:auto}
+    #rulePage svg{display:none}
+    #searchDialog .guide-view{display:none}
+  }
+
+
+  @media(min-width:740px) and (min-height:481px){
+    .study-window .guide-view,#hub .guide-view{right:58px;mask-image:linear-gradient(90deg,transparent,#000 48%,#000 85%,transparent)}
+    #notes .guide-view{right:178px}
+  }
+  #pools .unit-foot progress::-moz-progress-bar{background:var(--paint)}
+  #inkBar button:focus-visible{box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--accent)}
+  #rulePage .equation{overflow-wrap:anywhere}
+  #notes #ruleAnswer{max-width:100%}
+  #correctionBody .trial-option:not(:disabled):focus-visible{outline:3px solid var(--accent)}
+  @media(max-width:350px){
+    #notes .window-top h2{font-size:15px}
+    #notes[open] #tryRules{margin-right:2px}
+  }
+
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
@@ -3074,7 +3324,61 @@
       <path fill="#ffa34d" d="m889 244 5-13 6 9 9-21-1 19 19-9-10 16Zm109-69 7-12 3 11 9-12-2 14Zm24 51 4-17 7 14 9-7-4 12Z"/>
       <path fill="url(#bayFade)" d="M0 0h1100v260H0Z"/>
     </g>
-</defs></svg>
+</defs>
+  <!-- Chapter illustrations -->
+  <defs>
+    <path id="glint" d="M0-6Q0 0 5 0Q0 0 0 6Q0 0-5 0Q0 0 0-6" fill="currentColor"/>
+    <g id="coin"><ellipse rx="11" ry="4" cy="3" fill="#d47a25"/><ellipse rx="11" ry="4" fill="#ffd665"/><ellipse rx="7" ry="2.3" fill="#eca038"/></g>
+    <g id="tree"><path d="M0-7v18" stroke="#845445" stroke-width="2"/><ellipse rx="5" ry="9" cy="-5" fill="#179883"/><path d="M0-14Q9-7 2 4H0Z" fill="#0b716e"/></g>
+    <g id="ch-art-1">
+      <path d="M9 67h61l-6-6H15Z" fill="#a65731"/><path fill="#b76a3f" d="M30 62v-5h8V45h5v12h8v5Z"/>
+      <g transform="rotate(20 39 31)">
+        <path d="M39 1V60M39 4a27 27 0 1 0 0 54" fill="none" stroke="#c26832" stroke-width="3"/>
+        <circle cx="39" cy="31" r="22" fill="#1382ae"/><circle cx="36" cy="28" r="19" fill="#40bbd0"/>
+        <path fill="#abdb76" d="m18 24 6-8 7-5 9-2 5 5-9 5-1 6-7 2 2 6-5-2Zm15 9 6 2 7 2-4 7-5 5-2-7-4-3Zm13-9 8-7 6 8-5 4 4 6-7 8-5-8-5-4Z"/>
+        <path d="M19 31h40M39 10q-21 21 0 42 22-21 0-42" fill="none" stroke="#fff" opacity=".46"/>
+      </g>
+      <path fill="#ffb44e" d="M47 53h30v12H47Z"/><path fill="#fff2c4" d="M49 56h28v6H49Z"/>
+      <use href="#glint" x="74" y="19" color="#ed9943"/>
+    </g>
+    <g id="ch-art-2">
+      <path fill="#137769" d="M12 23h56v43H12Z"/><path fill="#f5bf73" d="M16 27h48v34H16Z"/>
+      <path fill="#213c53" d="M21 34h21v25H21Zm25 0h14v32H46Z"/><path fill="#95e4dd" d="M23 36h17v14H23Zm25 0h10v13H48Z"/>
+      <path d="M24 46l10-10m-4 14 10-10" stroke="#d7ffff" stroke-width="2"/>
+      <path fill="#c7653f" d="M16 9h48v8H16Z"/>
+      <path fill="#fff9db" d="M15 13h50l10 14H5Z"/><path fill="#fa6856" d="M15 13h8l-8 14H5Zm14 0h7l-1 14H25Zm15 0h7l4 14H45Zm13 0h8l10 14H65Z"/>
+      <path fill="#e64e43" d="M5 27q5 11 10 0m10 0q5 11 10 0m10 0q5 11 10 0m10 0q5 11 10 0"/><path fill="#ffeba5" d="M15 27q5 11 10 0m10 0q5 11 10 0m10 0q5 11 10 0"/>
+      <use href="#tree" x="68" y="55"/><path fill="#ff9152" d="M18 53h24v12H18Z"/><path fill="#2e7457" d="M19 53q6-10 12-1 5-11 11 1Z"/>
+    </g>
+    <g id="ch-art-3">
+      <path fill="#584496" d="M18 65h44l-2-6-16-4V17h-7v38l-16 4Z"/>
+      <path d="m9 22 62-9" stroke="#755fc4" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="40" cy="17" r="7" fill="#ffb53e"/><circle cx="40" cy="17" r="3" fill="#ffe5a0"/>
+      <g id="pan"><path d="m4 46 11-24 11 24" stroke="#8862a3" fill="none" stroke-width="1.7"/><path d="M1 45h28q-2 10-14 10T1 45" fill="#ee933a"/><path d="M1 45h28l-2 4H3Z" fill="#ffd970"/></g>
+      <use href="#pan" x="50" y="-8"/><use href="#coin" x="63" y="58"/><use href="#coin" x="63" y="54"/>
+    </g>
+    <g id="ch-art-4">
+      <path d="M52 43l3-29h9l4 29M14 43l2-21h8l2 21" fill="#da7451"/>
+      <path d="M55 22h10m-50 6h10" stroke="#ffdfab" stroke-width="5"/>
+      <path d="M58 10q-14-6-23-2t-16-3" stroke="#fefefe" fill="none" stroke-width="6" stroke-linecap="round"/>
+      <path fill="#2a659b" d="M9 66V38l22-11v11l19-11v11h22v28Z"/>
+      <path fill="#4b9ac7" d="M9 66V38l22-11v11l19-11v39Z"/><path fill="#ffdc83" d="M15 42h10v8H15Zm15 0h12v8H30Zm24 0h13v8H54Z"/>
+      <path fill="#244b77" d="M18 55h23v11H18Z"/><use href="#tree" x="65" y="56"/>
+    </g>
+    <g id="ch-art-5">
+      <path fill="#c45778" d="M9 66V29h21v37Zm43 0V20h18v46Z"/><path fill="#f49494" d="M26 66V15h14V8h14v58Z"/>
+      <path fill="#994961" d="M39 66V15l15-7v58Z"/><path d="M14 37h11m-11 7h11m-11 7h11m31-23h10m-10 8h10m-10 8h10M30 22h6m-6 8h6m-6 8h6m-6 8h6m-6 8h6" stroke="#fff2ba" stroke-width="4"/>
+      <path d="M44 22v34m6-37v37" stroke="#fbac9a" stroke-width="2"/>
+      <use href="#tree" x="13" y="55"/><use href="#tree" x="62" y="56"/><use href="#tree" x="72" y="52"/>
+    </g>
+    <g id="ch-art-6">
+      <path d="M12 64V43h12v21Zm20 0V32h12v32Zm20 0V24h12v40Z" fill="#23a997"/>
+      <path d="M18 64V43h6v21Zm20 0V32h6v32Zm20 0V24h6v40Z" fill="#087073"/>
+      <path d="m8 35 19-16 10 5L60 8m-12 0h12v11" stroke="#3269a6" fill="none" stroke-linecap="round" stroke-width="4"/>
+      <use href="#coin" x="62" y="59"/><use href="#coin" x="62" y="54"/><use href="#coin" x="62" y="49"/><use href="#coin" x="47" y="62"/>
+    </g>
+  </defs>
+</svg>
 <div class="app">
 
   <!-- ================= START ================= -->
@@ -3189,6 +3493,9 @@
           <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v5l3 2M10 1h4"/></svg> Thời gian <select id="examLimit"><option value="0">Không giới hạn</option><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option><option value="30">30 phút</option><option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option><option value="120">120 phút</option></select></label>
           <small hidden>Hết giờ tự nộp bài. Đồng hồ tạm dừng khi ẩn trang hoặc về trang chủ.</small>
         </div>
+        <label class="refine" for="subset"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg> Lọc câu
+          <select id="subset" aria-label="Lọc câu trong phạm vi đã chọn"></select>
+        </label>
         <div class="count-box">
           <div class="count-head">
             <label for="qCount" id="countLabel">Số câu muốn làm</label>
@@ -3221,6 +3528,7 @@
     </main>
     <dialog class="study-window" id="help" aria-labelledby="helpTitle">
       <header class="window-top">
+    <svg class="guide-view" aria-hidden="true" viewBox="0 0 1100 260" preserveAspectRatio="xMaxYMid slice"><use href="#capeScene"/></svg>
         <h2 id="helpTitle"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6q-1.5.9-1.5 2.4m0 3h.01"/></svg></span>Cách làm bài</h2>
         <form method="dialog"><button class="icon-btn" aria-label="Đóng cửa sổ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
       </header>
@@ -3232,8 +3540,8 @@
       </div>
       <div class="guide-content scroll-pane">
         <section id="guide0" aria-label="Bắt đầu">
-          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><h3>Chọn nội dung</h3><p><b>Theo chương</b> gộp câu trùng. <b>Theo đề</b> giữ thứ tự và số câu trong PDF. <b>Vừa bổ sung</b> tập hợp các câu mới có lời giải.</p></div></div>
-          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg></span><div><h3>Luyện tập</h3><p>Chọn một đáp án rồi bấm <b>Kiểm tra</b>. Bạn tự quyết định khi nào sang câu tiếp.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><h3>Chọn nội dung</h3><p><b>Theo chương</b> gộp câu trùng. <b>Theo đề</b> giữ thứ tự và số câu trong PDF. <b>Vừa bổ sung</b> tập hợp các câu mới có lời giải. Dùng <b>Lọc câu</b> để chọn câu chưa từng đúng, sai hoặc đến hạn, hay đã lưu.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg></span><div><h3>Luyện tập</h3><p>Chọn một đáp án rồi bấm <b>Kiểm tra</b>. Bạn tự quyết định khi nào sang câu tiếp. Dùng <b>Bút nhớ</b> để tô dữ kiện, chạm lại để bỏ màu.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.5 14a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M9 2h6m-3 0v3m6 3 2-2m-8 8 3-4"/></svg></span><div><h3>Thi thử</h3><p>Dùng <b>Ghép đề thi</b> để chọn nhiều chương. Nếu đặt giờ, bài tự nộp khi hết giờ và tạm dừng khi ẩn trang. Điểm và lời giải chỉ hiện sau khi nộp.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg></span><div><h3>Quiz nhanh</h3><p>Chấm ngay khi chọn và tự chuyển sau 5 giây. Mở cách giải để dừng tự chuyển. Câu vừa bổ sung hoặc đang mở nháp sẽ tự dừng.</p></div></div>
           <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg></span><div><h3>Bản đồ ôn tập</h3><p>Chọn một trong 19 chuyên đề hoặc làm bài đánh giá mỗi dạng một câu. Sau khi chấm, mở phân tích chuyên đề để luyện nhóm sai. Chọn <b>Ghi vào sổ lỗi</b> trong lời giải để giữ lại điều dễ nhầm.</p></div></div>
@@ -3242,7 +3550,7 @@
         <section id="guide1" aria-label="Công cụ" hidden>
           <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg></span><div><h3>Câu phân vân</h3><p>Cắm cờ để xem lại trước khi nộp. Cờ chỉ dùng trong bài này. Trả lời đúng câu đã cắm cờ thì hôm sau lịch ôn sẽ nhắc lại.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></span><div><h3>Tìm câu hỏi</h3><p>Nhập <b>co gian</b> để tìm không dấu hoặc <b>Đề 1 câu 26</b> để tra theo PDF. Có thể lọc theo chương và trạng thái.</p></div></div>
-          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span><div><h3>Sổ công thức</h3><p>Đổi chương bằng hai mũi tên. Ở chương 2, thử tăng hoặc giảm cầu trên đồ thị. Sổ được ẩn khi thi thử.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span><div><h3>Sổ công thức</h3><p>Đổi chương bằng hai mũi tên. Ở chương 2, thử tăng hoặc giảm cầu trên đồ thị. Chọn <b>Tự kiểm tra</b> để ôn bằng thẻ. Có thể trộn cả sáu chương. Sổ được ẩn khi thi thử.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg></span><div><h3>Nháp và máy tính</h3><p>Ghi từng bước giải cho mỗi câu. Máy tính thực hiện phép tính theo thứ tự nhập. Xem lại nháp sau khi nộp.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></span><div><h3>Tập trung</h3><p>Bấm biểu tượng khung ngắm để ẩn danh sách câu và đồng hồ. Thời gian vẫn được tính.</p></div></div>
           <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M9 9a3 3 0 0 1 3-5h1a4 4 0 0 1 4 2M7 17c2 5 12 3 9-2"/></svg></span><div><h3>Loại trừ</h3><p>Bấm biểu tượng gạch ngang rồi chọn một phương án để gạch. Bấm vào phương án đã gạch để khôi phục. Cả hai thao tác đều không chấm bài.</p></div></div>
@@ -3251,7 +3559,7 @@
         <section id="guide2" aria-label="Ôn lại" hidden>
           <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg></span><div><h3>Lịch ôn thi</h3><p>Chọn ngày thi để chia số câu chưa từng đúng cho số ngày còn lại. Câu sai cần sửa ngay. Câu đúng từ trước khi có lịch được xếp vào nhóm đến hạn. Lịch cập nhật khi bạn nộp bài, kể cả bài luyện.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></span><div><h3>Câu đã lưu</h3><p>Bấm dấu trang khi đang làm bài hoặc <b>Lưu câu</b> ở phần kết quả. Vào <b>Tiến độ</b> để luyện lại.</p></div></div>
-          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></span><div><h3>Câu cần ôn</h3><p>Câu sai được gộp giữa các đề. Khi bạn trả lời đúng và nộp bài, câu đó tự rời danh sách cần ôn.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></span><div><h3>Câu cần ôn</h3><p><b>Chữa từng câu</b> trên trang kết quả giữ nguyên điểm và lịch ôn. Để gỡ một câu khỏi danh sách cần ôn, hãy làm đúng và nộp một bài mới.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg></span><div><h3>Theo dõi tiến độ</h3><p>Mỗi câu từng làm đúng chỉ tính một lần. Chọn mục tiêu mỗi ngày và xem số câu đã trả lời trong 7 ngày. Lịch sử giữ 50 bài gần nhất.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 13l5 5L20 6"/></svg></span><div><h3>Tiếp tục bài dở</h3><p>Chọn <b>Tiếp tục</b> trên trang chủ để quay lại đúng câu đang làm. Bắt đầu bài mới sẽ thay bài cũ và phần nháp.</p></div></div>
           <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg></span><div><h3>Nhịp làm bài</h3><p>Đồng hồ từng câu dừng khi chấm. Đổi tab sẽ tạm dừng cả hai đồng hồ. Sau khi nộp bài, chọn một cột để mở câu tương ứng. Chuỗi đúng tính theo thứ tự kiểm tra. Khi thi thử hoặc nộp bài còn đáp án chưa kiểm tra, kết quả tính chuỗi theo thứ tự đề.</p></div></div>
@@ -3265,6 +3573,7 @@
           <div class="key-row">Tìm câu hỏi từ trang chủ<span><kbd>/</kbd></span></div>
           <div class="key-row">Xem câu tiếp hoặc câu trước khi ôn kết quả<span><kbd>J</kbd> <kbd>K</kbd></span></div>
           <div class="key-row">Gạch một phương án<span><kbd>X</kbd></span></div>
+          <div class="key-row">Bật hoặc tắt bút nhớ<span><kbd>H</kbd></span></div>
           <div class="key-row">Rà bài hoặc đối chiếu đáp án<span><kbd>R</kbd></span></div>
           <div class="key-row">Cắm hoặc bỏ cờ phân vân<span><kbd>F</kbd></span></div>
           <div class="key-row">Lưu hoặc bỏ lưu câu<span><kbd>S</kbd></span></div>
@@ -3318,8 +3627,17 @@
             <span id="qStatus" class="status-pill hidden"></span>
             <div class="question-tools">
               <button type="button" id="flagBtn" title="Cắm cờ câu phân vân (F)" aria-label="Cắm cờ câu phân vân" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg><span>Phân vân</span></button>
+              <button type="button" id="inkBtn" title="Bút nhớ (H)" aria-label="Tô từ khóa trong đề" aria-pressed="false" aria-controls="inkBar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 16 5 12l11-10 6 6-10 11-3-3ZM6 13l-4 5h6l2-2M2 22h19M8 9l7 7"/></svg><span>Bút nhớ</span></button>
               <button type="button" id="strikeBtn" title="Gạch một phương án (X)" aria-label="Gạch một phương án" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M9 9a3 3 0 0 1 3-5h1a4 4 0 0 1 4 2M7 17c2 5 12 3 9-2"/></svg><span>Loại trừ</span></button>
               <button type="button" id="draftBtn" aria-label="Nháp và máy tính" title="Nháp và máy tính" class="link-btn" aria-expanded="false" aria-controls="scratch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg>Nháp</button><button id="questionNotes" title="Sổ công thức" aria-label="Sổ công thức" class="link-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Công thức</span></button><button type="button" id="bmBtn" class="icon-btn bm-btn" title="Lưu câu để xem lại sau khi nộp bài (phím S)" aria-label="Lưu câu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button></div>
+          </div>
+          <div id="inkBar" hidden>
+            <strong>Chạm từ để tô hoặc bỏ màu</strong>
+            <button data-ink="1" aria-label="Vàng" aria-pressed="true"></button>
+            <button data-ink="2" aria-label="Xanh" aria-pressed="false"></button>
+            <button data-ink="3" aria-label="Hồng" aria-pressed="false"></button>
+            <button id="inkClear" type="button">Xóa màu</button>
+            <button id="inkOk" type="button">Xong</button>
           </div>
           <h2 id="qText" class="q-text" tabindex="-1"></h2>
           <div id="scratch" hidden>
@@ -3345,7 +3663,7 @@
             <button type="button" id="nextBtn" class="btn btn-primary">Câu tiếp →</button>
           </div>
         </article>
-        <p class="kbd-hint"><kbd>A</kbd> – <kbd>D</kbd> Chọn đáp án　 <kbd>Enter</kbd> Kiểm tra hoặc tiếp tục　 <kbd>X</kbd> Loại trừ　 <kbd>F</kbd> Cắm cờ　 <kbd>R</kbd> Rà bài　 <kbd>S</kbd> Lưu câu　 <kbd>←</kbd> <kbd>→</kbd> Chuyển câu</p>
+        <p class="kbd-hint"><kbd>A</kbd> – <kbd>D</kbd> Chọn　 <kbd>Enter</kbd> Kiểm tra / tiếp　 <kbd>H</kbd> Bút nhớ　 <kbd>X</kbd> Loại trừ　 <kbd>F</kbd> Cờ　 <kbd>R</kbd> Rà bài　 <kbd>S</kbd> Lưu　 <kbd>←</kbd> <kbd>→</kbd> Chuyển câu</p>
       </div>
       <aside class="quiz-side" id="sideDock">
         <div id="navigator" class="side-card">
@@ -3445,6 +3763,11 @@
         <button data-score="empty"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span>Bỏ trống</span><b id="statEmpty">0</b></button>
         <div><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span>Thời gian</span><b id="statTime">00:00</b></div>
       </div>
+      <section id="correctionRoute" aria-label="Chữa bài" hidden>
+        <svg viewBox="0 0 80 72" width="64" aria-hidden="true"><use id="routeArt"/></svg>
+        <div><h2 id="correctionTitle"></h2><p id="correctionInfo"></p></div>
+        <button type="button" id="openCorrection">Chữa từng câu →</button>
+      </section>
       <section id="pace" aria-label="Nhịp làm bài" hidden>
         <div class="pace-summary">
           <h2><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l4-9 4 18 3-9h4"/></svg> Nhịp làm bài</h2>
@@ -3522,6 +3845,18 @@
   </section>
 </div>
 
+<dialog id="correction" aria-labelledby="correctionName" class="field-guide">
+  <header>
+    <div><small id="correctionCounter"></small><h2 id="correctionName">Chữa bài</h2></div>
+    <form method="dialog"><button aria-label="Đóng chữa bài">×</button></form>
+    <progress id="correctionBar" aria-label="Số câu đã chữa" value="0" max="1"></progress>
+  </header>
+  <div id="correctionBody"></div>
+  <footer>
+    <span id="correctionStatus" role="status"></span>
+    <button id="correctionNext" type="button">Bỏ qua →</button>
+  </footer>
+</dialog>
 <dialog id="answerSheet" class="field-guide" aria-labelledby="sheetHeading">
   <header><div><h2 id="sheetHeading">Rà bài</h2><p id="sheetIntro"></p></div>
     <form method="dialog"><button aria-label="Đóng"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
@@ -3790,6 +4125,7 @@
 </dialog>
 <dialog id="hub" aria-labelledby="hubTitle">
   <header class="window-top">
+    <svg class="guide-view" aria-hidden="true" viewBox="0 0 1100 260" preserveAspectRatio="xMaxYMid slice"><use href="#capeScene"/></svg>
     <h2 id="hubTitle"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9m5 11V4m6 16v-8m5 8V7"/></svg></span>Tiến độ học tập</h2>
     <form method="dialog"><button aria-label="Đóng tiến độ" class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m-12 0 12-12"/></svg></button></form>
   </header>
@@ -3836,6 +4172,7 @@
 </dialog>
 <dialog class="study-window" id="searchDialog" aria-labelledby="searchTitle">
   <header class="window-top">
+    <svg class="guide-view" aria-hidden="true" viewBox="0 0 1100 260" preserveAspectRatio="xMaxYMid slice"><use href="#capeScene"/></svg>
     <h2 id="searchTitle"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></span>Tìm câu hỏi</h2>
     <form method="dialog"><button class="icon-btn" aria-label="Đóng cửa sổ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
   </header>
@@ -3866,13 +4203,27 @@
 </dialog>
 <dialog class="study-window" id="notes" aria-labelledby="notesTitle">
   <header class="window-top">
+    <svg class="guide-view" aria-hidden="true" viewBox="0 0 1100 260" preserveAspectRatio="xMaxYMid slice"><use href="#capeScene"/></svg>
     <h2 id="notesTitle"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span>Sổ công thức</h2>
+    <button id="tryRules" type="button" aria-pressed="false" aria-controls="ruleDeck">Tự kiểm tra</button>
     <form method="dialog"><button class="icon-btn" aria-label="Đóng cửa sổ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
   </header>
   <div class="note-picker">
     <button class="icon-btn" id="prevChapter" aria-label="Chương trước"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5l-7 7 7 7"/></svg></button>
     <select id="chapterSelect" aria-label="Chọn chương"></select>
     <button class="icon-btn" id="nextChapter" aria-label="Chương tiếp"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="ruleDeck" hidden>
+    <div class="rule-top"><span id="ruleStep"></span>
+      <label><input type="checkbox" id="mixRules"> Trộn cả 6 chương</label>
+    </div>
+    <div id="ruleTrack" aria-hidden="true"></div>
+    <div id="rulePage" aria-live="polite"></div>
+    <div class="rule-actions">
+      <button id="revealRule">Xem đáp án</button>
+      <button id="repeatRule" hidden>Ôn lại</button>
+      <button id="knowRule" hidden>Đã nhớ →</button>
+    </div>
   </div>
   <div class="note-spread scroll-pane">
     <div><div id="noteBody"></div><button id="practiceNotes" class="btn btn-soft" type="button">Luyện 5 câu chương này →</button></div>
@@ -4774,7 +5125,34 @@ function scopeLabel(key) {
   return key[0] === "c" ? CHAPTERS[i] : i ? `Đề ${i}` : "Tất cả 16 đề";
 }
 function poolIds() { return pools.get(scope).slice(); }
-function poolSize() { return pools.get(scope).length; }
+// Count controls only affect the custom quiz, never the full source pool or card decks.
+const subset = document.getElementById("subset");
+let subsets;
+function poolSize() { return subsets?.[subset.value]?.length || pools.get(scope).length; }
+function buildSubsets() {
+  const pool = poolIds(), learned = readProgress(), saved = loadBookmarks();
+  const {fix,due} = readPlan().groups, queue = new Set([...fix,...due]);
+  const core = id=>byId.get(id).ref || id;
+  const marked = new Set(Object.keys(saved).map(Number).filter(id=>saved[id] && byId.has(id)).map(core));
+  subsets = {
+    all:pool,
+    fresh:pool.filter(id=>!learned.has(core(id))),
+    due:pool.filter(id=>queue.has(core(id))),
+    saved:pool.filter(id=>scope.startsWith("s") ? saved[id] : marked.has(core(id)))
+  };
+  const names = {all:"Tất cả",fresh:"Chưa từng đúng",due:"Sai hoặc đến hạn",saved:"Đã lưu"};
+  subset.replaceChildren();
+  for (const [key,list] of Object.entries(subsets)) {
+    const opt = new Option(names[key]+" · "+list.length,key);
+    opt.disabled = !list.length;
+    subset.add(opt);
+  }
+  subset.value = "all";
+}
+subset.onchange = ()=>{
+  $("#qCount").value = poolSize();
+  refreshCountLimits();
+};
 
 let state = null;
 let selectedMode = "quiz";
@@ -5530,7 +5908,10 @@ function openNotes(ch) {
     $("#example").innerHTML = `<span>Ví dụ</span><h3>${title}</h3><p>${question}</p>
       <div class="equation">${fmt(math)}</div><p>${fmt(meaning)}</p>`;
   }
-  if (!$("#notes").open) $("#notes").showModal();
+  if (!$("#notes").open) {
+    setRuleMode(false);
+    $("#notes").showModal();
+  } else if (!ruleDeck.hidden) dealRules();
   $(".note-spread").scrollTop = 0;
 }
 const smallChapterNames = ["Cơ bản", "Cung và cầu", "Độ co giãn", "Chi phí", "Thị trường", "GDP và GNP"];
@@ -5701,6 +6082,7 @@ function showStreak() {
 }
 
 function setStrike(enabled) {
+  if (enabled) setInk(false);
   $("#strikeBtn").setAttribute("aria-pressed",String(enabled));
   $("#strikeHelp").hidden = !enabled;
   $("#options").classList.toggle("striking",enabled);
@@ -5856,6 +6238,7 @@ function resumeQuiz(saved) {
   saveBookmarks(state.bookmarks);
   state.runSince = state.finished ? null : Date.now();
   scope = state.scope;
+  buildSubsets();
   $("#qCount").value = state.order.length;
   $("#shuffleQ").checked = state.shuffleQ;
   $("#shuffleO").checked = state.shuffleO;
@@ -6001,7 +6384,8 @@ function renderQuestion(autoPending) {
   $("#questionNotes").hidden = state.mode === "exam";
   $("#edition").textContent = q.edit ? "Đã hiệu chỉnh" : q.lesson ? "Vừa bổ sung" : "";
   updateDraft(q);
-  $("#qText").innerHTML = promptHtml(q);
+  if (focusQuestionOnRender || checked) setInk(false,false);
+  $("#qText").innerHTML = inkPrompt(q,!inkBar.hidden);
   applyAnswerLayout(q);
 
   const order = state.optsOrder[q.id];
@@ -6214,6 +6598,7 @@ function toggleOption(orig) {
   if (!state || state.finished || expireIfNeeded()) return;
   const q = currentQ();
   if (state.checked[q.id]) return;
+  if (!inkBar.hidden) setInk(false);
   const excluded = state.excluded[q.id] || [];
   if (!$("#strikeHelp").hidden || excluded.includes(orig)) {
     markExcluded(q,orig,excluded);
@@ -6418,6 +6803,7 @@ function renderResults() {
   renderBreakdown();
   renderAnalysis(s);
   renderPace();
+  syncCorrection();
   $("#resultTitle").focus({preventScroll:true});
 }
 $("#toggleChapters").onclick = e => {
@@ -6472,7 +6858,7 @@ function renderReview() {
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>
         </button>
       </div>
-      <div class="rev-q">${promptHtml(q)}</div>
+      <div class="rev-q">${inkPrompt(q)}</div>
       <div class="review-options">
         <button class="reveal" type="button" aria-expanded="${expand}" aria-controls="explain${id}">
           <span class="key-text">${choice}Đáp án ${letters}</span><span class="show-text">Xem đáp án</span>
@@ -6562,19 +6948,14 @@ $("#reviewList").addEventListener("click", e => {
     item.classList.add("testing");
     item.insertAdjacentHTML("beforeend",`<div class="recall">
       <div class="trial-head"><span>Thử lại · Giữ nguyên điểm đã nộp</span><button type="button" data-back>Đóng</button></div>
-      ${(q.fixedOrder ? q.opts.map((_,i)=>i) : shuffle(q.opts.map((_,i)=>i))).map((orig,i)=>`<button type="button" class="trial-option" data-trial="${orig}">
-        <b>${String.fromCharCode(65+i)}</b><span>${fmt(q.opts[orig])}</span></button>`).join("")}
+      ${trialOptions(q)}
       <div class="trial-feedback" role="status"></div></div>`);
     item.querySelector(".trial-option").focus({preventScroll:true});
     item.scrollIntoView({block:"nearest"});
   } else if (btn.hasAttribute("data-back")) stopRecall(item);
   else if (btn.hasAttribute("data-trial")) {
     const good = q.a.includes(Number(btn.dataset.trial));
-    for (const choice of item.querySelectorAll(".trial-option")) {
-      choice.disabled = true;
-      if (q.a.includes(Number(choice.dataset.trial))) choice.classList.add("key");
-      else if (choice === btn) choice.classList.add("wrong");
-    }
+    gradeTrial(item,q,btn);
     const fb = item.querySelector(".trial-feedback");
     fb.innerHTML = `<b>${good ? "Chính xác!" : "Chưa đúng. Đáp án là " + fmt(q.opts[q.a[0]])}</b>${reasoning(q)}<button type="button" class="btn btn-soft" data-back>Về bài đã nộp</button>`;
     fb.querySelector("[data-back]").focus({preventScroll:true});
@@ -6613,7 +6994,6 @@ function backHome() {
   stopTimer();
   if (state) {
     scope = state.scope;
-    refreshCountLimits();
   }
   renderPicker();
   showScreen("start");
@@ -6705,6 +7085,8 @@ function renderPicker() {
   $$(".scope-tabs button").forEach(btn => {
     btn.setAttribute("aria-pressed", String(btn.dataset.view === (added ? "new" : chapters ? "chapter" : "set")));
   });
+  buildSubsets();
+  refreshCountLimits();
   $("#pickToggle").textContent = `${scopeLabel(scope)} · ${poolSize()} câu`;
   const list = $("#pools");
   list.className = chapters ? "chapters" : "sets";
@@ -6712,7 +7094,20 @@ function renderPicker() {
     if (key[0] !== scope[0]) return "";
     const n = Number(key.slice(1));
     const score = best.has(key) ? `<small title="Điểm cao nhất khi làm đủ số câu">★ ${best.get(key)}%</small>` : "";
-    const done = chapters ? ids.filter(id => learned.has(id)).length : 0;
+    const done = chapters ? ids.filter(id => learned.has(byId.get(id).ref || id)).length : 0;
+    if (chapters && n && (!added || ids.length)) {
+      const art = `<svg class="chapter-art" viewBox="0 0 80 72" aria-hidden="true"><use href="#ch-art-${n}"/></svg>`;
+      const title = `<b>${CHAPTERS[n]}</b>`;
+      const subtitle = `<span class="meta">Chương ${n}<i></i>${ids.length ? ids.length+" câu" : "Lý thuyết"}</span>`;
+      if (!ids.length) return `<div class="unit theory" data-ch="${n}">
+        <button type="button" data-pool="${key}" disabled>${subtitle}${title}${art}</button>
+        <button type="button" class="reading" aria-label="Đọc lý thuyết chương 6">Mở sổ công thức ↗</button></div>`;
+      return `<button type="button" class="unit" data-ch="${n}" data-pool="${key}" aria-pressed="${scope===key}">
+        ${subtitle}${art}${title}
+        <span class="unit-foot"><progress aria-label="Đã làm đúng ${done} trên ${ids.length}" value="${done}" max="${ids.length}"></progress>
+        <span>${done}/${ids.length}</span>${score}</span>
+      </button>`;
+    }
     const count = ids.length ? `${ids.length} câu` : "Chưa có câu";
     return `<button type="button" data-pool="${key}" aria-pressed="${scope === key}" ${ids.length ? "" : "disabled"}>
       ${chapters ? `<span class="number"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${topicIcons[n]}"/></svg></span>` : ""}
@@ -6722,7 +7117,7 @@ function renderPicker() {
   $("#poolNote").textContent = added
     ? "Mỗi câu có lời giải sau khi chấm. Một số câu được chỉnh dữ kiện hoặc đáp án và có ghi chú đối chiếu."
     : chapters
-    ? "Đã gộp câu trùng. Ôn Chương 6 trong Sổ công thức."
+    ? "Thanh tiến độ tính số câu đã làm đúng ít nhất một lần."
     : "Giữ số câu gốc trong PDF. Một số câu lặp giữa các đề.";
   if (best.size) $("#poolNote").textContent += " ★ Điểm cao nhất khi làm trọn bài trong 50 lượt gần nhất.";
   if (/^c[1-5]$/.test(scope)) {
@@ -6738,9 +7133,8 @@ function renderPicker() {
 function chooseScope(key) {
   if (!pools.get(key)?.length) return;
   scope = key;
-  $("#qCount").value = poolSize();
+  $("#qCount").value = pools.get(key).length;
   renderPicker();
-  refreshCountLimits();
 }
 $("#pickToggle").addEventListener("click", () => {
   $("#pickToggle").setAttribute("aria-expanded", String($("#pickToggle").getAttribute("aria-expanded") !== "true"));
@@ -6752,6 +7146,7 @@ $("#choices").addEventListener("click", e => {
     if (btn.getAttribute("aria-pressed") !== "true") chooseScope(({chapter:"c0",new:"n0",set:"s1"})[btn.dataset.view]);
     return;
   }
+  if (btn.classList.contains("reading")) return openNotes(6);
   chooseScope(btn.dataset.pool);
   if ($("#pickToggle").offsetWidth) {
     $("#pickToggle").setAttribute("aria-expanded", "false");
@@ -6793,7 +7188,8 @@ $("#startBtn").addEventListener("click", async () => {
   if (!await confirmReplace()) return;
   const shuffleQ = $("#shuffleQ").checked;
   const count = readCount();
-  startQuiz(selectedMode, shuffleQ, $("#shuffleO").checked, buildQuizIds(count, shuffleQ),"",Number($("#examLimit").value));
+  const label = subset.value==="all" ? "" : scopeLabel(scope)+" · "+subset.selectedOptions[0].textContent.split(" · ")[0];
+  startQuiz(selectedMode, shuffleQ, $("#shuffleO").checked, buildQuizIds(count, shuffleQ, subsets[subset.value]),label,Number($("#examLimit").value));
 });
 
 $("#resumeBox").addEventListener("click", (e) => {
@@ -6882,6 +7278,11 @@ document.addEventListener("keydown", (e) => {
     if (target instanceof Element && target.closest("button")) return;
     e.preventDefault();
     if (state.mode === "exam" || state.checked[q.id]) nextQuestion();
+    return;
+  }
+  if (e.key.toLowerCase()==="h" || (e.key==="Escape" && !inkBar.hidden)) {
+    e.preventDefault();
+    if (!e.repeat) setInk(inkBar.hidden);
     return;
   }
   if (!state.checked[q.id] && (e.key.toLowerCase() === "x" || (e.key === "Escape" && !$("#strikeHelp").hidden))) {
@@ -7154,13 +7555,19 @@ $("#goalPick").onchange = e=>{
   updateGoal();
 };
 function refreshDay() {
+  if (!$("#startScreen").classList.contains("hidden")) {
+    const filter = subset.value;
+    buildSubsets();
+    if (subsets[filter]?.length) subset.value = filter;
+    refreshCountLimits();
+  }
   refreshPlanLinks();
   if (planner.open && planData.today !== dayNo()) showPlan($("#builderPage").hidden ? "calendar" : "builder");
   updateGoal();
   if ($("#hub").open) renderHub();
 }
 document.addEventListener("visibilitychange",()=>{if (!document.hidden) refreshDay();});
-window.addEventListener("storage",e=>{if ([TARGET_KEY,DAYS_KEY].includes(e.key)) refreshDay();});
+window.addEventListener("storage",e=>{if ([TARGET_KEY,DAYS_KEY,BOOKMARK_KEY,PROGRESS_KEY,PLAN_KEY,REVIEW_KEY].includes(e.key)) refreshDay();});
 function planMidnight() {
   const next = new Date();
   next.setHours(24,0,1,0);
@@ -7766,7 +8173,7 @@ function reasoning(q,quick=false) {
   const body = `<div class="lesson-label"><b>Cách giải</b> <span>${esc(concept(q).name)}</span></div>
     <div class="lesson-text">${esc(explanation(q))}</div>
     ${q.edit ? `<small><strong>Đã hiệu chỉnh</strong> · ${esc(EDITS[q.edit])}</small>` : ""}
-    <div class="lesson-tools">${noteButton(id)}${state?.finished && !deckWindow.open && !$("#hub").open ? `<button type="button" class="peer-cards" data-peer="${id}">Thẻ cùng dạng →</button>` : ""}</div>`;
+    <div class="lesson-tools">${noteButton(id)}${state?.finished && !deckWindow.open && !$("#hub").open && !$("#correction").open ? `<button type="button" class="peer-cards" data-peer="${id}">Thẻ cùng dạng →</button>` : ""}</div>`;
   if (quick) return `<details class="walkthrough brief"><summary>Đọc cách giải</summary>${body}</details>`;
   return `<div class="${q.lesson?"reason":"walkthrough"}">${body}</div>`;
 }
@@ -8144,6 +8551,236 @@ document.addEventListener("keydown",e=>{
 });
 
 
+
+/* Highlights are word positions, scoped to a single attempt. Keep the original
+   question markup (including table cells and superscripts) intact. */
+const inkBar = $("#inkBar");
+let inkColor = 1;
+function inkPrompt(q,edit=false) {
+  const marks = state.ink?.[q.id];
+  const html = promptHtml(q);
+  if (!edit && !marks) return html;
+  let i=0;
+  return html.replace(/<[^>]+>|[^\s<]+/g,part=>{
+    if (part.startsWith("<")) return part;
+    const n=i++, color=marks?.[n];
+    const painted=[1,2,3].includes(color) ? `<mark data-ink="${color}">${part}</mark>` : part;
+    return edit ? `<button type="button" data-word="${n}" aria-pressed="${!!color}">${painted}</button>` : painted;
+  });
+}
+function setInk(enabled,render=true) {
+  if (enabled) {
+    stopCountdown();
+    setStrike(false);
+  }
+  inkBar.hidden=!enabled;
+  $("#inkBtn").setAttribute("aria-pressed",String(enabled));
+  if (render) $("#qText").innerHTML = inkPrompt(currentQ(),enabled);
+}
+$("#inkBtn").onclick=()=>setInk(inkBar.hidden);
+$("#inkOk").onclick=()=>{ setInk(false);$("#inkBtn").focus(); };
+inkBar.onclick=e=>{
+  const btn=e.target.closest("[data-ink]");
+  if (!btn) return;
+  inkColor=Number(btn.dataset.ink);
+  for (const choice of inkBar.querySelectorAll("[data-ink]")) choice.setAttribute("aria-pressed",String(choice===btn));
+};
+function changeInk(n=null) {
+  if (!state || state.finished || inkBar.hidden || expireIfNeeded()) return;
+  const q=currentQ();
+  state.ink ??= {};
+  const marks=state.ink[q.id] ??= {};
+  if (n!==null) {
+    if (marks[n]===inkColor) delete marks[n];
+    else marks[n]=inkColor;
+  }
+  if (n===null || !Object.keys(marks).length) delete state.ink[q.id];
+  const refocus=$("#qText").contains(document.activeElement);
+  $("#qText").innerHTML=inkPrompt(q,true);
+  if (refocus && n!==null) $(`[data-word="${n}"]`)?.focus({preventScroll:true});
+  saveState();
+}
+$("#inkClear").onclick=()=>changeInk();
+$("#qText").onclick=e=>{
+  const btn=e.target.closest("[data-word]");
+  if (btn) changeInk(btn.dataset.word);
+};
+
+
+/* The inline self-check and the guided correction use the same option order
+   rules. Neither changes the answers, history or schedule of the graded quiz. */
+function trialOptions(q) {
+  const order=q.opts.map((_,i)=>i);
+  if (!q.fixedOrder) shuffle(order);
+  return order.map((orig,i)=>`<button type="button" class="trial-option" data-trial="${orig}">
+    <b>${String.fromCharCode(65+i)}</b><span>${fmt(q.opts[orig])}</span></button>`).join("");
+}
+function gradeTrial(container,q,btn) {
+  for (const choice of container.querySelectorAll(".trial-option")) {
+    choice.disabled = true;
+    if (q.a.includes(Number(choice.dataset.trial))) choice.classList.add("key");
+    else if (choice===btn) choice.classList.add("wrong");
+  }
+}
+const correction=$("#correction"), correctionBody=$("#correctionBody");
+const correctionNext=$("#correctionNext");
+let targets=[], round=[], step=0, retry=[], marked=false;
+function syncCorrection() {
+  const ids=state.order.filter(id=>resultKind(id)!=="correct" || state.flags?.[id]);
+  const priority={wrong:0,empty:1,correct:2};
+  ids.sort((a,b)=>priority[resultKind(a)]-priority[resultKind(b)]);
+  const seen = new Set();
+  targets=ids.filter(id=>{
+    const core=byId.get(id).ref || id;
+    if (seen.has(core)) return false;
+    seen.add(core);
+    return true;
+  });
+  $("#correctionRoute").hidden=!targets.length;
+  if (!targets.length) return;
+  const pending=targets.filter(id=>!state.corrected?.[id]);
+  const next=byId.get(pending[0]||targets[0]);
+  const done=targets.length-pending.length;
+  $("#routeArt").setAttribute("href","#ch-art-"+next.ch);
+  $("#correctionTitle").textContent=done ? `Đã chữa đúng ${done}/${targets.length} câu` : `${targets.length} câu nên xem lại`;
+  const names = {wrong:"sai",empty:"trống",correct:"đúng còn phân vân"};
+  const groups=Object.keys(names).map(k=>[k,pending.filter(id=>resultKind(id)===k).length]);
+  $("#correctionInfo").textContent=pending.length ? groups.filter(([,n])=>n).map(([k,n])=>n+" "+names[k]).join(" · ")+" · Giữ nguyên điểm đã nộp" : "Đã hoàn thành lượt chữa bài. Điểm đã nộp được giữ nguyên.";
+  $("#openCorrection").textContent=pending.length ? done ? "Chữa tiếp →" : "Chữa từng câu →" : "Ôn lại →";
+}
+function loadCorrection(ids) {
+  round=ids.slice();
+  retry=[];
+  step=0;
+  showCorrection();
+}
+$("#openCorrection").onclick=()=>{
+  const pending=targets.filter(id=>!state.corrected?.[id]);
+  correction.showModal();
+  loadCorrection(pending.length ? pending : targets);
+};
+function showCorrection() {
+  marked=false;
+  $("#correctionBar").max=round.length;
+  $("#correctionBar").value=step;
+  correctionBody.scrollTop=0;
+  if (step===round.length) {
+    const total=round.length-retry.length;
+    $("#correctionCounter").textContent="Tổng kết lượt chữa bài";
+    $("#correctionName").textContent=retry.length ? "Thử lại các câu còn vướng" : "Hoàn thành lượt ôn!";
+    correctionBody.innerHTML=`<div class="round-end"><strong>${total}/${round.length}</strong><h3>Câu trả lời đúng trong lượt này</h3>
+      <p>${retry.length ? `Còn ${retry.length} câu sai hoặc bỏ qua. Bạn có thể thử lại ngay.` : "Bạn đã trả lời đúng toàn bộ các câu trong lượt này."}</p></div>`;
+    $("#correctionStatus").textContent="Giữ nguyên điểm đã nộp";
+    correctionNext.textContent=retry.length ? "Thử lại "+retry.length+" câu →" : "Về kết quả";
+    correctionNext.focus({preventScroll:true});
+    return;
+  }
+  const id=round[step], q=byId.get(id);
+  const label={wrong:"Đã chọn sai",empty:"Đã bỏ trống",correct:"Còn phân vân"}[resultKind(id)];
+  $("#correctionCounter").textContent=`Chữa bài · ${step+1}/${round.length}`;
+  $("#correctionName").textContent=`Chương ${q.ch} · ${concept(q).name}`;
+  correctionBody.innerHTML=`<div class="origin">Câu ${state.order.indexOf(id)+1} · ${sourceLabel(id)} <b>${label}</b></div>
+    <h3 tabindex="-1">${promptHtml(q)}</h3>
+    <details class="cue"><summary>Gợi ý cách làm</summary>${esc(concept(q).hint)}</details>
+    <div class="drill-options">${trialOptions(q)}</div><div class="trial-feedback" role="status"></div>`;
+  $("#correctionStatus").textContent="Chọn đáp án để xem lời giải";
+  correctionNext.textContent="Bỏ qua →";
+  correctionBody.querySelector("h3").focus({preventScroll:true});
+}
+correctionBody.onclick=e=>{
+  const btn=e.target.closest("[data-trial]");
+  if (!btn || marked || step>=round.length) return;
+  marked=true;
+  const id=round[step],q=byId.get(id),good=q.a.includes(Number(btn.dataset.trial));
+  gradeTrial(correctionBody,q,btn);
+  if (good) {
+    state.corrected ??= {};
+    state.corrected[id]=true;
+    saveState();
+    syncCorrection();
+  } else retry.push(id);
+  const feedback=correctionBody.querySelector(".trial-feedback");
+  feedback.innerHTML=`<b class="${good?"right":"incorrect"}">${good ? "Chính xác!" : "Đáp án đúng là "+fmt(q.opts[q.a[0]])}</b>${reasoning(q)}`;
+  $("#correctionStatus").textContent=good ? "Đã trả lời đúng" : "Sẽ ôn lại cuối lượt";
+  $("#correctionBar").value=step+1;
+  correctionNext.textContent=step===round.length-1 ? "Tổng kết →" : "Câu tiếp →";
+  correctionNext.focus({preventScroll:true});
+  feedback.scrollIntoView({block:"nearest",behavior:"instant"});
+};
+correctionNext.onclick=()=>{
+  if (step===round.length) return retry.length ? loadCorrection(retry) : correction.close();
+  if (!marked) retry.push(round[step]);
+  step++;
+  showCorrection();
+};
+correction.addEventListener("keydown",e=>{
+  e.stopPropagation();
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || marked || e.key.length!==1) return;
+  const i="abcd".indexOf(e.key.toLowerCase());
+  if (i>=0) {e.preventDefault();correctionBody.querySelectorAll("[data-trial]")[i]?.click();}
+});
+correction.addEventListener("close",()=>{ if (!correction.open) correctionBody.replaceChildren(); });
+
+
+/* Reuse every entry from the six-chapter notebook. Ratings are local to this round. */
+const ruleDeck=$("#ruleDeck");
+let cardsToRead=[], again=[], ruleIndex=0;
+function setRuleMode(active) {
+  ruleDeck.hidden=!active;
+  $("#tryRules").setAttribute("aria-pressed",String(active));
+  $("#tryRules").textContent=active ? "Đọc sổ" : "Tự kiểm tra";
+  $(".note-spread").hidden=active;
+  $("#mixRules").checked=false;
+  $(".note-picker").hidden=false;
+  if (active) dealRules();
+}
+function dealRules(batch) {
+  const mix=$("#mixRules").checked;
+  $(".note-picker").hidden=mix;
+  const ch=Number($("#chapterSelect").value);
+  const entries=NOTES.flatMap((chapter,i)=>chapter && (mix || i===ch) ?
+    chapter.rules.map(([name,formula,body])=>({chapter:i,name,formula,body})):[]);
+  cardsToRead=batch || (mix ? shuffle(entries) : entries);
+  again=[];
+  ruleIndex=0;
+  showRule();
+}
+function showRule() {
+  const card=cardsToRead[ruleIndex], total=cardsToRead.length;
+  $("#ruleStep").textContent=card ? `Thẻ ${ruleIndex+1} / ${total}` : "Kết quả lượt ôn";
+  $("#ruleTrack").innerHTML=cardsToRead.map((r,i)=>`<i class="${i===ruleIndex?"current":i<ruleIndex?again.includes(r)?"repeat":"known":""}"></i>`).join("");
+  $("#rulePage").innerHTML=card ?
+    `<svg viewBox="0 0 80 72" aria-hidden="true"><use href="#ch-art-${card.chapter}"/></svg>
+     <small>Chương ${card.chapter} · ${smallChapterNames[card.chapter-1]}</small>
+     <h3>${esc(card.name)}</h3>
+     <p id="ruleCue">${card.formula ? "Bạn còn nhớ công thức và cách áp dụng?" : "Bạn giải thích khái niệm này thế nào?"}</p>
+     <div id="ruleAnswer" hidden>${card.formula ? `<div class="equation">${fmt(card.formula)}</div>` : ""}<p>${fmt(card.body)}</p></div>` :
+    `<h3>Đã nhớ ${total-again.length}/${total} thẻ</h3>
+     <p>${again.length ? "Ôn thêm những thẻ bạn chưa nhớ." : "Bạn đã hoàn thành lượt ôn này."}</p>`;
+  $("#revealRule").textContent=card ? "Xem đáp án" : again.length ? `Ôn lại ${again.length} thẻ` : "Ôn lượt mới";
+  $("#revealRule").hidden=false;
+  $("#knowRule").hidden=$("#repeatRule").hidden=true;
+  ruleDeck.scrollTop=0;
+}
+$("#tryRules").onclick=()=>setRuleMode(ruleDeck.hidden);
+$("#mixRules").onchange=()=>dealRules();
+$("#revealRule").onclick=()=>{
+  if (ruleIndex===cardsToRead.length) return dealRules(again.length ? again : null);
+  $("#ruleCue").hidden=$("#revealRule").hidden=true;
+  $("#ruleAnswer").hidden=$("#knowRule").hidden=$("#repeatRule").hidden=false;
+  $("#repeatRule").focus({preventScroll:true});
+  $("#ruleAnswer").scrollIntoView({block:"nearest"});
+};
+function rateRule(remembered) {
+  if (!remembered) again.push(cardsToRead[ruleIndex]);
+  ruleIndex++;
+  showRule();
+  $("#revealRule").focus({preventScroll:true});
+}
+$("#knowRule").onclick=()=>rateRule(true);
+$("#repeatRule").onclick=()=>rateRule(false);
+
+
 /* ---------- Boot ---------- */
 window.addEventListener("beforeunload", () => { if (state && !state.finished && !$("#quizScreen").classList.contains("hidden")) saveState(); });
 document.addEventListener("visibilitychange", () => {
@@ -8164,7 +8801,6 @@ document.addEventListener("visibilitychange", () => {
   };
   selectMode(selectedMode);
   renderPicker();
-  refreshCountLimits();
 })();
 refreshResumeBox();
 renderStatsBox();
