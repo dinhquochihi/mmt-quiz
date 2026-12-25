@@ -2486,6 +2486,474 @@
   }
 
 
+
+  /* Study desk */
+  :root{
+    --bay-ink:#073f49;--bay-zenith:#50bacc;--bay-mid:#a7e1d7;--bay-low:#ffd99a;--bay-shallow:#64d6ca;--bay-deep:#007380;
+    --desk:clamp(216px,17vw,252px);--lift:0 5px 18px #032d3415;
+    --accent:#007365;--solid:#006f61;--accent-2:#005c50;--accent-soft:#def6ed;--bg:#f2f6f5;
+    --text:#142f39;--line:#dce6e4;--surface-2:#f1f5f4;--muted:#536974
+  }
+  [data-theme=dark]{
+    --bay-ink:#102341;--bay-zenith:#152b62;--bay-mid:#404f89;--bay-low:#f7a795;--bay-shallow:#447497;--bay-deep:#163c56;
+    --accent:#73ebd0;--accent-2:#afffea;--accent-soft:#154039;--solid:#087560;--bg:#08161b;
+    --text:#edf8f7;--line:#28444a;--surface-2:#193239;--muted:#abc4c6;--lift:none
+  }
+  body{background:var(--bg)}
+  :root{--day-visibility:block;--night-visibility:none;--cloud-opacity:.72}
+  [data-theme=dark]{--day-visibility:none;--night-visibility:block;--cloud-opacity:.12}
+  .bay-day{display:var(--day-visibility)}
+  .bay-night{display:var(--night-visibility)}
+  .cloud-bank{opacity:var(--cloud-opacity)}
+  .course #heroTotal br{display:none}
+  @media(max-width:1350px){
+    .mast nav #viewAtlas #atlasStatus,.mast nav .orbit #dateBadge{display:none}
+  }
+  @media(max-width:840px){
+    .mast .mission #labLink>span{display:block}
+    .mast #helpBtn{grid-template-columns:1fr}
+    #startScreen .course h1{text-shadow:0 1px 7px #08293555}
+    .course .quick #miniExam,.course #resumeBox button[data-resume=review],.course .quick:has([data-resume=continue]) #continueStudy{background:#103844cf}
+    .mast #notesBtn>span::first-letter{text-transform:uppercase}
+  }
+  @media(max-width:560px){
+    .course #heroTotal span{display:none}
+    .course #heroTotal br{display:block}
+  }
+  [data-theme=dark] .cape{filter:brightness(.85) saturate(.9)}
+  @keyframes sail{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(5px,-2px) rotate(2deg)}}
+  .drift{animation:sail 6s ease-in-out infinite}
+  .cape{position:absolute;pointer-events:none;z-index:-1;right:0;bottom:0;width:100%;height:100%}
+  #startScreen{padding-left:var(--desk)}
+  #startScreen [hidden]{display:none!important}
+  .mast{position:fixed;z-index:6;inset:0 auto 0 0;width:var(--desk);height:100dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:26px 16px 18px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:21px}
+  .wordmark{gap:10px;letter-spacing:-.6px;font-size:clamp(17px,1.33vw,20px);white-space:nowrap;margin:0 3px}
+  .wordmark svg{flex:none}
+  .wordmark strong{font-weight:950}
+  .mast #findBtn{display:flex;margin:23px 0 0;padding:0 12px;width:100%;font-size:14px;color:var(--muted);gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;min-height:42px}
+  .mast #findBtn kbd{margin-left:auto;background:var(--surface)}
+  .mast #findBtn span,.mast #findBtn kbd,.mast #helpBtn span{display:inline-block}
+  .mast #findBtn:hover{border-color:var(--accent);color:var(--accent)}
+  .mast .main-links,.mast .mission{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;background:none;box-shadow:none;margin:0;border:none;padding:0}
+  .desk-label{font-weight:890;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 13px 6px}
+  .mast nav :is(button,#homeCards,#labLink,#notesBtn,#hubBtn),.mast #helpBtn{display:flex;align-items:center;justify-content:flex-start;gap:12px;background:none;color:var(--muted);font-size:15px;font-weight:760;min-width:0;min-height:44px;border:none;border-radius:11px;cursor:pointer;padding:9px 12px;text-align:left;transition:background .15s,color .15s;position:static;backdrop-filter:none;height:auto}
+  .mast nav button svg,.mast #helpBtn svg,.mast #homeCards svg,.mast #labLink svg{color:inherit;display:block;width:20px;height:20px;flex:none}
+  .mast nav button:nth-child(n):hover,.mast #helpBtn:hover,.mast nav #labLink:hover,.mast nav #homeCards:hover{background:var(--surface-2);color:var(--accent-2);box-shadow:none;transform:none;filter:none}
+  .mast .main-links #deskHome,.mast nav button:active{color:var(--accent);background:var(--accent-soft);font-weight:920}
+  .mast nav :is(#bookCount,#atlasStatus,#mastery,#dateBadge){display:inline-flex;align-items:center;justify-content:center;margin:0 0 0 auto;font-size:11px;letter-spacing:0;min-width:auto;line-height:1.3;height:auto;border-radius:7px;background:var(--surface-2);color:var(--muted);font-weight:850;padding:3px 6px}
+  .mast nav #bookCount,.mast nav #dateBadge{color:var(--orbit);background:var(--haze)}
+  .mast nav #dateBadge:empty{display:none}
+  .mast nav #mastery{background:var(--accent-soft);color:var(--accent)}
+  .mast .tools{display:flex;gap:6px;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line)}
+  .mast .theme-toggle{width:39px;height:39px;min-height:0;border-radius:12px}
+  #homeGoal{display:flex;gap:7px;flex:none;align-items:stretch;justify-content:center;background:var(--surface-2);color:var(--text);margin-top:auto;padding:15px 14px;border-radius:16px;border:1px solid var(--line);box-shadow:none;text-align:left;height:auto}
+  #homeGoal:hover{transform:none;border-color:var(--accent)}
+  #homeGoal .goal-heading{display:flex;justify-content:space-between;align-items:center}
+  #homeGoal .daily-caption{font-size:14px;color:var(--text);font-weight:860}
+  .goal-heading svg{width:16px;height:16px;color:var(--muted)}
+  #homeGoal .daily-result{gap:5px}
+  #homeGoal .daily-count{color:var(--accent);font-size:28px;line-height:1.06}
+  #homeGoal .daily-limit{color:var(--muted);font-size:14px}
+  #homeGoal .daily-track{height:6px;width:100%;background:var(--line)}
+  #homeGoal .daily-track i{background:var(--accent)}
+  #miniWeek{display:flex;gap:2px;justify-content:space-between;font-size:10.5px;color:var(--muted);font-weight:750;margin-top:6px}
+  #miniWeek span{display:grid;justify-items:center;gap:5px}
+  #miniWeek i{display:grid;width:15px;height:15px;border-radius:50%;background:conic-gradient(var(--accent) var(--daily),var(--line) 0);place-items:center}
+  #miniWeek i:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--surface-2)}
+  #miniWeek span:last-child{color:var(--accent);font-weight:950}
+  #miniWeek .achieved i:after{width:100%;height:100%;background:var(--solid);content:"✓";color:white;text-align:center;font:900 11px/15px sans-serif}
+  #startScreen .start-wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);padding:clamp(22px,2.4vw,44px) 0;gap:22px;width:calc(100% - clamp(48px,5.4vw,100px));max-width:1250px;margin:0 auto}
+  #startScreen .course{grid-column:1/-1;background:var(--bay-ink);padding:22px 3.8%;min-height:clamp(203px,17.6vw,286px);margin:0;border-radius:25px}
+  .course-copy{min-width:0}
+  #startScreen .course h1{font-size:clamp(44px,4.25vw,68px);letter-spacing:-.046em;font-weight:960}
+  .course #heroTotal{margin:8px 0 23px;color:#ecfffb;font-size:16px;font-weight:660;width:auto;max-width:none}
+  .course .quick{display:flex;align-items:center;flex-wrap:nowrap;max-width:none;gap:10px}
+  .course .quick button{font-weight:860;font-size:15px;min-height:45px;padding:10px 16px;border-radius:13px;line-height:1.25}
+  #miniExam,#resumeBox button[data-resume=review],.quick:has([data-resume=continue]) #continueStudy{display:inline-flex;align-items:center;justify-content:center;background:#11384499;border:1px solid #c0ebea85;gap:8px;color:white}
+  #miniExam svg{color:#e7ff93;width:18px;height:18px}
+  .quick #continueStudy,.quick #resumeBox button[data-resume=continue]{background:#e2fa87;color:#112f30;box-shadow:0 4px 12px #00425222}
+  #startScreen #resumeBox{padding:0;border:0;box-shadow:none;display:flex;flex:none;width:auto;background:none;margin:0}
+  .quick:has([data-resume=review]) #resumeBox{order:1}
+  #startScreen .course #resumeCaption{font-size:14px;color:#eefada;margin:10px 0 0;font-weight:700;width:max-content;max-width:min(460px,42vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 4px #042739}
+  #repairStrip{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 17px;border-radius:15px;color:var(--amber);background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 18%,transparent);font-weight:830;font-size:14px}
+  #quickReview{border:1px solid var(--line);color:var(--amber);border-radius:10px;font-weight:880;background:var(--surface);padding:9px 13px;cursor:pointer;margin-left:auto}
+  #quickReview:hover{border-color:var(--amber)}
+  #quickReview:after{content:" →"}
+  #startScreen :is(#picker,.start-card){padding:24px;border-radius:22px;box-shadow:0 4px 12px #06354106;margin:0}
+  #picker h2,.setup #setupTitle{font-size:22px;gap:11px;letter-spacing:-.5px;margin-bottom:18px}
+  .step-no{border-radius:50%;background:var(--solid);color:#fff;width:28px;height:28px;font-size:14px}
+  .scope-tabs{padding:4px;gap:4px;margin-bottom:11px}
+  .scope-tabs button{font-size:14px;min-height:37px}
+  #pools.chapters button{min-height:52px;border-radius:12px;font-size:15px;gap:12px;padding-inline:10px}
+  #pools.chapters .number{width:34px;height:34px}
+  #pools.chapters .qty{background:none;font-size:13px;font-weight:760}
+  #pools.chapters [aria-pressed=true] .qty{background:none;color:var(--accent);font-weight:920}
+  #pools.chapters button:not(:disabled):after{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--line);border-radius:50%}
+  #pools.chapters button[aria-pressed=true]:after{border:5px solid var(--accent)}
+  #pools.chapters button:disabled .qty{font-size:12px;padding-right:0}
+  #newTotal{background:var(--haze);color:var(--orbit)}
+  #poolNote{font-size:13px;font-weight:630;padding:12px 0 0}
+  #startScreen .mode-card{min-height:110px;gap:6px;border-radius:15px}
+  #startScreen .mode-card svg{height:57px}
+  #startScreen .mode-card b{font-weight:870}
+  #modeHint{line-height:1.5}
+  #startScreen .switches{gap:12px;margin:18px 0}
+  #startScreen .switches .switch{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:49px;font-weight:740;justify-content:space-between;flex-direction:row-reverse;font-size:14px}
+  #startScreen .switches .switch:has(input:checked){color:var(--accent-2);background:var(--accent-soft);border-color:transparent}
+  #startScreen .count-row{border-radius:12px}
+  #startScreen .preset{font-size:14px;border-radius:11px;min-height:41px;font-weight:760}
+  #startScreen .count-presets{gap:6px}
+  #startScreen .start-card #startBtn{font-size:17px;min-height:53px;letter-spacing:-.25px}
+  @media(min-width:841px) and (max-height:860px){
+    .mast{gap:13px;padding:18px 14px 12px}
+    .mast #findBtn{margin-top:16px}
+    .mast nav :is(button,#homeCards,#labLink,#notesBtn,#hubBtn),.mast #helpBtn{min-height:40px;padding:8px 11px}
+    #homeGoal{padding:11px 13px}
+    #startScreen .start-wrap{padding-block:22px;gap:17px}
+    #startScreen .course{min-height:clamp(176px,24.5vh,216px);padding-block:18px}
+    #startScreen .course h1{font-size:clamp(40px,3.85vw,53px)}
+    .course #heroTotal{margin:6px 0 16px}
+    #startScreen :is(#picker,.start-card){padding:19px 21px}
+    #picker h2,.setup #setupTitle{margin-bottom:13px}
+    #pools.chapters button{min-height:45px;padding-block:4px;font-size:14px;gap:9px}
+    #startScreen .mode-card{min-height:93px}
+    #startScreen .mode-card svg{height:47px}
+    #startScreen .switches{margin:14px 0}
+    #startScreen .start-card #startBtn{min-height:48px}
+    #startScreen .count-box{padding-top:13px;margin-top:13px}
+  }
+  @media(min-width:841px) and (max-height:768px){
+    .mast{gap:10px}
+    #homeGoal #miniWeek{display:none}
+    #startScreen .start-wrap{padding-block:16px;gap:15px}
+    #pools.chapters button{min-height:42px;padding-block:3px}
+    #startScreen :is(#picker,.start-card){padding-block:16px}
+    #startScreen .switches{margin-block:12px;padding:0}
+  }
+  @media(min-width:841px) and (max-width:1210px){
+    :root{--desk:200px}
+    .mast{padding-inline:10px}
+    .wordmark{font-size:16px;gap:6px;margin:0}
+    #startScreen .start-wrap{width:calc(100% - 34px);gap:14px}
+    #startScreen :is(#picker,.start-card){padding:16px 13px}
+    #pools.chapters button{gap:6px;padding-inline:6px;font-size:13px}
+    #pools.chapters .qty{font-size:12px;padding:0}
+    #startScreen .switches .switch{font-size:13px;padding-inline:9px;gap:5px}
+    #startScreen .preset,.scope-tabs button{font-size:12px;padding-inline:1px}
+    #startScreen .course h1{font-size:43px}
+    .course #heroTotal{font-size:14px}
+    .course .quick button{font-size:14px;padding:9px 12px}
+    .course .cape{width:105%}
+  }
+  @media(min-width:841px) and (max-width:1040px){
+    :root{--desk:78px}
+    .mast{padding-inline:10px;align-items:stretch;gap:14px}
+    .mast nav :is(button,#homeCards,#labLink,#notesBtn,#hubBtn),.mast #helpBtn,.mast #findBtn{font-size:0;gap:0;justify-content:center;padding-inline:0}
+    .mast nav :is(button,#homeCards,#labLink,#notesBtn,#hubBtn),.mast #helpBtn{min-height:42px}
+    .mast nav :is(#mastery,#bookCount,#atlasStatus,#dateBadge),.mast .desk-label,.mast .wordmark strong,.mast #findBtn kbd,.mast #homeGoal .daily-track,.mast #homeGoal .goal-heading,.mast #miniWeek{display:none}
+    .mast .wordmark,.mast .tools{justify-content:center}
+    .mast .mission{padding-top:12px;border-top:1px solid var(--line)}
+    .mast .tools{flex-direction:column}
+    .mast #homeGoal{padding:9px 1px}
+    .mast #homeGoal .daily-result{flex-direction:column;align-items:center}
+    .mast #homeGoal .daily-count{font-size:17px}
+    .mast #homeGoal .daily-limit{font-size:11px}
+    #pools.chapters button:not(:disabled):after{display:none}
+    #startScreen .switches{gap:6px}
+    #startScreen .switches .switch{font-size:12px}
+    #startScreen .count-presets{gap:4px}
+    #startScreen .preset{font-size:12px}
+  }
+
+
+  @media(max-width:840px){
+    #startScreen{display:flex;flex-direction:column;width:min(650px,calc(100% - 28px));margin:auto;gap:11px;padding:0 0 calc(97px + env(safe-area-inset-bottom))}
+    .mast,#startScreen .start-wrap{display:contents}
+    .mast .desk-brand,.mast .tools{display:flex;align-items:center;order:0;gap:6px}
+    .mast .desk-brand{padding-right:89px;height:62px}
+    .mast .wordmark{margin:0;font-size:18px;gap:9px}
+    .mast .wordmark svg{height:35px;width:35px}
+    .mast .tools{position:absolute;right:max(14px,50% - 325px);top:11px;border:0;padding:0}
+    .mast #findBtn,.mast #helpBtn,.mast .theme-toggle{display:grid;place-items:center;min-width:39px;height:40px;min-height:0;border-radius:12px;gap:0;margin:0 0 0 auto;padding:0;width:39px;background:var(--surface);color:var(--text);border:1px solid var(--line)}
+    .mast #findBtn span,.mast #findBtn kbd,.mast #helpBtn span,.mast .desk-label,.mast nav :is(#mastery,#atlasStatus,#dateBadge,.long-name),#homeGoal #miniWeek{display:none}
+    .mast .main-links{display:grid;position:fixed;inset:auto 0 0;z-index:9;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px max(6px,50% - 330px) calc(6px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -3px 14px #1328420a;border-top:1px solid var(--line);border-radius:0}
+    .mast nav :is(button,#homeCards,#labLink,#notesBtn,#hubBtn){display:flex;gap:5px;flex-direction:column;text-align:center;justify-content:center;padding:6px 0;min-height:52px;font-size:12px;line-height:1.2;border-radius:12px;font-weight:810}
+    .mast .main-links #notesBtn>span{display:block}
+    .mast nav button svg,.mast #homeCards svg,.mast #labLink svg{width:21px;height:21px}
+    .mast nav #bookCount{position:absolute;right:4px;top:3px;padding:2px 4px;line-height:1.15;font-size:10px}
+    .mast nav #myBook{position:relative}
+    .mast .mission{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;order:3}
+    .mast .mission :is(button,#homeCards,#labLink){background:var(--surface);border:1px solid var(--line);min-height:60px;color:var(--text);font-size:13px;border-radius:14px}
+    .mast .mission .build-link svg{color:var(--orbit)}
+    .mast .mission #myBook svg{color:var(--amber)}
+    .mast .mission #labLink svg,.mast .mission #homeCards svg{color:var(--accent)}
+    #startScreen .course{order:1;border-radius:21px;padding:20px;min-height:175px;margin-top:-8px}
+    #startScreen .course h1{font-size:38px}
+    #startScreen .course #heroTotal{font-size:13px;max-width:235px;text-align:left;margin:6px 0 17px;text-wrap:balance}
+    .course .cape{width:118%;right:0}
+    .course .quick{gap:7px}
+    .course .quick button{font-size:13px;padding:8px 12px;min-height:41px;border-radius:11px}
+    .course #miniExam{gap:4px}
+    #startScreen .course #resumeCaption{max-width:80vw;font-size:12px}
+    .mast #homeGoal{order:2;display:grid;grid-template-columns:auto minmax(30px,1fr) auto;gap:10px;background:var(--surface);padding:10px 13px;align-items:center;border-radius:12px;margin:0}
+    #homeGoal .goal-heading{grid-column:1;grid-row:1}
+    #homeGoal .goal-heading svg{display:none}
+    #homeGoal .daily-result{grid-column:3;grid-row:1;gap:3px}
+    #homeGoal .daily-track{grid-column:2;grid-row:1}
+    #homeGoal .daily-caption,#homeGoal .daily-limit{font-size:13px}
+    #homeGoal .daily-count{font-size:16px}
+    #repairStrip{order:4;padding:5px 9px;gap:7px;font-size:13px}
+    .library{order:5}
+    .setup{order:6}
+    #startScreen #picker{padding:4px;border-radius:15px}
+    #picker #pickToggle{font-size:14px;min-height:45px;padding:6px 10px}
+    #picker #pickToggle:before{background:var(--solid);color:white;border-radius:50%}
+    #pools.chapters button{font-size:14px;padding:5px;gap:7px;min-height:44px}
+    #pools.chapters button:not(:disabled):after{display:none}
+    #pools.chapters .qty{font-size:11px;padding:1px 3px}
+    #choices{padding:5px}
+    #startScreen .start-card{padding:16px;border-radius:18px}
+    #startScreen .start-card .mode-card{min-height:80px;gap:2px;font-size:14px}
+    #startScreen .start-card .mode-card svg{width:55px;height:42px}
+    #startScreen .switches{margin:14px 0;gap:8px}
+    #startScreen .switches .switch{min-height:44px;padding:7px 9px;font-size:13px;gap:4px}
+    #startScreen .preset{min-height:38px;font-size:13px}
+    #startScreen .start-card #startBtn{min-height:47px;font-size:16px}
+    .setup #setupTitle{margin-bottom:13px;font-size:19px}
+    #modeHint{font-size:13px}
+    .setup .count-box{margin-top:11px;padding-top:11px}
+    #startScreen .step-no{width:27px;height:27px}
+  }
+  @media(max-width:510px){
+    #startScreen{gap:9px;width:calc(100% - 22px)}
+    .mast .tools{right:11px}
+    .mast nav :is(button,#notesBtn,#hubBtn){font-size:11px}
+    .mast .mission{gap:6px}
+    .mast .mission :is(button,#homeCards,#labLink){font-size:12px;min-height:57px}
+    #startScreen .course{padding:17px 15px;min-height:163px}
+    #startScreen .course h1{font-size:34px}
+    #startScreen .course #heroTotal{font-size:13px;max-width:183px;margin:6px 0 16px}
+    .course .cape{width:126%;right:0}
+    .course:after{position:absolute;content:"";z-index:-1;inset:0;background:linear-gradient(90deg,#062f3aeb 0%,#052f3cbb 34%,transparent 66%),linear-gradient(transparent 57%,#07293988)}
+    .course .quick button{font-size:13px;padding:8px 11px}
+    #miniExam svg{display:none}
+    #startScreen .start-card{padding:14px}
+    .scope-tabs button{font-size:12px;padding-inline:0}
+    #startScreen .start-card .count-presets{display:flex;gap:4px}
+    #startScreen .count-presets .preset{min-width:0;flex:1;padding-inline:0}
+    #startScreen .count-presets .preset span{display:none}
+    #startScreen .start-card #startBtn{position:static;box-shadow:0 5px 13px #07363238}
+    #startScreen .start-card{isolation:isolate}
+  }
+  @media(max-width:375px){
+    #startScreen .course{padding-inline:12px}
+    .course .quick button{font-size:12px;padding-inline:9px}
+    .mast .wordmark{font-size:16px;gap:6px}
+    .mast .wordmark svg{width:30px}
+    #startScreen .switches .switch{padding-inline:6px;font-size:12px}
+    .mast .main-links{gap:0}
+    #pools.chapters button{font-size:13px}
+    #startScreen .start-card .mode-card{font-size:12px}
+    .mast nav :is(button,#notesBtn,#hubBtn){font-size:10px}
+  }
+  @media(max-width:345px){
+    .mast .desk-brand{padding-right:78px}
+    .mast #findBtn,.mast #helpBtn,.mast .theme-toggle{min-width:34px;width:34px}
+    .mast .wordmark{font-size:15px}
+    #startScreen .course h1{font-size:29px}
+    #startScreen .course #heroTotal{font-size:12px}
+    #startScreen .start-card{padding:11px}
+    #startScreen .course .quick button{font-size:11px;padding-inline:7px}
+    .mast .mission :is(button,#homeCards,#labLink){font-size:11px}
+  }
+
+
+
+  /* Taking a quiz */
+  #quizScreen,#resultScreen{background:var(--bg)}
+  .topbar,.report-nav{background:var(--surface);color:var(--text);border-bottom:1px solid var(--line)}
+  .topbar .icon-btn,.report-nav .icon-btn,#compareKeys,#resultCards{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:11px}
+  .topbar button:focus-visible,.report-nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  #compareKeys,#resultCards{height:40px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:820;cursor:pointer;padding:7px 13px}
+  #compareKeys{color:var(--accent-2);background:var(--accent-soft);border-color:transparent}
+  #homeBtn{color:var(--accent-2)}
+  .topbar .icon-btn:hover,.report-nav .icon-btn:hover,#compareKeys:hover,#resultCards:hover,#homeBtn:hover{color:var(--accent);background:var(--surface-2)}
+  #modeChip{background:var(--accent-soft);color:var(--accent-2)}
+  #focusBtn[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+  .timer,.timer svg{color:var(--text)}
+  #quizScreen .timer.timed{color:var(--accent)}
+  .timer.timed svg{color:inherit}
+  .timer.timed:after{background:linear-gradient(90deg,currentColor var(--time-left),var(--line) 0)}
+  #quizScreen .timer.urgent{color:var(--red)}
+  #submitBtn{background:var(--solid);color:white;border-radius:12px}
+  #submitBtn:hover{filter:brightness(1.09)}
+  #progressFill{background:linear-gradient(90deg,#038f7c,#70d49b)}
+  .q-card,#navigator,.rev-item,#pace,.break-card{box-shadow:0 4px 16px #14313606}
+  .q-card .topic-line{background:linear-gradient(110deg,var(--accent-soft),var(--surface));border-bottom:1px solid var(--line);color:var(--accent-2);padding-block:11px;gap:11px}
+  #topicName{color:var(--accent-2);font-weight:880}
+  #topicName svg{color:var(--accent);background:var(--surface);width:32px;height:32px;border-radius:10px}
+  .topic-line #edition:not(:empty),#streak{background:var(--amber-soft);color:var(--amber);border-radius:10px}
+  #streak:not([hidden]){padding:3px 7px}
+  .solve-clock,.solve-clock svg{color:var(--muted)}
+  #paceAdvice{color:var(--accent-2)}
+  #answerLayout{position:relative;background:var(--surface);color:var(--muted);display:flex;gap:4px;justify-content:center;align-items:center;border:1px solid var(--line);width:49px;height:34px;border-radius:10px;cursor:pointer;flex:none;order:3}
+
+  #answerLayout::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  #answerLayout:hover,#answerLayout:focus-within{border-color:var(--accent);color:var(--accent)}
+  #answerLayout:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+  #answerLayout select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  #answerLayout.grid svg:nth-child(2),#answerLayout:not(.grid) svg:first-child{display:none}
+  .q-counter{background:var(--solid);color:white;border-radius:9px}
+  .q-card:not(:has(#scratch[hidden])) #qText{margin-bottom:14px}
+  #qText{letter-spacing:-.011em;font-weight:820;text-wrap:pretty}
+  .question-tools button:hover{color:var(--accent);background:var(--accent-soft)}
+  .option .opt-text{font-weight:660}
+  button.option{border-radius:15px;border-width:1.5px}
+  button.option:not(:disabled):hover{background:color-mix(in srgb,var(--accent-soft) 50%,var(--surface));border-color:var(--accent)}
+  button.option.selected:not(:disabled){background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+  button.option.correct .letter,button.option.missed .letter{background:#11764a;color:white}
+  button.option.wrong .letter{background:#ba3842;color:white}
+  .map-actions{display:flex;gap:8px;margin-top:11px}
+  #reviewBefore,#jumpEmpty{flex:1;margin:0;min-height:42px;white-space:nowrap;font-size:13px;padding:8px;justify-content:center;align-items:center;gap:7px;font-weight:840;border-radius:11px}
+  #reviewBefore{display:flex;background:var(--surface-2);border:1px solid var(--line);color:var(--text);cursor:pointer}
+  #reviewBefore svg{width:17px}
+  #reviewBefore:hover{color:var(--accent-2);border-color:var(--accent)}
+  #palette .pal-btn.current.empty{background:var(--solid);color:white}
+  .q-actions .btn{border-radius:12px}
+  .q-card #feedback{padding:15px 16px;border-left-width:1px}
+  .q-card #feedback .walkthrough,.q-card #feedback .reason{border:0;border-radius:12px}
+  .q-card #feedback .fb-key{padding:5px 9px;background:var(--surface)}
+  @media(min-width:721px){
+    #options.tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
+    #options.tiles button{min-height:clamp(84px,11vh,108px);min-width:0;padding:15px 18px;gap:13px}
+    #options.tiles .opt-text{font-weight:740}
+    #options.tiles .crossed .restore-label{display:none}
+    #quizScreen .q-actions #nextBtn:not(.secondary-next),#quizScreen .q-actions #checkBtn{min-width:155px}
+    .topbar .timer:not(.timed){background:var(--surface-2);border-radius:11px;padding:9px 13px;font-size:15px}
+    .topbar .brand{letter-spacing:-.02em}
+  }
+  @media(max-width:720px){
+    #answerLayout{display:none}
+    .q-card .topic-line{min-height:46px;gap:6px;padding-block:10px}
+    #topicName{font-size:13px}
+    #streak:not([hidden]){padding:2px 4px}
+    .q-card #feedback{padding:10px}
+    .q-card .q-counter{font-size:12px}
+    #resultScreen .report-nav strong{display:none}
+    .report-actions{gap:5px}
+    #compareKeys,#resultCards{min-height:36px;height:auto;padding:7px 9px;gap:4px;font-size:13px}
+    #compareKeys svg,#resultCards svg{display:none}
+    #resultScreen .report-nav{padding-inline:8px}
+    #resultScreen .report-nav .icon-btn{min-width:34px;width:34px;height:36px}
+    #homeBtn{font-size:13px;gap:3px;padding:0 3px}
+  }
+  @media(max-width:365px){
+    #resultScreen .report-nav{padding-inline:5px}
+    #compareKeys,#resultCards{font-size:12px;padding-inline:6px}
+    #homeBtn{font-size:12px;padding:0}
+    #homeBtn svg{width:16px}
+  }
+  /* One visual summary, with shortcuts to each review filter */
+  .score-card{background:var(--bay-ink);border-radius:24px 24px 0 0}
+  .score-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  #goalFromResult .coast{transform-origin:right}
+  .score-card .cape{width:83%;right:-11%;mask-image:linear-gradient(90deg,transparent 32%,black 64%)}
+  .score-card .ring-inner{background:var(--bay-ink)}
+  .score-card .ring{box-shadow:0 0 0 6px #fff1}
+  #resultScreen .score-stats{gap:0;margin-top:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;padding-block:13px}
+  #resultScreen .score-stats>*{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding:6px 20px}
+  #resultScreen .score-stats>*+*{border-left:1px solid var(--line)}
+  #resultScreen .score-stats button:hover{background:var(--surface-2)}
+  .review-list .rev-item{border-radius:17px}
+  .review-options .reveal{font-weight:880}
+  #pace{border-radius:20px}
+  #reviewTabs .tab.active{border-radius:10px}
+  .review-list .rev-num{background:var(--surface-2);padding:5px 9px;border-radius:9px}
+  .review-list .rev-item.wrong .rev-num{color:var(--red);background:var(--red-soft)}
+  .review-list .rev-item.correct .rev-num{color:var(--green);background:var(--green-soft)}
+  #answerSheet{width:min(824px,96vw)}
+  #answerSheet header{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 25px;background:linear-gradient(115deg,var(--bay-ink),#106760);color:white;gap:10px}
+  #answerSheet h2{margin:0;font-size:25px;font-weight:940;letter-spacing:-.5px}
+  #answerSheet header p{font-size:14px;margin:4px 0 0;color:#d0f1eb;font-weight:650}
+  #answerSheet header button{display:grid;place-items:center;width:38px;height:38px;color:white;background:#ffffff17;border:1px solid #ffffff47}
+  .sheet-controls{padding:15px 22px 10px}
+  #sheetTabs,.sheet-tools{display:flex;gap:6px;align-items:center}
+  #sheetTabs{padding:4px;background:var(--surface-2);border-radius:13px;margin-bottom:10px}
+  #sheetTabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);padding:8px 3px;min-height:38px}
+  #sheetTabs button b{font-size:13px;font-weight:930}
+  #sheetTabs button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 5px #14334219}
+  #answerSheet #sheetSearch{flex:1;background:var(--surface)}
+  .sheet-line{display:grid;grid-template-columns:41px minmax(0,1fr) 80px 80px;align-items:center;gap:8px;text-align:center;padding:12px 22px;width:100%;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+  #answerSheet:not(.graded) .answer-only{display:none}
+  .graded .sheet-line{grid-template-columns:41px minmax(0,1fr) 80px 80px 80px}
+  #sheetColumns{padding-block:10px;font-weight:800}
+  .sheet-line>span:nth-child(2){text-align:left}
+  #sheetList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:min(48dvh,480px);min-height:64px}
+  #sheetList .sheet-line{border-bottom:1px solid var(--line);border-radius:0;min-height:76px}
+  #sheetList .sheet-line:focus-visible{outline-offset:-3px}
+  #sheetList .sheet-line:hover{background:var(--surface-2);filter:none;box-shadow:none}
+  .row-number{color:var(--muted);font-size:15px;font-weight:850}
+  .row-copy span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-weight:700;font-size:14px}
+  .row-copy small,.row-time{font-size:12px;font-weight:760;color:var(--muted)}
+  .row-copy small{display:block;margin-bottom:4px}
+  .row-copy em{font-style:normal;color:var(--amber);margin-left:7px}
+  .sheet-line b{display:grid;place-items:center;width:34px;height:34px;margin:auto;background:var(--surface-2);border-radius:10px;font-weight:900}
+  .sheet-line.correct b,.sheet-line .key-answer{background:var(--green-soft);color:var(--green)}
+  .sheet-line.wrong b:first-of-type{color:var(--red);background:var(--red-soft)}
+  .sheet-line.empty b:first-of-type{background:var(--amber-soft);color:var(--amber)}
+  #sheetList>p{text-align:center;font-size:15px;padding:24px;color:var(--muted)}
+  #answerSheet footer{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-top:1px solid var(--line);font-size:14px;font-weight:800;gap:10px}
+  #sheetTimer{color:var(--accent);margin-left:auto;font-variant-numeric:tabular-nums}
+  #sheetTimer.ending{color:var(--red)}
+  #leaveSheet{color:white;background:var(--solid);min-height:40px;padding:8px 16px}
+  html:has(#answerSheet[open]){overflow:hidden}
+  @media(max-width:980px){
+    #resultScreen .score-stats>*{padding:4px 10px}
+    .score-card .cape{opacity:.55;mask-image:linear-gradient(90deg,transparent 40%,black 88%)}
+    #resultScreen .score-card:before{position:absolute;inset:0;content:"";background:linear-gradient(90deg,transparent 54%,#04283977);z-index:-1}
+  }
+  @media(max-width:720px){
+    .score-card .cape{width:490px;right:-44px;top:0;height:130px;opacity:.47;mask-image:linear-gradient(90deg,transparent 55%,black 95%),linear-gradient(black 0%,transparent 100%);mask-composite:intersect}
+    #resultScreen .score-stats{padding-block:8px;margin-bottom:11px}
+    #resultScreen .score-stats>*{padding:4px 3px;gap:4px}
+    #resultScreen .score-stats svg{width:22px;height:22px}
+    .review-list .rev-num{padding:3px 6px}
+    #answerSheet header{padding:15px}
+    #answerSheet h2{font-size:20px}
+    #answerSheet header p{font-size:13px}
+    .sheet-controls{padding:12px 10px 4px}
+    #sheetTabs{gap:2px}
+    #sheetTabs button{flex-direction:column-reverse;gap:0;padding:4px 0;font-size:12px}
+    #sheetTabs button b{font-size:14px}
+    #answerSheet #sheetSearch{font-size:16px}
+    #answerSheet #sheetSort{font-size:12px;max-width:32%}
+    #answerSheet .sheet-line{padding:10px;gap:4px;grid-template-columns:26px minmax(0,1fr) 42px 48px;font-size:11px}
+    #answerSheet.graded .sheet-line{grid-template-columns:26px minmax(0,1fr) 42px 42px 48px}
+    .sheet-line b{height:28px;width:28px;font-size:13px;border-radius:8px}
+    .row-copy span{-webkit-line-clamp:3;font-size:13px}
+    .row-copy small,.row-time{font-size:11px}
+    .row-number{font-size:12px}
+    #answerSheet footer{font-size:12px;padding:11px 10px}
+    #leaveSheet{font-size:13px;padding:8px 10px}
+  }
+  @media(max-height:545px){
+    #answerSheet{max-height:98dvh}
+    #answerSheet header{padding:5px 14px;align-items:center}
+    #answerSheet header p{display:none}
+    #answerSheet h2{font-size:17px}
+    .sheet-controls{padding-block:5px 0}
+    #sheetTabs{margin-bottom:4px}
+    #answerSheet footer{padding-block:5px}
+    #answerSheet #sheetColumns{padding-block:3px}
+  }
+  @media(max-height:400px){
+    #answerSheet header{padding-block:2px}
+    #answerSheet header button{width:30px;height:30px}
+    #sheetTabs button{flex-direction:row;gap:3px;padding:2px;min-height:28px}
+    #answerSheet footer{padding-block:2px}
+    #sheetList{min-height:42px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
@@ -2535,160 +3003,130 @@
       <path fill="#9a2650" opacity=".29" d="M-51-21Q-34 8 1 8T51-22C52 8 22 28 10 46H-10C-25 22-51 8-51-21Z"/>
       <path fill="#873045" d="M-13 41H13L10 48H-10Z"/>
     </g>
+    <!-- A coastal route shared by the study desk and score report. -->
+    <linearGradient id="baySky" x2="0" y2="1">
+      <stop stop-color="var(--bay-zenith)"/><stop offset=".36" stop-color="var(--bay-mid)"/><stop offset=".665" stop-color="var(--bay-low)"/>
+    </linearGradient>
+    <linearGradient id="bayWater" x2=".2" y2="1"><stop stop-color="var(--bay-shallow)"/><stop offset="1" stop-color="var(--bay-deep)"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#fff6b9"/><stop offset=".55" stop-color="#ffdb8c" stop-opacity=".47"/><stop offset="1" stop-color="#ffda91" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bayFade"><stop stop-color="var(--bay-ink)" offset=".12"/><stop stop-color="var(--bay-ink)" offset=".27" stop-opacity=".96"/><stop stop-color="var(--bay-ink)" offset=".55" stop-opacity="0"/></linearGradient>
+    <path id="bayPine" d="M-2 0v-14l-15 1 8-11h-5l9-16h-4l6-13h-3L0-73l6 20H4l6 14H6l8 15H9l9 13-16-3V0Z"/>
+    <path id="swift" d="M0 0Q9-1 13 5Q17-4 28-5Q19-2 14 9Q7 2 0 0Z"/>
+    <g id="bayBoat">
+      <path fill="#fffbdf" d="M0 0h-37Q-9-26 0-74Z"/>
+      <path fill="#ffbb6e" d="M-4-48Q-14-14-33-3h27Z"/>
+      <path fill="#fff9ce" d="M5-63 28-1 5-6Z"/>
+      <path d="M2-79V5" stroke="#293d48" stroke-width="2"/>
+      <path d="M2-77h-18l6 4-6 4H2Z" fill="#f46745"/>
+      <path d="M-37 4h71l-10 9h-52Z" fill="#10394a"/>
+      <path d="M-37 4h71l-4 3h-64Z" fill="#ffefe0"/>
+      <path d="M-25 16h54l-14 4 9 2-35 1 7-3Z" fill="#03394c" opacity=".42"/>
+    </g>
+    <g id="capeScene">
+      <path fill="url(#baySky)" d="M0 0h1100v260H0Z"/>
+      <g class="bay-day" style="transform-origin:685px 109px;transform:scaleX(var(--sun-width,1))"><circle cx="685" cy="109" r="173" fill="url(#halo)"/><circle cx="685" cy="109" r="62" fill="#fff9d0"/></g>
+      <g class="bay-night" fill="#fff4cd">
+        <path d="M687 26a41 41 0 1 0 40 53 42 42 0 0 1-40-53Z"/>
+        <use href="#spark" x="567" y="45"/><use href="#spark" x="785" y="28"/><use href="#spark" x="975" y="53"/><use href="#spark" x="643" y="86"/>
+        <path stroke="white" stroke-width="2" stroke-linecap="round" d="M745 14h0m65 26h0m-99 3h0m48 44h0m-163-8h0m20-56h0m238-3h0m161 30h0m47 27h0m-95-60h0m-149 46h0M474 19h0m-83 52h0m121-24h0m580-35h0"/>
+      </g>
+      <g fill="#fff4c9" class="cloud-bank">
+        <path d="M370 54h86q17-13 42-10 22-20 64 3l22 1q9 7 21 7H370Zm161 9h100l-20 3h-80Z"/>
+        <path d="M718 98h42q8-10 26-8 33-29 71-2h20l18 11H718ZM898 24h55q35-14 54-8 27-18 50-2h43v12ZM635 107h86l-25 4h-68Z"/>
+        <path d="M708 72h48l18 2h-77Zm-221 24h97l24 3H487Z"/>
+      </g>
+      <path fill="#579990" d="M299 149 401 85l39 18 45-4 57 27 19-2 24 8 37 5 35 24H299Zm383 9 62-30 21-2 47-25 34 17 130-60 129-1v112Z"/>
+      <path fill="#287577" d="M276 96 449 125l60-12 25 6 38 23 35 8 26 13H276Zm423 66 75-22 24-11 41-3 18 9 43-15 200-60v112Z"/>
+      <path fill="#15575e" d="m219 101 245 34 32-4 62 18 39 3 18 10H219Zm547 61 64-28 270-28v70Z"/>
+      <path d="M0 159h1100v101H0Z" fill="url(#bayWater)"/>
+      <path fill="#fff7cf" opacity=".65" d="M462 159h335l-37 2H512Zm41 7h80l19 1h-99Zm224 11h74l-13 2h-68Zm-241 9h74l-19 2h-70Z"/>
+      <path fill="#ffda83" d="M615 161h133l-44 4 12 2-78-1 36-3Zm27 8h89l-30 3h-44Zm16 7h56l-12 4h-52Zm-10 8h65l-61 3Zm18 6h60l-8 3h-72Zm-28 7h58l-35 4h-32Zm15 7h84l-25 4h-74Zm-9 9h52l-29 4h-60Zm4 10h46l22 3h-71Z"/>
+      <path fill="#d0f6e0" opacity=".76" d="M747 170h86l-9 2h-86Zm-178 7h25l13 1h-56Zm49 15h29l-17 2h-25Zm68 7h58l-20 2h-59Zm-61 12h31l-9 2h-55Zm127-26h91l-16 2h-60ZM449 204h62l27-4h-44Zm76 25h99l-64 4h-61Z"/>
+      <path fill="#096472" opacity=".8" d="M340 245h123l69-7 160-3-88 13h-82l-64 12H179Zm322 6 70-12 147-6-5 27H616Zm70-44 45-4h94l-53 5Zm-91 12 147-5-38 6Zm-83-22 24-3h34l-12 3Z"/>
+      <g class="bay-day" fill="#194858"><use href="#swift" transform="translate(605 44) rotate(-5)"/><use href="#swift" transform="translate(578 28) scale(.58)"/><use href="#swift" transform="translate(738 57) rotate(7) scale(.76)"/><use href="#swift" transform="translate(761 46) scale(.4)"/></g>
+      <use href="#bayBoat" transform="translate(738 175) scale(.16)"/>
+      <g transform="translate(593 200) scale(.8)"><g class="drift"><use href="#bayBoat"/></g></g>
+      <path fill="#083e4e" d="m712 260 51-18 16-28 40-13 16-43 75-47 140-20 50-39v208Z"/>
+      <path fill="#235257" d="m769 239 14-25 39-12 13-44 68-27 17 34-39 32-32 1-11 29-46 17Zm166-62 48-38 39 5-25 22Z"/>
+      <path fill="#b67858" d="m835 158 76-24-14 20-31 19-24 19-19 9Z"/>
+      <path fill="#eea264" d="m833 161 44-11-31 18-17 19Z"/>
+      <path fill="#49716a" d="m782 214 43-10 16 1-24 8-13 17-43 15Zm138-61 37-8-13 9-49 19Z"/>
+      <path fill="#467345" d="m811 166 28-20 60-28 59 5 77-36 65 7v61l-133-7-61 12-11-18Z"/>
+      <path fill="#d7ab52" d="m811 166 32-23 70-18 45 5 33-12 26 2-31 11-17 6-60-3-36 12Z"/>
+      <g transform="translate(900 127)">
+        <path fill="#fff4cd" d="M-14-68H12l11 68h-49Z"/>
+        <path fill="#a4c3be" d="M4-68h8L23 0H7Z"/>
+        <path fill="#f15c3c" d="m-17-50 32-1 3 17-38 1Zm-7 35h45l2 15h-49Z"/>
+        <path fill="#aa3939" d="M5-51h10l3 17H6Zm1 36h15l2 15H7Z"/>
+        <path fill="#17314a" d="M-20-74h40l-5 8h-31ZM-12-96h24v22h-24Z"/>
+        <path fill="#fff9a3" d="M-9-93h8v15h-8Zm11 0h7v15H2Z"/>
+        <path fill="#f65a36" d="M-18-96 0-110l18 14Z"/>
+        <path d="M0-109v-7M-16-96h32M-19-74v-10h38v10M-4-57v5m0 25v6" stroke="#163246" stroke-width="2.4"/>
+        <path class="bay-night" d="M-3-92-301-57l8 46L-5-78Z" fill="#ffe99c" opacity=".38"/>
+        <path fill="#113748" d="M-7 0v-10q0-6 5-6t5 6V0Z"/>
+      </g>
+      <g transform="translate(924 101)"><path fill="#ffdda0" d="m0 13 14-13 13 13v16H0Z"/><path fill="#fff1ca" d="M27 13h29v16H27Z"/><path fill="#d64a30" d="M-4 14 13-2h30l17 16H25L13 4 3 14Z"/><path fill="#26505d" d="M9 18h7v11H9Zm23-1h6v7h-6Zm14 0h5v7h-5Z"/></g>
+      <g fill="#19494a"><use href="#bayPine" transform="translate(858 144) scale(.67)"/><use href="#bayPine" transform="translate(845 146) scale(.4)"/>
+        <use href="#bayPine" transform="translate(997 128) scale(1.1)"/><use href="#bayPine" transform="translate(1020 133) scale(.97)"/><use href="#bayPine" transform="translate(1041 132) scale(1.65)"/></g>
+      <path fill="#103f43" d="M783 260q11-33 61-29 13-49 71-43 8-37 55-29 5-31 61-30l69-63v194Z"/>
+      <g fill="#062e39"><use href="#bayPine" transform="translate(1091 179) scale(2.65)"/><use href="#bayPine" transform="translate(1057 182) scale(1.73)"/><use href="#bayPine" transform="translate(975 234) scale(1.53)"/><use href="#bayPine" transform="translate(944 235) scale(1.02)"/><path d="M831 260q58-40 137-45 39-60 132-77v122Z"/></g>
+      <path fill="#92cbc0" d="m704 259 54-11 38 1-45 3Zm24-19h44l-14 2h-50Z"/>
+      <path fill="#ffa34d" d="m889 244 5-13 6 9 9-21-1 19 19-9-10 16Zm109-69 7-12 3 11 9-12-2 14Zm24 51 4-17 7 14 9-7-4 12Z"/>
+      <path fill="url(#bayFade)" d="M0 0h1100v260H0Z"/>
+    </g>
 </defs></svg>
 <div class="app">
 
   <!-- ================= START ================= -->
   <section id="startScreen" class="screen">
     <header class="mast">
-      <div class="wordmark"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14M6 10l3 1m6 0 3-1"/></svg></span>Ôn trắc nghiệm</div>
-      <div class="tools">
-        <button type="button" id="hubBtn" class="help-link" aria-label="Tiến độ và câu cần ôn"><span id="mastery"></span><b>Tiến độ</b></button>
+      <div class="desk-brand"><div class="wordmark"><svg width="39" height="39" viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#00675e"/>
+  <circle cx="21" cy="15" r="6" fill="#e5fc83"/><path fill="#00675e" d="M7 11l14 8 14-8v20l-14 5-14-5Z"/>
+  <path fill="#f7fff2" d="m8 15 12 6v11L8 26Zm26 0-12 6v11l12-6Z"/>
+  <path d="M11 21l6 3m14-3-6 3" stroke="#00a18b" stroke-width="2" stroke-linecap="round"/></svg><strong>Ôn trắc nghiệm</strong></div>
         <button class="help-link" id="findBtn" aria-label="Tìm câu hỏi" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Tìm câu hỏi</span><kbd>/</kbd></button>
-        <button class="help-link" id="notesBtn" aria-label="Sổ công thức" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M2 7h6M2 12h6M2 17h6M11 8h6M11 12h4"/></svg><span>Sổ công thức</span></button>
+      </div>
+      <nav class="main-links" aria-label="Điều hướng ôn thi">
+        <div class="desk-label">Ôn thi</div>
+        <button id="deskHome" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Trang chủ</span></button>
+        <button id="viewAtlas" title="Bản đồ ôn tập"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg><span>Bản đồ<span class="long-name"> ôn tập</span></span><small id="atlasStatus"></small></button>
+        <button data-plan="calendar" class="orbit"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg><span>Lịch ôn<span class="long-name"> thi</span></span><span id="dateBadge"></span><span id="planHeadline" hidden></span><span id="planSub" hidden></span></button>
+        <button id="hubBtn" aria-label="Tiến độ và câu cần ôn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg><span>Tiến độ</span><span id="mastery"></span></button>
+        <button class="help-link" id="notesBtn" aria-label="Sổ công thức" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M2 7h6M2 12h6M2 17h6M11 8h6M11 12h4"/></svg><span><span class="long-name">Sổ </span>công thức</span></button>
+      </nav>
+      <nav class="mission" aria-label="Công cụ ôn tập">
+        <div class="desk-label">Công cụ</div>
+        <button data-plan="builder" class="build-link"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3ZM14 13h7v7h-7ZM3 14h7v7H3ZM17 3v7m-3-3.5h6"/></svg> Ghép đề thi</button>
+        <button id="homeCards" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg> Thẻ nhớ</button>
+        <button class="my-book" id="myBook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h14v18H6ZM3 7h5m-5 5h5m-5 5h5M12 7h5m-5 4h3"/></svg> Sổ lỗi <span id="bookCount" hidden></span></button>
+        <button type="button" id="labLink" title="Thử dịch chuyển đường cầu" aria-label="Đồ thị cung cầu tương tác"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 7l13 10M6 17 19 7"/></svg><span>Đồ thị<span class="long-name"> cung cầu</span></span></button>
+      </nav>
+      <button type="button" class="daily" id="homeGoal" title="Mở tiến độ và điều chỉnh mục tiêu">
+        <span class="goal-heading"><span class="daily-caption"></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        <span class="daily-result"><strong class="daily-count"></strong> <span class="daily-limit"></span></span>
+        <span class="daily-track"><i></i></span>
+        <span id="miniWeek" aria-label="Hoạt động bảy ngày qua"></span>
+      </button>
+      <div class="tools">
         <button class="help-link" type="button" id="helpBtn" aria-label="Hướng dẫn"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6q-1.5.9-1.5 2.4m0 3h.01"/></svg><span>Hướng dẫn</span></button>
         <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       </div>
     </header>
     <main class="start-wrap">
-      <div class="welcome">
       <section class="course">
-        <div class="panorama"><svg class="river" aria-hidden="true" viewBox="0 0 880 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
-  <defs>
-    <linearGradient id="day" x2="0" y2="1">
-      <stop stop-color="#28888c"/><stop offset=".43" stop-color="#8acbb0"/><stop offset=".8" stop-color="#ffca85"/>
-    </linearGradient>
-    <linearGradient id="dusk" x2="0" y2="1">
-      <stop stop-color="#101e42"/><stop offset=".56" stop-color="#4a5d8d"/><stop offset=".85" stop-color="#ea8c73"/>
-    </linearGradient>
-    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff7bc"/><stop offset="1" stop-color="#ffb04e"/></linearGradient>
-    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#41a9a1"/><stop offset="1" stop-color="#146477"/></linearGradient>
-    <linearGradient id="blend"><stop stop-color="var(--bay)"/><stop offset=".75" stop-color="var(--bay)" stop-opacity=".08"/><stop offset="1" stop-color="var(--bay)" stop-opacity="0"/></linearGradient>
-    <pattern id="lights" width="10" height="13" patternUnits="userSpaceOnUse">
-      <path d="M1 1h3v6H1zM6 1h2v6H6z" fill="#7ed5ba" opacity=".45"/><path d="M7 1v3" stroke="#ffeaa0"/>
-    </pattern>
-    <pattern id="stripes" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H12" stroke="#97e6c2" opacity=".6"/></pattern>
-    <g id="block">
-      <path fill="#196275" d="M0 0v-66h8v-7h21v7h6V0Z"/>
-      <path fill="#12465c" d="M0 0v-66h21V0Z"/>
-      <path fill="url(#lights)" d="M2-62h16V0H2z"/>
-      <path stroke="#ffbe79" d="M35-66V0"/>
-    </g>
-    <g id="palm">
-      <path d="M6 0Q8-37 0-66Q14-41 13 0" fill="currentColor"/>
-      <path fill="currentColor" d="M0-63q-14-19-40-6 21-23 40 2-6-27-25-32 26 0 27 30 7-28 32-25-20 7-29 28 22-24 42 1-26-13-43 2 27-7 26 23-8-17-27-20-6 15-24 23 8-11 17-24-12-2-27 12 8-20 31-14"/>
-    </g>
-    <g id="cable" stroke="#fff1c6" stroke-width="1">
-      <path d="M-113 0 0-100 95 0M-94 0 0-93 78 0M-75 0 0-86 61 0M-56 0 0-79 44 0M-37 0 0-72 27 0"/>
-      <path fill="#103d4f" stroke="none" d="m-11 26 8-123 5-12 6 135Z"/>
-      <path stroke="#ffe0a6" stroke-width="2" d="m-10 23 9-124"/>
-    </g>
-  </defs>
-  <path fill="url(#day)" d="M0 0h880v260H0z"/>
-  <path class="nightSky" fill="url(#dusk)" d="M0 0h880v260H0z"/>
-  <circle cx="586" cy="128" r="121" fill="#ffe4a0" opacity=".12"/>
-  <circle cx="586" cy="128" r="95" fill="#ffe4a0" opacity=".22"/>
-  <circle cx="586" cy="128" r="73" fill="url(#sun)"/>
-  <g fill="#fff1c0" opacity=".66">
-    <path d="M412 66h110l-16-4h-15q-8-15-28-6-13-5-20 4h-14ZM622 102h161l-28-6h-26q-14-17-29-4-15-7-26 3h-28Z"/>
-    <path d="M289 120h169l-40-5h-9q-13-8-26-4-20-8-39 4ZM680 40h138l-20-4h-14q-16-18-30-4-14-6-28 4h-19Z" opacity=".6"/>
-    <path d="M588 116h70l-26 3h-57ZM499 87h54l-16 3h-52ZM372 75h68l-12 2h-52Z"/>
-  </g>
-  <g stroke="#175364" stroke-linecap="round" stroke-width="2">
-    <path d="M535 41q8 0 11 6 3-7 10-8M559 31q5 0 7 4 2-5 7-6M498 82q6 0 9 5 3-6 10-7"/>
-  </g>
-  <path fill="#378284" opacity=".55" d="M100 210v-63h80v-28h62v35h76v-42h13v35h24v-17h31v19h12v-27h23v34h20v-23h26v13h22v-40h17v37h12v9h14v-19h20v27h35v-13h16v-23h20v30h30v-33h18v13h22v-9h25v-27h22v29h68v-12h48v90Z"/>
-  <use href="#block" transform="translate(282 202) scale(1.4 1.5)"/>
-  <use href="#block" transform="translate(350 202) scale(1.3 1.8)"/>
-  <use href="#block" transform="translate(435 202) scale(.95 1.25)"/>
-  <use href="#block" transform="translate(485 202) scale(1.1 .66)"/>
-  <use href="#block" transform="translate(649 202) scale(1.05 1.14)"/>
-  <use href="#block" transform="translate(742 202) scale(1.1 1.57)"/>
-  <use href="#block" transform="translate(801 202) scale(1.33 2.15)"/>
-  <!-- Curved tower, cantilevered observation deck -->
-  <path fill="#135469" d="M392 204Q405 136 400 78l18-25q27 17 14 151Z"/>
-  <path fill="#247780" d="M417 54q29 17 15 150h-14Z"/>
-  <path fill="url(#stripes)" d="M396 204Q409 136 403 78l15-22q23 22 11 148Z"/>
-  <path stroke="#ffc479" stroke-width="2.5" d="M418 54q27 17 14 151"/>
-  <path fill="#123e55" d="m407 102 51-5-26 13Z"/><ellipse fill="#ffce80" cx="432" cy="98" rx="26" ry="3"/>
-  <!-- Stepped office tower -->
-  <path stroke="#f9d492" stroke-width="2" d="M709 9v50"/>
-  <path fill="#105263" d="M680 205V95h10V64h7V44h8V28h8v32h8v19h8v32h10v94Z"/>
-  <path fill="#093a55" d="M680 205V95h10V64h7V44h8V28h4v177Z"/>
-  <path stroke="#6fc5b1" stroke-width="2" d="M685 99V204M694 66v130M701 48v150M707 29v166M717 63v141M724 83v119M733 116v85"/>
-  <path stroke="#ffd597" stroke-width="2" d="M713 30v32m8-1v20m8-2v35m10-3v71"/>
-  <path fill="url(#lights)" opacity=".75" d="M697 68h23v132h-23z"/>
-  <path fill="#113e51" d="M240 203v-56h48v14h21v-53h32v64h32v-36h22v28h25v-24h29v-6h27v52h19v-25h22v7h33v30h61v-35h31v14h25v-24h27v-15h22v60h28v-73h29v9h13v-26h28v13h13v-36h53v134Z"/>
-  <path fill="url(#lights)" d="M315 116h22v63h-22zM425 147h17v44h-17zM453 139h19v44h-19zM671 155h19v39h-19zM747 130h21v66h-21zM796 112h14v51h-14z"/>
-  <path fill="url(#river)" d="M0 200h880v60H0z"/>
-  <path fill="#ffd282" opacity=".92" d="m540 202 97 1-8 3-32 1 54 4-14 2-75 1 51 4-30 2-76 1 26 3 96 1-28 3-72 2 8 3 17 2-57 2 20 3 53-1-8 4-24 2-50 4 71 2-3 2-69 7h-55l77-13-43-1 58-9-42-5 47-6-42-2 55-7-42-2 77-4-25-4 41-1Z"/>
-  <path stroke="#71d7c1" opacity=".83" stroke-width="2" d="M379 207h48m-84 8h62m27 2h42m-174 8h70m69 13h45m-69 9h48m200-39h43m-12 6h44m-87 2h31m25 8h42m-88 6h30m6 15h68m-102 6h26m-270-26h40"/>
-  <g transform="translate(10 0)">
-    <use href="#cable" transform="translate(535 180) scale(.78)"/>
-    <use href="#cable" transform="translate(646 180) scale(.52)"/>
-    <path stroke="#103d4f" stroke-width="6" d="M301 187Q513 172 802 184"/>
-    <path stroke="#ffcf80" stroke-width="2" d="M301 183Q513 168 802 180"/>
-    <path stroke="#103d4f" stroke-width="7" d="M487 181v23m103-25v24m109-22v23"/>
-  </g>
-  <g class="ferry">
-    <path fill="#103747" d="m625 225 67-1-11 8h-50Z"/>
-    <path fill="#fff2bf" d="M635 224v-8h38l9 8Z"/>
-    <path stroke="#1e5866" stroke-width="4" stroke-dasharray="4 2" d="M638 220h34"/>
-    <path fill="#ff9560" d="M645 216v-5h11v5Z"/><path stroke="#ffe9b5" d="M680 233h35m-15 3h32"/>
-  </g>
-  <path fill="#062f3e" d="M0 260V145q130-12 240 15t165 42q-30 5-75 4t-124 54Zm880 0v-98q-89 0-123 47l41 9-25 5-62 8-67 29Z"/>
-  <g color="#062f3e">
-    <use href="#palm" transform="translate(848 218) scale(1.32)"/>
-    <use href="#palm" transform="translate(807 217) scale(-.82 .9)"/>
-    <use href="#palm" transform="translate(323 200) scale(-.84 .94)"/>
-  </g>
-  <path fill="#0d5553" d="M880 260H684q20-17 62-14-14-16-32-16 28-4 51 9-3-18-19-32 34 6 41 28 11-21 25-26-10 12-9 23 25-19 38-13-15 5-18 15 36-16 57-15Z"/>
-  <path fill="url(#blend)" d="M0 0h485v260H0z"/>
-</svg>
-          <svg class="sky-ride" aria-hidden="true" viewBox="0 0 215 188" fill="none">
-            <g><use href="#airship" transform="translate(65 106) scale(.76)"/></g>
-            <g class="distant"><use href="#airship" transform="translate(157 76) scale(.37)"/></g>
-          </svg>
-        </div>
+        <svg class="cape" aria-hidden="true" viewBox="0 0 1100 260" fill="none" preserveAspectRatio="none"><use href="#capeScene"/></svg>
         <div class="course-copy">
           <h1>Kinh tế học</h1>
           <p id="heroTotal"></p>
           <div class="quick">
+            <div id="resumeBox" class="hidden"></div>
             <button id="continueStudy" type="button"></button>
-            <button id="homeCards" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg> Thẻ nhớ</button>
-            <button id="quickReview" type="button" hidden></button>
+            <button id="miniExam" type="button" title="Làm một câu mỗi chuyên đề, chấm sau khi nộp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9M17 3v4h4"/></svg> Đánh giá 19 câu</button>
           </div>
+          <p id="resumeCaption" hidden></p>
         </div>
-        <button type="button" id="labLink" title="Thử dịch chuyển đường cầu" aria-label="Đồ thị cung cầu tương tác"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 7l13 10M6 17 19 7"/></svg><span>Đồ thị cung cầu</span> ↗</button>
       </section>
-      <button type="button" class="daily" id="homeGoal" title="Mở tiến độ và điều chỉnh mục tiêu">
-          <svg class="coast" viewBox="0 0 340 200" fill="none" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-
-  <use href="#shoreView"/>
-</svg>
-
-          <span class="daily-caption"></span>
-          <span class="daily-result"><strong class="daily-count"></strong> <span class="daily-limit"></span></span>
-          <span class="daily-track"><i></i></span>
-          <span class="daily-edit"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg> Sửa mục tiêu</span>
-        </button>
-      </div>
-      <section class="mission" aria-label="Công cụ ôn thi">
-        <button class="explore" id="viewAtlas"><svg class="atlas-icon" viewBox="0 0 64 60" fill="none" aria-hidden="true">
-  <g transform="rotate(23 32 31)"><circle cx="32" cy="6" r="4" stroke="#83522a" stroke-width="2"/>
-  <circle cx="32" cy="33" r="24" fill="#dc8633" stroke="#955020" stroke-width="1.7"/><circle cx="32" cy="31" r="24" fill="#ffcf62" stroke="#ab622d" stroke-width="1.8"/>
-  <circle cx="32" cy="31" r="19" fill="#fff9e2" stroke="#a45828" stroke-width="1.6"/>
-  <path d="M16 31h32M32 15v32M20 19l24 24M44 19 20 43" stroke="#d7b98c" stroke-width="1.7"/>
-  <path d="M32 13l6 18-6 18-6-18Z" fill="#176475"/><path d="M32 13l6 18H26Z" fill="#f55434"/><circle cx="32" cy="31" r="3" fill="#ffdc86" stroke="#83522a"/></g>
-  <path d="m54 4 1 4 4 1-4 1-1 5-1-5-4-1 4-1ZM6 37l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ed9325"/></svg><span>Bản đồ ôn tập<small id="atlasStatus">19 chuyên đề</small></span></button>
-        <button data-plan="calendar" class="orbit"><span class="planet" aria-hidden="true"><i></i></span>
-          <span class="plan-info"><strong id="planHeadline">Lịch ôn thi</strong><small id="planSub"></small></span>
-          <span id="dateBadge"></span><span class="plan-link"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg> Lịch ôn</span>
-        </button>
-        <button class="my-book" id="myBook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h14v18H6ZM3 7h5m-5 5h5m-5 5h5M12 7h5m-5 4h3"/></svg> Sổ lỗi <span id="bookCount" hidden></span></button>
-        <button data-plan="builder" class="build-link"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3ZM14 13h7v7h-7ZM3 14h7v7H3ZM17 3v7m-3-3.5h6"/></svg> Ghép đề thi</button>
-      </section>
-      <div id="resumeBox" class="resume-card hidden"></div>
+      <div id="repairStrip" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3 11a9 9 0 1 1 3 8"/></svg><span id="repairText"></span><button id="quickReview" type="button" hidden></button></div>
       <div class="library">
         <section id="picker" aria-label="Phạm vi ôn tập">
           <h2><span class="step-no">1</span>Chọn nội dung</h2>
@@ -2763,11 +3201,11 @@
 
           </div>
           <div class="count-presets" id="countPresets">
-            <button type="button" class="preset" data-count="10">10 câu</button>
-            <button type="button" class="preset" data-count="20">20 câu</button>
-            <button type="button" class="preset" data-count="30">30 câu</button>
-            <button type="button" class="preset" data-count="50">50 câu</button>
-            <button type="button" class="preset" data-count="100">100 câu</button>
+            <button type="button" class="preset" data-count="10" aria-label="10 câu">10<span> câu</span></button>
+            <button type="button" class="preset" data-count="20" aria-label="20 câu">20<span> câu</span></button>
+            <button type="button" class="preset" data-count="30" aria-label="30 câu">30<span> câu</span></button>
+            <button type="button" class="preset" data-count="50" aria-label="50 câu">50<span> câu</span></button>
+            <button type="button" class="preset" data-count="100" aria-label="100 câu">100<span> câu</span></button>
             <button type="button" class="preset active" id="presetAll" data-count="754">Tất cả</button>
           </div>
         </div>
@@ -2827,6 +3265,7 @@
           <div class="key-row">Tìm câu hỏi từ trang chủ<span><kbd>/</kbd></span></div>
           <div class="key-row">Xem câu tiếp hoặc câu trước khi ôn kết quả<span><kbd>J</kbd> <kbd>K</kbd></span></div>
           <div class="key-row">Gạch một phương án<span><kbd>X</kbd></span></div>
+          <div class="key-row">Rà bài hoặc đối chiếu đáp án<span><kbd>R</kbd></span></div>
           <div class="key-row">Cắm hoặc bỏ cờ phân vân<span><kbd>F</kbd></span></div>
           <div class="key-row">Lưu hoặc bỏ lưu câu<span><kbd>S</kbd></span></div>
           <div class="key-row">Đóng cửa sổ<span><kbd>E</kbd><kbd>s</kbd><kbd>c</kbd></span></div>
@@ -2862,6 +3301,14 @@
         <article class="q-card">
           <div class="topic-line"><span id="topicName"></span><span id="edition"></span>
             <span id="streak" hidden role="status"><svg class="flame" viewBox="0 0 32 36" aria-hidden="true"><path fill="#ff813f" d="M14 1c8 4 11 10 10 15 2-1 3-3 3-5 8 12 1 24-11 24S-2 23 5 12c0 2 1 4 3 5C7 10 16 8 14 1Z"/><path fill="#ffca4a" d="M16 10c1 7-10 9-8 17a9 9 0 0 0 17-5l-3 2c1-6-2-11-6-14Z"/><path fill="#fff9b6" d="M16 21c1 4-4 5-4 9a5 5 0 0 0 10-1c0-3-3-6-6-8Z"/></svg><b id="streakCount"></b><span>câu liên tiếp</span></span>
+            <label id="answerLayout">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3ZM14 4h7v6h-7ZM3 14h7v6H3ZM14 14h7v6h-7Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2m3 0h11M4 12h2m3 0h11M4 18h2m3 0h11"/></svg>
+              <select id="layoutChoice" aria-label="Bố cục đáp án">
+                <option value="auto">Tự động</option>
+                <option value="list">Một cột</option>
+                <option value="grid">Hai cột</option>
+              </select>
+            </label>
             <span id="paceAdvice" title="Thời gian còn lại chia cho số câu chưa trả lời" hidden></span>
             <span class="solve-clock" title="Thời gian làm câu này"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg><span id="solveTime">00:00</span></span></div>
           <div class="q-head">
@@ -2898,7 +3345,7 @@
             <button type="button" id="nextBtn" class="btn btn-primary">Câu tiếp →</button>
           </div>
         </article>
-        <p class="kbd-hint"><kbd>A</kbd> – <kbd>D</kbd> Chọn đáp án　 <kbd>Enter</kbd> Kiểm tra hoặc tiếp tục　 <kbd>X</kbd> Loại trừ　 <kbd>F</kbd> Cắm cờ　 <kbd>S</kbd> Lưu câu　 <kbd>←</kbd> <kbd>→</kbd> Chuyển câu</p>
+        <p class="kbd-hint"><kbd>A</kbd> – <kbd>D</kbd> Chọn đáp án　 <kbd>Enter</kbd> Kiểm tra hoặc tiếp tục　 <kbd>X</kbd> Loại trừ　 <kbd>F</kbd> Cắm cờ　 <kbd>R</kbd> Rà bài　 <kbd>S</kbd> Lưu câu　 <kbd>←</kbd> <kbd>→</kbd> Chuyển câu</p>
       </div>
       <aside class="quiz-side" id="sideDock">
         <div id="navigator" class="side-card">
@@ -2957,7 +3404,10 @@
           </form>
           <div id="palette" class="palette"></div>
           <div class="legend" id="mapKey"></div>
-          <button type="button" class="btn btn-soft" id="jumpEmpty">Đến câu chưa làm →</button>
+          <div class="map-actions">
+            <button type="button" id="reviewBefore"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4ZM8 8l1 1 2-2m3 1h2m-8 7 1 1 2-2m3 1h2"/></svg> Rà bài</button>
+            <button type="button" class="btn btn-soft" id="jumpEmpty">Câu trống →</button>
+          </div>
         </div>
       </aside>
       <dialog id="mapSheet" class="study-window" aria-label="Danh sách câu hỏi"></dialog>
@@ -2969,46 +3419,12 @@
     <header class="report-nav">
       <button type="button" id="homeBtn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Trang chủ</button>
       <strong>Kết quả bài làm</strong>
-          <div class="report-actions"><button class="type-btn icon-btn" type="button" aria-label="Phóng to nội dung" aria-pressed="false">Aa</button><button id="resultCards" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg> Ôn thẻ</button>
+          <div class="report-actions"><button class="type-btn icon-btn" type="button" aria-label="Phóng to nội dung" aria-pressed="false">Aa</button><button id="compareKeys" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4ZM8 8l1 1 2-2m3 1h2m-8 7 1 1 2-2m3 1h2"/></svg> Đáp án</button><button id="resultCards" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 2 6l13-4 1 3M8 8h14v13H8Z M12 13h6m-6 3h4"/></svg> Ôn thẻ</button>
         <button type="button" class="icon-btn theme-toggle" aria-label="Đổi giao diện sáng hoặc tối"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
     </header>
     <main class="result-wrap">
       <section class="score-card">
-        <svg class="summit" aria-hidden="true" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" fill="none">
-  <defs>
-    <linearGradient id="horizon" x2="0" y2="1"><stop stop-color="#087177"/><stop offset=".62" stop-color="#8ad9c0"/><stop offset="1" stop-color="#ffcb88"/></linearGradient>
-    <linearGradient id="sunrise" x2="0" y2="1"><stop stop-color="#fff7be"/><stop offset="1" stop-color="#ffa854"/></linearGradient>
-    <linearGradient id="fade"><stop stop-color="#063942"/><stop offset=".58" stop-color="#063942" stop-opacity="0"/></linearGradient>
-    <path id="pine" d="M0 0V-5H-7L-3-14H-6L-2-22H-4L0-35 5-22H3L7-14H4L9-5H2V0Z"/>
-  </defs>
-  <path fill="url(#horizon)" d="M0 0h400v240H0z"/>
-  <circle cx="304" cy="106" r="96" fill="#f7ffc5" opacity=".13"/>
-  <circle cx="304" cy="106" r="73" fill="#f7ffc5" opacity=".24"/>
-  <circle cx="304" cy="106" r="57" fill="url(#sunrise)"/>
-  <g fill="#e8f9ce">
-    <path opacity=".7" d="M101 81h126l-13-4h-24q-6-12-19-7-12-5-21 5h-22ZM318 75h82V61h-15q-13-13-27 3-13-4-19 5Z"/>
-    <path opacity=".64" d="M171 93h64l-20 3h-54Zm160 8h63l-34 4h-47Z"/>
-    <path d="M199 36l2 5 5 1-5 1-2 5-2-5-5-1 5-1ZM361 17l1 4 5 1-5 1-1 5-1-5-5-1 5-1ZM151 54l1 3 4 1-4 1-1 3-1-3-3-1 3-1Z"/>
-  </g>
-  <path stroke="#12565d" stroke-width="2.2" stroke-linecap="round" d="M226 53q6-1 10 4 2-6 9-7M215 43q4-1 7 3 2-4 6-5M380 85q5-1 9 4 1-5 7-7"/>
-  <path fill="#459797" d="M0 180 109 111 179 144 236 100 337 156 400 97V240H0Z"/>
-  <path fill="#1c757d" d="M0 177 126 133 159 147 198 112 247 151 303 130 343 161 400 118V240H0Z"/>
-  <path fill="#0a505d" d="M99 229 221 159 246 145 277 109 306 80 326 112 352 135 400 171V240H0Z"/>
-  <path fill="#208887" d="M306 80 294 122 307 119 270 164 243 172 205 211 103 232 221 159 246 145 277 109Z"/>
-  <path fill="#e1ffea" d="m250 141 27-32 29-29 20 32 22 19-22-11-12 2-13-15-20 24 5-17Z"/>
-  <path fill="#b5ded2" d="m306 80 20 32 22 19-22-11-12 2-13-15Z"/>
-  <path stroke="#143e4a" stroke-width="3" d="M306 81V30"/>
-  <path fill="#fb7145" d="M307 32c17 5 21-6 42 2l-9 9 9 11c-20-8-26 3-42-2Z"/>
-  <circle cx="306" cy="30" r="3" fill="#fff9db"/>
-  <path fill="#0b414c" d="M0 192 153 152 220 179 273 201 332 165 400 150V240H0Z"/>
-  <path fill="#092f3a" d="M0 187Q150 161 227 204t173-25v61H0Z"/>
-  <g fill="#092f3a">
-    <use href="#pine" transform="translate(385 194) scale(2.5)"/><use href="#pine" transform="translate(361 202) scale(2)"/><use href="#pine" transform="translate(343 204) scale(1.3)"/>
-    <use href="#pine" transform="translate(195 200) scale(1.55)"/><use href="#pine" transform="translate(211 206) scale(1.1)"/>
-  </g>
-  <path fill="#063942" d="M0 208q132-20 260 12t140-12v32H0Z"/>
-  <path fill="url(#fade)" d="M0 0h400v240H0z"/>
-</svg>
+        <div class="score-scene"><svg class="cape" aria-hidden="true" viewBox="0 0 1100 260" fill="none" preserveAspectRatio="none"><use href="#capeScene"/></svg></div>
         <div class="ring" id="scoreRing">
           <div class="ring-inner"><strong id="scorePct">0%</strong><span id="gradeTen"></span></div>
         </div>
@@ -3106,6 +3522,21 @@
   </section>
 </div>
 
+<dialog id="answerSheet" class="field-guide" aria-labelledby="sheetHeading">
+  <header><div><h2 id="sheetHeading">Rà bài</h2><p id="sheetIntro"></p></div>
+    <form method="dialog"><button aria-label="Đóng"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+  </header>
+  <div class="sheet-controls">
+    <div id="sheetTabs" role="group" aria-label="Lọc câu"></div>
+    <div class="sheet-tools">
+      <input type="search" autocomplete="off" placeholder="Số câu hoặc từ khóa…" id="sheetSearch" aria-label="Tìm số câu trong bài hoặc từ khóa">
+      <select id="sheetSort" aria-label="Thứ tự câu"><option value="order">Theo đề</option><option value="time">Lâu nhất</option><option value="chapter">Theo chương</option></select>
+    </div>
+  </div>
+  <div id="sheetColumns" class="sheet-line"><span>Câu</span><span>Nội dung</span><span>Đã chọn</span><span class="answer-only">Đáp án</span><span>Thời gian</span></div>
+  <div id="sheetList"></div>
+  <footer><span id="sheetTotal" role="status"></span><span id="sheetTimer"></span><form method="dialog"><button id="leaveSheet">Về bài làm</button></form></footer>
+</dialog>
 <dialog id="atlas" class="field-guide" aria-labelledby="atlasHeading">
   <header>
     <svg class="ridge" viewBox="0 0 540 180" fill="none" aria-hidden="true">
@@ -4836,6 +5267,8 @@ function renderHub() {
   const learned = readProgress();
   const pending = reviewQueue();
   $("#quickReview").hidden = !pending.size;
+  $("#repairStrip").hidden = !pending.size;
+  $("#repairText").textContent = "Câu cần ôn lại";
   $("#quickReview").textContent = `Ôn ${pending.size} câu sai`;
   $("#missed").textContent = pending.size ? `Luyện ${pending.size} câu cần ôn →` : "Chưa có câu cần ôn";
   $("#missed").disabled = !pending.size;
@@ -5243,8 +5676,11 @@ function tickSession() {
 }
 function updateQuestionTime() {
   const id = state.order[state.idx];
-  const live = !state.checked[id] && state.runSince ? Math.max(0,Date.now()-state.runSince) : 0;
-  $("#solveTime").textContent = formatTime((state.spent[id] || 0)+live);
+  $("#solveTime").textContent = formatTime(questionTime(id));
+}
+function questionTime(id) {
+  const running = !state.finished && id===state.order[state.idx] && !state.checked[id] && state.runSince;
+  return (state.spent[id] || 0) + (running ? Math.max(0,Date.now()-state.runSince) : 0);
 }
 function streakFor(ids) {
   let current = 0, best = 0;
@@ -5450,6 +5886,7 @@ function stopTimer() {
 function expireIfNeeded() {
   if (!state?.limitMs || state.finished || $("#quizScreen").classList.contains("hidden") || elapsedMs()<state.limitMs) return false;
   state.expired = true;
+  if (answerSheet.open) answerSheet.close();
   if (modalResolver) closeModal(false);
   closeMap();
   finishQuiz();
@@ -5479,6 +5916,7 @@ function updateTimer() {
     }
   }
   el.textContent = formatTime(timed ? Math.ceil(remaining/1000)*1000 : ms);
+  if (answerSheet.open && !state.finished) updateSheetTimer();
 }
 $("#examLimit").onchange = ()=>$("#examOptions small").hidden = !Number($("#examLimit").value);
 $("#mixLimit").onchange = ()=>$("#mixHint").textContent = Number($("#mixLimit").value)
@@ -5564,6 +6002,7 @@ function renderQuestion(autoPending) {
   $("#edition").textContent = q.edit ? "Đã hiệu chỉnh" : q.lesson ? "Vừa bổ sung" : "";
   updateDraft(q);
   $("#qText").innerHTML = promptHtml(q);
+  applyAnswerLayout(q);
 
   const order = state.optsOrder[q.id];
   $("#options").innerHTML = order.map((orig, i) => {
@@ -6148,26 +6587,24 @@ $("#reviewList").addEventListener("click", e => {
 function refreshResumeBox() {
   const box = $("#resumeBox");
   const saved = loadSaved();
-  if (!saved) { box.classList.add("hidden"); box.innerHTML = ""; return; }
-  const label = esc(saved.customLabel || (saved.scope.startsWith("c") && saved.scope !== "c0"
-    ? `Chương ${Number(saved.scope.slice(1))}` : scopeLabel(saved.scope)));
-  const total = saved.order.length;
-  const done = answeredCount(saved);
-  const position = saved.finished ? correctCount(saved) : done;
-  if (saved.finished) {
-    const correct = position;
-    box.innerHTML = `<div><b>${label} · Đã nộp</b><small>${correct}/${total} câu đúng · ${done}/${total} đã trả lời</small></div>
-      <button type="button" class="btn btn-soft btn-sm" data-resume="review">Xem lại</button>`;
-  } else {
-    box.innerHTML = `<div><b>${label} · ${modeLabel(saved.mode)}</b><small>${done}/${total} câu đã trả lời${saved.limitMs ? " · Còn "+formatTime(saved.limitMs-saved.timeBase) : ""}</small></div>
-      <button type="button" class="btn btn-soft btn-sm" data-resume="continue">Tiếp tục</button>`;
-  }
-  const meter = document.createElement("progress");
-  meter.setAttribute("aria-label",saved.finished ? "Tỷ lệ câu đúng" : "Tiến độ bài dở");
-  meter.max = total;
-  meter.value = position;
-  box.firstElementChild.append(meter);
-  box.classList.remove("hidden");
+  $("#miniExam").hidden = !!saved;
+  box.classList.toggle("hidden",!saved);
+  box.replaceChildren();
+  $("#resumeCaption").hidden = !saved;
+  if (!saved) return;
+  const done = answeredCount(saved), total = saved.order.length;
+  const label = saved.customLabel || (saved.scope.startsWith("c") && saved.scope !== "c0"
+    ? `Chương ${Number(saved.scope.slice(1))}` : scopeLabel(saved.scope));
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.resume = saved.finished ? "review" : "continue";
+  button.textContent = saved.finished ? "Xem bài vừa nộp" : "Tiếp tục làm bài →";
+  box.append(button);
+  const result = saved.finished ? `${correctCount(saved)}/${total} câu đúng` : `Đã làm ${done}/${total} câu`;
+  const left = !saved.finished && saved.limitMs ? " · Còn "+formatTime(saved.limitMs-saved.timeBase) : "";
+  const caption = $("#resumeCaption");
+  caption.title = caption.textContent = `${label} · ${result}${left}`;
+  button.setAttribute("aria-label",button.textContent+" · "+caption.title);
 }
 function backHome() {
   if (expireIfNeeded()) return;
@@ -6259,7 +6696,7 @@ function renderPicker() {
   const added = scope[0] === "n";
   const learned = readProgress();
   renderProgress();
-  $("#heroTotal").textContent = `${pools.get("c0").length} câu ôn tập  ·  16 đề  ·  6 chương lý thuyết`;
+  $("#heroTotal").innerHTML = `${pools.get("c0").length} câu ôn tập · 16 đề<span> · </span><br>6 chương lý thuyết`;
   $("#newTotal").textContent = pools.get("n0").length;
   const best = new Map();
   for (const rec of loadHistory()) {
@@ -6434,7 +6871,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal(false);
     return;
   }
-  if ($("#atlas").open || $("#jot").open || $("#mapSheet").open || $("#notes").open || $("#searchDialog").open || e.ctrlKey || e.altKey || e.metaKey || !state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
+  if (answerSheet.open || $("#atlas").open || $("#jot").open || $("#mapSheet").open || $("#notes").open || $("#searchDialog").open || e.ctrlKey || e.altKey || e.metaKey || !state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
   const target = e.target;
   if (target instanceof Element && target.closest("input, textarea, select, #keys, [contenteditable='true']")) return;
 
@@ -6704,6 +7141,10 @@ function updateGoal(days=weekData(loadHistory())) {
     box.querySelector(".daily-limit").textContent = "/ "+goal+" câu";
     box.querySelector(".daily-caption").textContent = reached ? "Đã đạt mục tiêu" : "Mục tiêu hôm nay";
   }
+  $("#miniWeek").innerHTML = days.map(({day,count,key})=>{
+    const pct = Math.min(100,Math.round(100*count/goal));
+    return `<span title="${key} · ${count} câu" class="${count>=goal?"achieved":""}" style="--daily:${pct}%"><i></i>${day}</span>`;
+  }).join("");
   $("#goalPick").value = goal;
   $("#goalAdvice").textContent = reached ? "Bạn đã đạt mục tiêu hôm nay." : `Còn ${goal-count} câu để đạt mục tiêu.`;
 }
@@ -6974,7 +7415,8 @@ function refreshPlanLinks() {
   const count = groups.fix.length+groups.due.length;
   const next = remaining===null ? "Đặt ngày thi" : remaining===0 ? "Thi hôm nay" : `Còn ${remaining} ngày`;
   refreshAtlasLinks();
-  $("#dateBadge").textContent = next;
+  $("#dateBadge").textContent = remaining===null ? "" : next;
+  $(".orbit").title = next + " · " + count + " câu cần ôn";
   $("#planHeadline").textContent = count ? `${count} câu cần ôn hôm nay` : remaining===null ? "Lên lịch ôn thi" : "Lịch ôn của bạn";
   $("#planSub").textContent = count ? `${groups.fix.length} câu sai · ${groups.due.length} câu đến hạn` :
     groups.fresh.length ? `${groups.fresh.length} câu chưa từng đúng` : "Đã ôn đủ các câu đến hạn";
@@ -7305,8 +7747,7 @@ function readJournal() {
 let journal = readJournal(), jotId, visibleEntries = [];
 let atlasView = "route", routeChapter = 0, routes = [];
 function refreshAtlasLinks() {
-  const pending = reviewQueue().size;
-  $("#atlasStatus").textContent = pending ? `${pending} câu cần sửa` : "19 chuyên đề";
+  $("#atlasStatus").textContent = "19";
   $("#bookCount").hidden = !journal.size;
   $("#bookCount").textContent = journal.size;
 }
@@ -7519,26 +7960,35 @@ $("#trailDetail").onclick = e=>{
   const jump = e.target.closest("[data-route-question]");
   if (!jump) return;
   atlasWindow.close();
+  visitReviewedQuestion(Number(jump.dataset.routeQuestion));
+};
+function visitReviewedQuestion(id) {
   if ($("#reviewChapter").value || reviewFilter!=="all") {
     $("#reviewChapter").value = "";
     applyReview("all",false);
   }
-  const row = $(`[data-review="${jump.dataset.routeQuestion}"]`);
+  const row = $(`[data-review="${id}"]`);
   if (row.classList.contains("testing")) stopRecall(row);
   revealSolution(row,true);
   syncExpand();
   row.tabIndex=-1;
   row.focus({preventScroll:true});
   row.scrollIntoView({block:"start",behavior:"instant"});
-};
-$("#diagnose").onclick = async ()=>{
-  if (atlasView==="report") return setAtlas("route");
-  atlasWindow.close();
-  if (!await confirmReplace()) {atlasWindow.showModal();return;}
+}
+$("#diagnose").onclick = ()=>atlasView==="report" ? setAtlas("route") : assessTopics();
+$("#miniExam").onclick = assessTopics;
+$("#deskHome").onclick = ()=>window.scrollTo({top:0,behavior:"instant"});
+async function assessTopics() {
+  const fromAtlas = atlasWindow.open;
+  if (fromAtlas) atlasWindow.close();
+  if (!await confirmReplace()) {
+    if (fromAtlas) atlasWindow.showModal();
+    return;
+  }
   const ids=TOPICS.map(t=>shuffle(t.ids.slice())[0]);
   scope="c0";
   startQuiz("exam",true,true,ids,"Đánh giá 19 chuyên đề");
-};
+}
 $("#routeFilters").onclick = e=>{
   const btn = e.target.closest("[data-route-ch]");
   if (btn) {routeChapter=Number(btn.dataset.routeCh);drawRoutes();}
@@ -7569,6 +8019,129 @@ for (const dlg of [atlasWindow,jotWindow]) {
     if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom) dlg.close();
   });
 }
+
+
+
+for (const button of $$(".mast nav button,.mast #findBtn,.mast #helpBtn")){
+  const name = button.getAttribute("aria-label") || button.querySelector("span")?.textContent;
+  if (name) {
+    button.setAttribute("aria-label",name);
+    if (!button.title) button.title = name;
+  }
+}
+if ("ResizeObserver" in window) {
+  const horizon = new ResizeObserver(entries=>{
+    for (const {target,contentRect:{width,height}} of entries) {
+      if (width && height) target.style.setProperty("--sun-width",1100*height/(260*width));
+    }
+  });
+  for (const scene of $$(".cape")) horizon.observe(scene);
+}
+
+/* Keep answer order unchanged when switching between the list and grid. */
+const LAYOUT_KEY = "ktvm-answer-layout";
+const layoutChoice = $("#layoutChoice");
+try {
+  const saved = localStorage.getItem(LAYOUT_KEY);
+  if (["grid","list"].includes(saved)) layoutChoice.value = saved;
+} catch {}
+function applyAnswerLayout(q) {
+  const grid = layoutChoice.value==="grid" || (layoutChoice.value==="auto" && q.opts.every(t=>t.length<=52));
+  $("#options").classList.toggle("tiles",grid);
+  $("#answerLayout").classList.toggle("grid",grid);
+  layoutChoice.title = "Bố cục đáp án · " + layoutChoice.selectedOptions[0].textContent;
+}
+layoutChoice.onchange = ()=>{
+  try { localStorage.setItem(LAYOUT_KEY,layoutChoice.value); } catch {}
+  applyAnswerLayout(currentQ());
+};
+
+/* The sheet uses the same display letters as the current attempt.
+   The answer key and grading are only evaluated after submission. */
+const answerSheet = $("#answerSheet");
+let sheetFilter, sheetRows;
+function updateSheetTimer(){
+  $("#sheetTimer").textContent = state.finished ? "" : (state.limitMs ? "Còn " : "")+$("#timer").textContent;
+  $("#sheetTimer").classList.toggle("ending",!state.finished && $(".timer").classList.contains("urgent"));
+}
+function openSheet() {
+  if (!state || answerSheet.open || expireIfNeeded()) return;
+  closeMap();
+  stopCountdown();
+  const graded=state.finished;
+  answerSheet.classList.toggle("graded",graded);
+  $("#sheetHeading").textContent = graded ? "Đối chiếu đáp án" : "Rà bài trước khi nộp";
+  $("#sheetIntro").textContent = graded ? "Chọn một câu để xem lời giải." : "Chọn một câu để quay lại làm bài.";
+  $("#leaveSheet").textContent = graded ? "Về kết quả" : "Tiếp tục làm bài";
+  $("#sheetSearch").value="";
+  $("#sheetSort").value="order";
+  sheetFilter="all";
+  sheetRows=state.order.map((id,i)=>{
+    const q=byId.get(id), ans=state.answers[id]||[];
+    const kind=graded ? resultKind(id) : ans.length ? "picked" : "empty";
+    return {id,n:i+1,q,kind,flag:!!state.flags?.[id],time:questionTime(id),
+      selected:ans.length ? displayLetters(id,ans) : "–",
+      key:graded ? displayLetters(id,q.a) : "",
+      query:normalizeSearch(q.q+" "+sourceLabel(id))};
+  });
+  const tabs = graded ? [["wrong","Sai"],["empty","Trống"],["correct","Đúng"]] : [["empty","Trống"],["picked","Đã chọn"]];
+  tabs.unshift(["all","Tất cả"]);
+  if (sheetRows.some(r=>r.flag)) tabs.push(["flags","Cờ"]);
+  $("#sheetTabs").innerHTML = tabs.map(([key,name])=>`<button data-sheet-filter="${key}">${name} <b>${sheetRows.filter(r=>sheetMatches(r,key)).length}</b></button>`).join("");
+  updateSheetTimer();
+  drawSheet();
+  answerSheet.showModal();
+  $("#sheetList").scrollTop=0;
+}
+function sheetMatches(row,key) {
+  return key==="all" || (key==="flags" ? row.flag : row.kind===key);
+}
+function drawSheet() {
+  const query = normalizeSearch($("#sheetSearch").value);
+  const index = query.match(/^(?:cau *)?(\d+)$/);
+  const rows = sheetRows.filter(row=>sheetMatches(row,sheetFilter) && (index ? row.n===Number(index[1]) : row.query.includes(query)));
+  const sort=$("#sheetSort").value;
+  if(sort==="time") rows.sort((a,b)=>b.time-a.time);
+  if(sort==="chapter") rows.sort((a,b)=>a.q.ch-b.q.ch);
+  for (const btn of $$("#sheetTabs button")) btn.setAttribute("aria-pressed",btn.dataset.sheetFilter===sheetFilter);
+  $("#sheetTotal").textContent = `${rows.length}/${sheetRows.length} câu`;
+  $("#sheetList").innerHTML = rows.map(({n,id,q,flag,kind,selected,key,time})=>{
+    const label = {wrong:"Sai",correct:"Đúng",empty:"Trống",picked:"Đã chọn"}[kind];
+    return `<button class="sheet-line ${kind}" data-sheet-row="${n-1}">
+        <span class="row-number">${n}</span>
+        <span class="row-copy"><small>Ch. ${q.ch} · ${sourceLabel(id)}${flag?' <em>⚑ Cờ</em>':""}</small><span>${fmt(q.q)}</span></span>
+        <b aria-label="${label} · ${selected}">${selected}</b>
+        ${state.finished ? `<b class="key-answer" aria-label="Đáp án ${key}">${key}</b>` : ""}
+        <span class="row-time">${time ? durationText(time) : "–"}</span>
+      </button>`;
+  }).join("") || '<p>Không có câu phù hợp. Hãy đổi bộ lọc hoặc từ khóa.</p>';
+  $("#sheetList").scrollTop = 0;
+}
+$("#sheetTabs").onclick = e=>{
+  const btn=e.target.closest("[data-sheet-filter]");
+  if (btn) {sheetFilter=btn.dataset.sheetFilter;drawSheet();}
+};
+$("#sheetList").onclick = e=>{
+  const btn=e.target.closest("[data-sheet-row]");
+  if (!btn || expireIfNeeded()) return;
+  const idx=Number(btn.dataset.sheetRow);
+  answerSheet.close();
+  if (state.finished) visitReviewedQuestion(state.order[idx]);
+  else goTo(idx);
+};
+$("#sheetSearch").oninput=drawSheet;
+$("#sheetSort").onchange=drawSheet;
+$("#reviewBefore").onclick=openSheet;
+$("#compareKeys").onclick=openSheet;
+answerSheet.addEventListener("keydown",e=>e.stopPropagation());
+answerSheet.addEventListener("close",()=>{if (!answerSheet.open) {sheetRows=[];$("#sheetList").replaceChildren();}});
+document.addEventListener("keydown",e=>{
+  if (e.key.toLowerCase()!=="r" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || $("dialog[open]") ||
+      !$("#modal").classList.contains("hidden") || !$("#startScreen").classList.contains("hidden") ||
+      e.target.closest("input,select,textarea,[contenteditable]")) return;
+  e.preventDefault();
+  openSheet();
+});
 
 
 /* ---------- Boot ---------- */

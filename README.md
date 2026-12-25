@@ -2,6 +2,14 @@
 
 [Mở trang ôn tập](https://dinhquochihi.github.io/quiz/) hoặc mở `index.html` cùng thư mục `fonts`.
 
+## Từ lúc chọn bài đến lúc xem điểm
+
+- Trên máy tính, thanh bên tập hợp công cụ ôn thi và mục tiêu trong ngày. Trên điện thoại, dùng thanh dưới để chuyển giữa Trang chủ, Bản đồ, Lịch ôn, Tiến độ và Công thức. Chạm vào dòng tên chương để đổi nội dung ôn.
+- Chọn **Luyện nhanh** hoặc **Đánh giá 19 câu** trên trang chủ. Khi có bài đã lưu, nút đánh giá nhường chỗ cho **Tiếp tục làm bài** hoặc **Xem bài vừa nộp**. Bạn vẫn có thể bắt đầu bài đánh giá trong Bản đồ ôn tập.
+- Trên màn hình rộng, dùng biểu tượng bố cục bên cạnh thời gian từng câu để chọn **Một cột**, **Hai cột** hoặc **Tự động**. Tự động xếp các đáp án ngắn thành hai cột. Trình duyệt lưu lựa chọn này. Điện thoại luôn dùng một cột. Thứ tự A–D giữ nguyên khi đổi bố cục.
+- Trước khi nộp, mở **Rà bài** trong danh sách câu hoặc nhấn **R**. Bạn có thể lọc câu trống, câu đã chọn hoặc câu có cờ, tìm theo số thứ tự hoặc từ khóa không dấu và sắp xếp theo chương hoặc thời gian làm. Chọn một dòng để quay lại câu đó. Đồng hồ thi vẫn chạy khi bảng mở.
+- Sau khi nộp, chọn **Đáp án** hoặc nhấn **R** để đối chiếu lựa chọn với đáp án đúng theo thứ tự của bài vừa làm. Lọc **Sai** hoặc **Trống** rồi chọn một dòng để đọc lời giải.
+
 ## Bản đồ ôn tập
 
 - Bắt đầu bằng **Bản đồ ôn tập → Đánh giá 19 câu**. Mỗi lượt lấy ngẫu nhiên một câu từ mỗi chuyên đề của cả 5 chương có bài tập. Bài được trộn và chỉ chấm khi nộp. Kết quả một câu của mỗi dạng giúp chọn phần ôn tiếp, chưa đủ để đánh giá mức thành thạo.
@@ -19,7 +27,7 @@
 
 ## Lên lịch và thi thử
 
-- Chọn **Lịch ôn** và đặt ngày thi. Số câu gợi ý mỗi ngày bằng số câu chưa từng làm đúng chia cho số ngày còn lại trước ngày thi, làm tròn lên. Con số này khác mục tiêu lượt làm mỗi ngày ở ngọn hải đăng. Lịch chỉ hiện trên trang, lưu trong trình duyệt của thiết bị.
+- Chọn **Lịch ôn** và đặt ngày thi. Số câu gợi ý mỗi ngày bằng số câu chưa từng làm đúng chia cho số ngày còn lại trước ngày thi, làm tròn lên. Con số này khác mục tiêu lượt làm mỗi ngày trong Tiến độ. Lịch chỉ hiện trên trang, lưu trong trình duyệt của thiết bị.
 - **Ôn kết hợp** ưu tiên câu sai và câu đến hạn, dành chỗ cho câu mới khi bạn đặt ngày thi. Bạn có thể chọn riêng một nhóm để luyện hoặc lật thẻ. Hôm nay gồm cả câu quá hạn. Biểu đồ dự báo không tính câu mới và sẽ thay đổi khi nộp bài.
 - Sau khi nộp, câu làm sai cần ôn ngay. Mỗi lần làm đúng vào hoặc sau ngày hẹn, khoảng cách tới lượt sau tăng theo các mốc 1, 3, 7, 14 và 30 ngày. Làm lại sớm không tăng bậc. Nếu trả lời đúng nhưng vẫn cắm cờ, lần ôn sau là ngày mai. Câu bỏ trống không thay đổi lịch. Những câu đã làm đúng trước khi có tính năng này được xếp vào nhóm đến hạn. Xóa thống kê sẽ xóa lịch từng câu và giữ ngày thi.
 - **Ghép đề thi** chọn một hoặc nhiều chương có câu hỏi. Số câu được chia đều nhất có thể, mỗi chương đã chọn có ít nhất một câu. Khi một chương hết câu, phần còn lại chia cho các chương khác. Đề ghép trộn câu, không lặp câu và giữ thứ tự đáp án ở các câu cần thiết.
@@ -28,7 +36,7 @@
 
 ## Mục tiêu và tiến độ
 
-- Bấm vào hình ngọn hải đăng trên trang chủ hoặc trang kết quả để đổi mục tiêu trong ngày. Mặc định là 20 câu, có thể chọn từ 5 đến 100 câu.
+- Bấm vào **Mục tiêu hôm nay** trên trang chủ hoặc trang kết quả để đổi mục tiêu trong ngày. Mặc định là 20 câu, có thể chọn từ 5 đến 100 câu.
 - Mỗi câu đã trả lời trong bài nộp được tính một lượt vào ngày nộp theo giờ của thiết bị. Câu trống và thẻ nhớ không tính. Các lần làm lại được tính vào mục tiêu hằng ngày. Tiến độ theo chương vẫn chỉ tính một lần cho mỗi câu đã làm đúng.
 - Biểu đồ 7 ngày được khởi tạo từ lịch sử còn lưu và tiếp tục đếm độc lập với giới hạn 50 bài. Trong **Tiến độ → Lịch sử làm bài**, bấm **Ôn câu sai** để luyện lại các câu đã sai trong một lượt nộp cụ thể.
 - Nút **Aa** trên màn hình làm bài, xem kết quả và thẻ nhớ thay đổi cỡ chữ. Cỡ chữ và mục tiêu được lưu trên trình duyệt.
