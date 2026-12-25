@@ -2263,6 +2263,229 @@
   }
 
 
+
+  /* Topic practice, explanations and private notes */
+  .large-type .lesson-text,.large-type #conceptHint div{font-size:18px}
+  .chapter-route,.peer-cards{background:none;border:0;padding:5px 0;color:var(--accent);font-size:13px;font-weight:850;cursor:pointer}
+  .peer-cards{margin-left:auto}
+  .chapter-route{display:block;padding:0 0 6px}
+  .chapter-route:hover,.peer-cards:hover{text-decoration:underline}
+  #journalEntries article:only-child{grid-column:1/-1}
+  .route-links{max-height:88px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;margin:0 0 13px;scrollbar-width:thin}
+  .route-links button{font-size:13px;min-height:38px;border:1px solid var(--line);background:var(--surface);padding:5px 10px}
+  .route-links .correct{background:var(--green-soft);color:var(--green)}
+  .route-links .wrong{background:var(--red-soft);color:var(--red)}
+  .route-links .empty{background:var(--amber-soft);color:var(--amber)}
+  .mission{background:linear-gradient(104deg,var(--amber-soft),var(--surface) 38%,var(--haze));border-color:var(--line);gap:15px}
+  .mission .explore,.mission .my-book,#reportTopics{display:flex;align-items:center;text-align:left;gap:10px;background:none;color:var(--text);padding:0;border-radius:10px}
+  .mission .explore{padding-right:24px;position:relative;font-size:17px;font-weight:930}
+  .explore:after{position:absolute;content:"";height:33px;width:1px;background:var(--line);right:0}
+  #atlasStatus,#focusCopy{display:block;color:var(--muted);font-size:13px;font-weight:690}
+  .atlas-icon{width:53px;height:48px;transition:transform .28s}
+  .explore:hover .atlas-icon{transform:rotate(18deg)}
+  .mission .my-book,.mission .plan-link{color:var(--orbit);font-size:14px;border:1px solid var(--line);padding:0 14px;background:var(--surface);height:42px}
+  .mission .my-book:hover,.mission .explore:hover{color:var(--accent)}
+  #bookCount{font-size:12px;color:var(--orbit);background:var(--haze);padding:2px 6px;border-radius:7px}
+  .mission .orbit{gap:10px}
+  #reportTopics{width:100%;padding:15px 13px;border:1px solid var(--line);background:linear-gradient(115deg,var(--accent-soft),var(--surface));margin:0 0 13px;border-radius:16px;cursor:pointer;color:var(--accent-2)}
+  #reportTopics:hover{border-color:var(--accent)}
+  #reportTopics strong{margin-left:auto}
+  #reportTopics svg{flex:none}
+  #focusCopy{margin-top:3px;font-size:12px}
+  #focusTitle{font-weight:890;font-size:15px}
+  #conceptHint{margin:0 0 15px;color:var(--amber);font-size:14px}
+  #conceptHint[hidden],.field-guide [hidden]{display:none!important}
+  #conceptHint summary,.brief summary,#journalEntries summary{font-weight:830;cursor:pointer;width:fit-content}
+  #conceptHint summary{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--amber-soft);border-radius:10px;list-style:none}
+  #conceptHint summary:after{content:"＋";margin-left:4px}
+  #conceptHint[open] summary:after{content:"−"}
+  #conceptHint[open]{background:var(--amber-soft);padding:5px;border-radius:13px}
+  #conceptHint div{padding:0 11px 8px;line-height:1.6;color:var(--text)}
+  .walkthrough,.solution .reason,#feedback .reason,#cardBody .reason{background:var(--surface);margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--text);font-size:15px;line-height:1.62;text-align:left;overflow-wrap:anywhere}
+  .solution :is(.walkthrough,.reason){background:var(--surface-2);border:0}
+  .brief:not([open]){padding:7px 11px;background:var(--surface);width:fit-content}
+  .brief summary,#journalEntries summary{color:var(--accent);font-size:14px}
+  .brief[open] summary{margin-bottom:9px}
+  .lesson-label,.lesson-tools,.note-trigger{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .lesson-label{margin-bottom:7px;font-size:14px}
+  .lesson-label b{font-weight:940;color:var(--accent-2)}
+  .lesson-label span{font-weight:760;font-size:12px;line-height:1.4;color:var(--orbit);background:var(--haze);padding:3px 8px;border-radius:7px}
+  .lesson-tools{margin-top:10px}
+  .note-trigger,.field-guide .memo-actions button{padding:6px 10px;min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:13px;color:var(--accent-2);font-weight:820}
+  .note-trigger svg{width:16px;height:16px}
+  .note-trigger:hover{background:var(--accent-soft)}
+  .field-guide{width:min(900px,96vw);max-width:none;max-height:94dvh;padding:0;overflow:hidden;color:var(--text);border:0;border-radius:23px;background:var(--surface);box-shadow:0 30px 120px #041b305c}
+  .field-guide[open]{display:flex;flex-direction:column}
+  .field-guide::backdrop{background:#02172caa;backdrop-filter:blur(6px)}
+  html:has(.field-guide[open]){overflow:hidden}
+  .field-guide button{border:0;cursor:pointer;color:var(--text);background:none;font-weight:810;border-radius:10px;font-size:14px}
+  .field-guide button:disabled{opacity:.45;cursor:default}
+  .field-guide button:not(:disabled):hover{filter:brightness(.94);box-shadow:0 2px 12px #1938471c}
+  .field-guide :is(input,select,textarea){background:var(--surface-2);border:1px solid var(--line);border-radius:10px;min-width:0;min-height:40px;padding:8px 10px;color:var(--text);font:720 14px "Nunito Variable",sans-serif}
+  #atlas header{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;background:#ffe3b3;min-height:clamp(108px,17vh,151px);padding:0 28px;overflow:hidden;color:#4c2b23}
+  .ridge{position:absolute;z-index:-1;height:100%;right:0;bottom:0}
+  #atlas h2{font-size:32px;line-height:1.25;font-weight:980;margin:0}
+  #atlasIntro{font-weight:750;max-width:50%;line-height:1.45;margin:6px 0 0;font-size:15px}
+  #atlas header form{position:absolute;top:12px;right:13px}
+  #atlas header button,#cancelJot{color:inherit;background:#fff8e9cb;border-radius:50%;width:37px;height:37px;display:grid;place-items:center}
+  #atlasTabs,#atlasTabs button,#atlasFooter,.trail-head,#routeFilters,.trail-numbers,.jot-title,.jot-actions,#journalTools,.journal-caption,.memo-head,.memo-actions{display:flex;align-items:center;gap:9px}
+  #atlasTabs{border-bottom:1px solid var(--line);gap:15px;padding:0 24px}
+  #atlasTabs button{border-radius:0;min-height:49px;padding:0 6px;border-bottom:3px solid transparent;color:var(--muted);font-size:15px}
+  #atlasTabs [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+  #atlasScroll,#jot{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #atlasMap,#journal{padding:18px 24px}
+  .trail-head,#atlasFooter,.jot-actions,.jot-title,.journal-caption,.memo-actions{justify-content:space-between}
+  #routeFilters{gap:5px}
+  #routeFilters button{background:var(--surface-2);color:var(--muted);padding:0 14px;height:37px}
+  #routeFilters button[aria-pressed=true]{background:var(--solid);color:white}
+  #routeLayout{display:grid;grid-template-columns:1.08fr 1fr;gap:18px;margin-top:14px}
+  #trail{min-width:0;max-height:clamp(345px,45dvh,438px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding-right:6px;scrollbar-color:var(--line) transparent}
+  #trail button{display:flex;align-items:center;text-align:left;gap:11px;border:1px solid var(--line);margin-bottom:6px;width:100%;min-height:62px;padding:8px 12px;border-radius:13px}
+  #trail button[aria-pressed=true]{color:var(--accent-2);border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 .5px var(--accent)}
+  #trail button:focus-visible{outline-offset:-3px}
+  .route-symbol{flex:none;display:grid;place-items:center;border-radius:10px;width:34px;height:34px}
+  .ch1{color:#93520b;background:#ffeacb}
+  .ch2{color:#03645e;background:#c1f5e7}
+  .ch3{color:#653eba;background:#eee6ff}
+  .ch4{color:#195fb3;background:#deedff}
+  .ch5{color:#af3156;background:#ffdfeb}
+  .route-name{flex:1;min-width:0}
+  .route-name b{font-size:14px;font-weight:830;line-height:1.32}
+  .rail-track{display:flex;overflow:hidden;height:5px;background:color-mix(in srgb,var(--muted) 15%,transparent);border-radius:4px;margin-top:6px}
+  .rail-track i{background:#149c7c}
+  .rail-track u{background:#f4775c}
+  .route-count{min-width:39px;font-size:14px;text-align:right}
+  .route-count small{display:block;font-size:11px;color:var(--muted)}
+  #trailDetail{background:linear-gradient(145deg,var(--surface-2),var(--surface));display:flex;flex-direction:column;border-radius:17px;border:1px solid var(--line);padding:19px;min-width:0}
+  .route-kicker{font-size:12px;letter-spacing:.8px;color:var(--accent);font-weight:900}
+  #trailDetail h3{font-size:21px;line-height:1.24;font-weight:920;margin:6px 0 13px}
+  .trail-numbers{gap:0;background:var(--surface);border-radius:12px;border:1px solid var(--line);padding:8px 0}
+  .trail-numbers span{font-size:12px;text-align:center;flex:1;color:var(--muted);font-weight:710}
+  .trail-numbers span+span{border-left:1px solid var(--line)}
+  .trail-numbers b{display:block;font-weight:950;color:var(--accent);font-size:21px}
+  .trail-numbers span:nth-child(2) b{color:var(--red)}
+  .trail-numbers span:nth-child(3) b{color:var(--muted)}
+  #trailDetail p{margin:12px 0 16px;font-size:14px;line-height:1.55;font-weight:630}
+  .route-controls{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .route-controls button,#exportBook,.memo-empty button{background:var(--accent-soft);color:var(--accent-2);height:40px;padding:0 10px}
+  #startRoute,#saveJot,#drillBook{background:linear-gradient(105deg,var(--solid),#01816f);color:white;grid-column:1/-1;min-height:44px;padding:8px 14px}
+  #atlasFooter{padding:13px 24px;border-top:1px solid var(--line);font-size:14px;font-weight:690;color:var(--muted)}
+  #diagnose{color:var(--orbit);background:var(--haze);padding:11px 16px;white-space:nowrap}
+  #jot{width:min(490px,94vw);padding:23px}
+  .jot-title h2{display:flex;align-items:center;gap:9px;font-size:22px;margin:0;font-weight:920}
+  #cancelJot{background:var(--surface-2)}
+  #jotPrompt{max-height:17vh;overflow:auto;background:var(--surface-2);border-radius:12px;padding:12px;font-size:14px;line-height:1.5;margin:14px 0}
+  #jot label,#jotInfo{display:block;font-weight:820;font-size:14px;margin:12px 0 6px}
+  #jot select,#jotBody{width:100%}
+  #jot #jotBody{resize:vertical;font-size:16px;line-height:1.5;font-weight:600}
+  #jotInfo{color:var(--muted);font-weight:660;font-size:13px;margin:6px 0 16px}
+  #deleteJot{color:var(--red);background:var(--red-soft);padding:10px 12px}
+  #saveJot{margin-left:auto}
+  #journal{min-height:min(340px,48dvh)}
+  #journalQuery{flex:1}
+  .journal-caption{margin:16px 0 12px;font-size:14px;font-weight:800;color:var(--muted)}
+  #journalEntries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+  #journalEntries article{border:1px solid var(--line);border-radius:15px;padding:15px;overflow-wrap:anywhere}
+  .memo-head{color:var(--muted);font-weight:770;font-size:12px}
+  .memo-head span{padding:4px 8px;border-radius:7px;background:var(--haze);color:var(--orbit);flex:none}
+  #journalEntries article h3{font-size:15px;line-height:1.5;margin:12px 0}
+  #journalEntries article p{white-space:pre-wrap;background:var(--amber-soft);padding:9px 11px;border-radius:9px;line-height:1.5;font-size:15px}
+  #journalEntries details{font-size:14px;line-height:1.6}
+  .memo-actions{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+  #journalEntries .memo-empty{grid-column:1/-1;text-align:center;max-width:420px;margin:28px auto;line-height:1.6;color:var(--muted)}
+  .memo-empty svg{width:43px;height:43px;color:var(--accent)}
+  .memo-empty h3{margin:6px 0 0;color:var(--text)}
+  @media(max-width:1110px){
+    .mission,.mission .orbit{gap:9px}
+    #dateBadge{display:none}
+    .mission .explore{padding-right:13px}
+  }
+  @media(max-width:900px){
+    .mission .plan-link{display:none}
+    .mission .explore,.plan-info strong{font-size:15px}
+    .mission .my-book,.mission .build-link{padding-inline:10px;gap:5px}
+  }
+  @media(max-width:840px){
+    .mission{display:grid;grid-template-columns:1fr 1fr;padding:0;border:0;background:none;box-shadow:none;gap:7px}
+    .mission button{min-width:0}
+    .mission .explore,.mission .orbit{display:flex;gap:6px;height:64px;border:1px solid var(--line);border-radius:14px;padding:4px 7px;background:linear-gradient(118deg,var(--amber-soft),var(--surface))}
+    .mission .orbit{background:linear-gradient(118deg,var(--haze),var(--surface))}
+    .mission .planet{display:block;width:43px;height:42px;scale:.75}
+    .atlas-icon{width:40px;flex:none}
+    .mission .explore:after{display:none}
+    .mission .explore,.plan-info strong{font-size:14px;line-height:1.25}
+    #atlasStatus,#dateBadge{display:block;font-size:12px;margin-top:3px;color:var(--muted);padding:0;background:none}
+    .mission .orbit{display:grid;grid-template-columns:auto 1fr;row-gap:0;align-content:center}
+    .mission .planet{grid-row:1/3}
+    .mission .my-book{justify-content:center}
+    .plan-info small{display:none}
+    .mission .my-book,.mission .build-link{height:40px;font-size:14px}
+  }
+  @media(max-width:720px){
+    .field-guide{border-radius:19px}
+    #atlas header{min-height:104px;padding:0 16px}
+    #atlas h2{font-size:23px;max-width:78%}
+    #atlasIntro{font-size:13px;max-width:66%}
+    .ridge{right:-24px;mask-image:linear-gradient(90deg,transparent 26%,black 75%)}
+    #atlas header form{top:8px;right:8px}
+    #atlas header button{width:32px;height:32px}
+    #atlasTabs{padding:0 10px;gap:5px;justify-content:space-around}
+    #atlasTabs button{font-size:13px;gap:4px;justify-content:center;min-height:43px;padding-inline:3px}
+    #atlasTabs svg{width:16px}
+    #atlasMap,#journal{padding:11px}
+    #routeFilters{gap:3px}
+    #routeFilters button{height:35px;padding:0 7px;font-size:12px}
+    #routeSort{width:110px;font-size:12px;padding:4px;min-height:35px}
+    #routeLayout{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+    #trail{max-height:clamp(133px,24dvh,204px);padding-right:2px}
+    #trail button{min-height:51px;padding:6px 8px;gap:8px}
+    .route-name b{font-size:13px}
+    #trailDetail{padding:12px}
+    #trailDetail h3{font-size:17px;margin:3px 0 8px}
+    #trailDetail p{font-size:13px;margin:9px 0 11px}
+    .route-links{flex-wrap:nowrap;margin-bottom:8px}
+    .route-links button{flex:none}
+    #atlas:has(.route-links) #trail{max-height:clamp(117px,21dvh,188px)}
+    #atlas:has(.route-links) #atlasIntro{max-width:62%}
+    #trailDetail{scroll-margin-bottom:14px}
+    .trail-numbers{padding:6px 0}
+    .trail-numbers b{font-size:16px}
+    .route-controls{grid-template-columns:1.3fr 1fr .9fr;gap:5px}
+    .route-controls button,#startRoute{font-size:12px;line-height:1.2;padding:4px;grid-column:auto;height:auto;min-height:43px}
+    #atlasFooter{padding:10px 13px;font-size:12px}
+    #diagnose{padding:10px;font-size:13px}
+    #journalTools{flex-wrap:wrap;gap:7px}
+    #journalQuery{flex-basis:100%;font-size:16px}
+    #journalTag{flex:1}
+    #journalEntries{grid-template-columns:minmax(0,1fr)}
+    #jot{padding:16px}
+    .walkthrough,.solution .reason,#feedback .reason,#cardBody .reason{padding:11px 12px}
+    .memo-head{flex-wrap:wrap}
+    .lesson-label{gap:5px}
+  }
+  @media(max-width:395px){
+    .mission .planet{width:36px;height:37px;scale:.85}
+    .mission .atlas-icon{width:34px}
+    .mission .orbit,.mission .explore{padding:3px;gap:3px}
+    #routeFilters button{padding:0 5px}
+    #atlasTabs:has([data-view=report]:not([hidden])) svg{display:none}
+  }
+  @media(max-width:360px){
+    .mission .planet,.mission .atlas-icon{display:none}
+    .mission .explore,.mission .orbit{display:block;padding:6px 9px}
+    .mission .explore,.plan-info strong{font-size:13px}
+    #routeSort{width:84px}
+    #atlasTip{font-size:11px}
+  }
+  @media(max-height:520px){
+    #atlas header{min-height:54px}
+    #atlas h2{font-size:19px}
+    #atlasIntro,#atlasTip{display:none}
+    #atlasFooter{padding:4px 12px;justify-content:end}
+    #atlasTabs button{min-height:37px}
+  }
+
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
@@ -2451,10 +2674,18 @@
         </button>
       </div>
       <section class="mission" aria-label="Công cụ ôn thi">
+        <button class="explore" id="viewAtlas"><svg class="atlas-icon" viewBox="0 0 64 60" fill="none" aria-hidden="true">
+  <g transform="rotate(23 32 31)"><circle cx="32" cy="6" r="4" stroke="#83522a" stroke-width="2"/>
+  <circle cx="32" cy="33" r="24" fill="#dc8633" stroke="#955020" stroke-width="1.7"/><circle cx="32" cy="31" r="24" fill="#ffcf62" stroke="#ab622d" stroke-width="1.8"/>
+  <circle cx="32" cy="31" r="19" fill="#fff9e2" stroke="#a45828" stroke-width="1.6"/>
+  <path d="M16 31h32M32 15v32M20 19l24 24M44 19 20 43" stroke="#d7b98c" stroke-width="1.7"/>
+  <path d="M32 13l6 18-6 18-6-18Z" fill="#176475"/><path d="M32 13l6 18H26Z" fill="#f55434"/><circle cx="32" cy="31" r="3" fill="#ffdc86" stroke="#83522a"/></g>
+  <path d="m54 4 1 4 4 1-4 1-1 5-1-5-4-1 4-1ZM6 37l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ed9325"/></svg><span>Bản đồ ôn tập<small id="atlasStatus">19 chuyên đề</small></span></button>
         <button data-plan="calendar" class="orbit"><span class="planet" aria-hidden="true"><i></i></span>
           <span class="plan-info"><strong id="planHeadline">Lịch ôn thi</strong><small id="planSub"></small></span>
           <span id="dateBadge"></span><span class="plan-link"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg> Lịch ôn</span>
         </button>
+        <button class="my-book" id="myBook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h14v18H6ZM3 7h5m-5 5h5m-5 5h5M12 7h5m-5 4h3"/></svg> Sổ lỗi <span id="bookCount" hidden></span></button>
         <button data-plan="builder" class="build-link"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3ZM14 13h7v7h-7ZM3 14h7v7H3ZM17 3v7m-3-3.5h6"/></svg> Ghép đề thi</button>
       </section>
       <div id="resumeBox" class="resume-card hidden"></div>
@@ -2511,7 +2742,7 @@
   <path stroke="#fff4a5" stroke-linecap="round" stroke-width="3" d="M42 17 31 31h9"/>
   <g fill="#f29c19"><use href="#spark" x="21" y="14"/><use href="#spark" x="71" y="34"/></g></svg>
             <b>Quiz nhanh</b>
-            <small class="mode-copy">Chấm ngay. Dừng ở câu có lời giải.</small>
+            <small class="mode-copy">Chấm ngay. Bấm đọc lời giải để dừng tự chuyển.</small>
           </button>
         </div>
 
@@ -2566,7 +2797,8 @@
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><h3>Chọn nội dung</h3><p><b>Theo chương</b> gộp câu trùng. <b>Theo đề</b> giữ thứ tự và số câu trong PDF. <b>Vừa bổ sung</b> tập hợp các câu mới có lời giải.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg></span><div><h3>Luyện tập</h3><p>Chọn một đáp án rồi bấm <b>Kiểm tra</b>. Bạn tự quyết định khi nào sang câu tiếp.</p></div></div>
           <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.5 14a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M9 2h6m-3 0v3m6 3 2-2m-8 8 3-4"/></svg></span><div><h3>Thi thử</h3><p>Dùng <b>Ghép đề thi</b> để chọn nhiều chương. Nếu đặt giờ, bài tự nộp khi hết giờ và tạm dừng khi ẩn trang. Điểm và lời giải chỉ hiện sau khi nộp.</p></div></div>
-          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg></span><div><h3>Quiz nhanh</h3><p>Chấm ngay khi chọn và tự chuyển sau 5 giây. Bài dừng ở câu có lời giải hoặc đang mở nháp.</p></div></div>
+          <div class="guide-row"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg></span><div><h3>Quiz nhanh</h3><p>Chấm ngay khi chọn và tự chuyển sau 5 giây. Mở cách giải để dừng tự chuyển. Câu vừa bổ sung hoặc đang mở nháp sẽ tự dừng.</p></div></div>
+          <div class="guide-row"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg></span><div><h3>Bản đồ ôn tập</h3><p>Chọn một trong 19 chuyên đề hoặc làm bài đánh giá mỗi dạng một câu. Sau khi chấm, mở phân tích chuyên đề để luyện nhóm sai. Chọn <b>Ghi vào sổ lỗi</b> trong lời giải để giữ lại điều dễ nhầm.</p></div></div>
           <p class="guide-tip">Muốn ôn ngay? Nút <b>Luyện nhanh</b> trên trang chủ chọn tối đa 10 câu, ưu tiên câu bạn chưa từng làm đúng.</p>
         </section>
         <section id="guide1" aria-label="Công cụ" hidden>
@@ -2655,6 +2887,7 @@
             </div>
           </div>
           <div id="strikeHelp" hidden role="status">Chọn một phương án để gạch. Bấm lại phương án đã gạch để khôi phục.<button type="button" id="cancelStrike">Hủy</button></div>
+          <details id="conceptHint" hidden><summary><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8ZM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg> Gợi ý cách làm</summary><div></div></details>
           <div id="options" class="options" role="group" aria-label="Các đáp án"></div>
           <div id="feedback" class="feedback hidden" aria-live="polite" tabindex="-1"></div>
           <div class="q-actions">
@@ -2828,6 +3061,7 @@
           <span class="daily-track"><i></i></span>
           <span class="daily-edit"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L21 7l-4-4L4 16ZM14 6l4 4M13 20h8"/></svg> Sửa mục tiêu</span>
         </button>
+          <button id="reportTopics"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg><span><b id="focusTitle"></b><small id="focusCopy"></small></span><strong>→</strong></button>
           <section id="flagReport" hidden>
             <h3><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>Câu còn phân vân</h3>
             <p id="flagSummary"></p>
@@ -2872,6 +3106,82 @@
   </section>
 </div>
 
+<dialog id="atlas" class="field-guide" aria-labelledby="atlasHeading">
+  <header>
+    <svg class="ridge" viewBox="0 0 540 180" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="apricot" x2="0" y2="1"><stop stop-color="#ffc887"/><stop offset=".76" stop-color="#fff0b1"/></linearGradient>
+    <linearGradient id="mist"><stop stop-color="#ffe3b3"/><stop offset="1" stop-color="#ffe3b3" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#apricot)" d="M0 0h540v180H0z"/>
+  <circle cx="330" cy="83" r="67" fill="#fff7b3" opacity=".35"/>
+  <circle cx="330" cy="83" r="50" fill="#fffbc7"/>
+  <path stroke="#fff7cf" stroke-width="3" stroke-linecap="round" d="M127 56h69m-30-5h39m186-19h39m-21-6h38M293 99h97"/>
+  <path fill="#eea573" d="m0 78 130-19 54 24 76-31 85 63 80-50 56 24 59-59v150H0Z"/>
+  <path fill="#cd7366" d="m109 180 101-70 44-14 22 1 88 29 72-38 22 7 82-31v116Z"/>
+  <path fill="#994f5b" d="m178 180 63-44 58-15 79 13 68-18 94-36v100Z"/>
+  <path fill="#3f5260" d="m285 180 89-31 55-5 111-48v84Z"/>
+  <path fill="#193e48" d="m366 180 83-33 91-23v56Z"/>
+  <g fill="#183f47">
+    <path id="needle" d="M0 0l-5 11h2l-5 9h3l-5 10h9v6h2v-6h9L5 20h3l-5-9h2Z"/>
+    <use href="#needle" x="496" y="106"/><use href="#needle" x="511" y="95"/><use href="#needle" x="526" y="109"/>
+    <use href="#needle" x="443" y="126"/><use href="#needle" x="430" y="130"/><use href="#needle" x="420" y="135"/>
+  </g>
+  <g stroke="#203847" stroke-width="2">
+    <path d="M120 101Q409 41 547-5M110 96Q401 38 547-10"/>
+    <g transform="translate(386 35)">
+      <path d="m-13 4 27-7M-6 2l10 7v9" stroke-width="4"/>
+      <rect x="-22" y="16" width="52" height="40" rx="12" fill="#e85937"/>
+      <path d="M-22 41V29q0-7 6-7h40q6 0 6 7v12Z" fill="#224955"/>
+      <path d="M-14 25h8l-11 13h-3v-6ZM9 25h9L7 38h-9Z" stroke="none" fill="#8fceca"/>
+      <path d="M-6 22v19m20-19v19" stroke="#f5956e" stroke-width="3"/>
+      <path d="M-18 46h44" stroke="#ffab56"/>
+    </g>
+    <path d="M261 31q7 0 11 5 2-6 10-9m-52 18q5 0 8 4 2-5 8-7" stroke-linecap="round"/>
+  </g>
+  <path fill="url(#mist)" d="M0 0h255v180H0z"/>
+</svg>
+
+    <h2 id="atlasHeading">Bản đồ ôn tập</h2>
+    <p id="atlasIntro"></p>
+    <form method="dialog"><button aria-label="Đóng"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+  </header>
+  <nav id="atlasTabs" aria-label="Phân tích và ôn tập">
+    <button data-view="route"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg> Chuyên đề</button>
+    <button data-view="report"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9M17 3v4h4"/></svg> Bài vừa làm</button>
+    <button data-view="journal"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h14v18H6ZM3 7h5m-5 5h5m-5 5h5M12 7h5m-5 4h3"/></svg> Sổ lỗi</button>
+  </nav>
+  <div id="atlasScroll">
+    <div id="atlasMap">
+      <div class="trail-head"><div id="routeFilters" role="group" aria-label="Chọn chương"></div>
+        <select id="routeSort" aria-label="Xếp chuyên đề"><option value="auto">Ưu tiên câu sai</option><option value="chapter">Theo chương</option><option value="left">Còn nhiều nhất</option></select></div>
+      <div id="routeLayout"><div id="trail" role="group" aria-label="Chọn chuyên đề"></div>
+        <section id="trailDetail" aria-live="polite"></section>
+      </div>
+    </div>
+    <section id="journal" hidden>
+      <div id="journalTools">
+        <input id="journalQuery" type="search" placeholder="Tìm câu hỏi, ghi chú…" aria-label="Tìm trong sổ lỗi">
+        <select id="journalTag" aria-label="Lọc loại lỗi"></select>
+        <button id="exportBook">Tải sổ</button>
+      </div>
+      <div class="journal-caption"><span id="journalCount" role="status"></span><button id="drillBook"></button></div>
+      <div id="journalEntries"></div>
+    </section>
+  </div>
+  <footer id="atlasFooter"><span id="atlasTip"></span><button id="diagnose"></button></footer>
+</dialog>
+<dialog id="jot" class="field-guide" aria-labelledby="jotHeading">
+  <form id="jotForm">
+    <div class="jot-title"><h2 id="jotHeading"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L17 3l4 4L8 20l-5 1ZM14 6l4 4M13 21h8"/></svg> Ghi vào sổ lỗi</h2><button type="button" id="cancelJot" aria-label="Đóng"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+    <p id="jotPrompt"></p>
+    <label for="jotTag">Điều cần chú ý</label><select id="jotTag"></select>
+    <label for="jotBody">Ghi chú của bạn</label>
+    <textarea id="jotBody" maxlength="1200" rows="4" placeholder="Ví dụ, mình quên đảo hàm cầu trước khi tính Ed."></textarea>
+    <small id="jotInfo" role="status">Ghi chú được lưu trên trình duyệt này, dùng chung cho các câu trùng.</small>
+    <div class="jot-actions"><button type="button" id="deleteJot">Xóa ghi chú</button><button type="submit" id="saveJot">Lưu vào sổ</button></div>
+  </form>
+</dialog>
 <dialog id="planner" aria-labelledby="planTitle">
   <header class="plan-head">
     <svg class="scope-sky" viewBox="0 0 520 220" fill="none" aria-hidden="true">
@@ -4700,11 +5010,6 @@ $("#continueStudy").addEventListener("click", () => {
   startPractice(shuffle(left.length ? left : pools.get("c0").slice()).slice(0,10), {scope:"c0",label:"Luyện nhanh"});
 });
 
-function reasoning(q) {
-  if (!q.lesson) return "";
-  return `<div class="reason"><b>Cách giải</b> ${esc(LESSONS[q.lesson])}
-    ${q.edit ? `<small><strong>Đã hiệu chỉnh</strong> · ${esc(EDITS[q.edit])}</small>` : ""}</div>`;
-}
 function renderBreakdown() {
   const wrap = $("#breakdown");
   wrap.innerHTML = "";
@@ -5237,6 +5542,7 @@ function renderQuestion(autoPending) {
   $("#qCounter").textContent = `Câu ${idx + 1} / ${total}`;
 
   $("#topicName").innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${topicIcons[q.ch]}"/></svg>Chương ${q.ch} · ${CHAPTERS[q.ch]}`;
+  renderConceptHint(q, checked);
   $("#flagBtn").setAttribute("aria-pressed",!!state.flags?.[q.id]);
   $("#qBadge").textContent = sourceLabel(q.id);
   $("#sessionName").textContent = state.customLabel || scopeLabel(state.scope);
@@ -5303,7 +5609,7 @@ function renderQuestion(autoPending) {
         </div>`;
     }
     if (!isCorrect) fb.insertAdjacentHTML("beforeend", `<p class="rightAnswer">${fmt(q.opts[q.a[0]])}</p>`);
-    fb.insertAdjacentHTML("beforeend", reasoning(q));
+    fb.insertAdjacentHTML("beforeend", reasoning(q,!!autoPending && idx < total-1));
     fb.classList.remove("hidden");
   } else {
     fb.className = "feedback hidden";
@@ -5637,6 +5943,7 @@ function renderResults() {
     if (resultKind(id) === "wrong") byChapter.set(ch,byChapter.get(ch)+1);
   });
   const [priority,count] = [...byChapter].sort((a,b)=>b[1]-a[1])[0];
+  topicSummary();
   $("#resultAdvice").textContent = count ? `Chương ${priority} có ${count} câu sai. Bạn có thể thử lại từng câu bên dưới.` :
     s.empty ? `Còn ${s.empty} câu bỏ trống. Bạn có thể làm riêng các câu này.` : "Bạn đã trả lời đúng tất cả các câu trong bài.";
   const gains = [];
@@ -5831,7 +6138,7 @@ $("#reviewList").addEventListener("click", e => {
     }
     const fb = item.querySelector(".trial-feedback");
     fb.innerHTML = `<b>${good ? "Chính xác!" : "Chưa đúng. Đáp án là " + fmt(q.opts[q.a[0]])}</b>${reasoning(q)}<button type="button" class="btn btn-soft" data-back>Về bài đã nộp</button>`;
-    fb.querySelector("button").focus({preventScroll:true});
+    fb.querySelector("[data-back]").focus({preventScroll:true});
     fb.scrollIntoView({block:"nearest"});
   }
 });
@@ -5981,6 +6288,15 @@ function renderPicker() {
     ? "Đã gộp câu trùng. Ôn Chương 6 trong Sổ công thức."
     : "Giữ số câu gốc trong PDF. Một số câu lặp giữa các đề.";
   if (best.size) $("#poolNote").textContent += " ★ Điểm cao nhất khi làm trọn bài trong 50 lượt gần nhất.";
+  if (/^c[1-5]$/.test(scope)) {
+    const chapter = Number(scope.slice(1));
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = "chapter-route";
+    link.textContent = `Luyện theo ${TOPICS.filter(t=>t.ch===chapter).length} chuyên đề của Chương ${chapter} →`;
+    link.onclick = ()=>{openAtlas("route");routeChapter=chapter;drawRoutes();};
+    $("#poolNote").prepend(link);
+  }
 }
 function chooseScope(key) {
   if (!pools.get(key)?.length) return;
@@ -6118,12 +6434,13 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal(false);
     return;
   }
-  if ($("#mapSheet").open || $("#notes").open || $("#searchDialog").open || e.ctrlKey || e.altKey || e.metaKey || !state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
+  if ($("#atlas").open || $("#jot").open || $("#mapSheet").open || $("#notes").open || $("#searchDialog").open || e.ctrlKey || e.altKey || e.metaKey || !state || state.finished || $("#quizScreen").classList.contains("hidden")) return;
   const target = e.target;
   if (target instanceof Element && target.closest("input, textarea, select, #keys, [contenteditable='true']")) return;
 
   const q = currentQ();
   const order = state.optsOrder[q.id];
+  if (target instanceof Element && target.closest("summary") && ["Enter"," "].includes(e.key)) return;
   if (e.key === " " || e.code === "Space") {
     if (target instanceof Element && target.closest("button")) return;
     e.preventDefault();
@@ -6201,7 +6518,7 @@ function openCards(report,results,resultLabel="Kết quả tìm kiếm") {
     add(tag+"-flags","Câu phân vân",state.order.filter(id=>state.flags?.[id]));
     add(tag+"-marked","Đã lưu trong bài",state.order.filter(id=>state.bookmarks[id]));
   } else {
-    if (results) add(resultLabel==="Ôn theo lịch"?"planned":"search",resultLabel,results);
+    if (results) add(resultLabel==="Kết quả tìm kiếm"?"search":"custom-"+resultLabel,resultLabel,results);
     add(scope,scopeLabel(scope),poolIds());
     add("errors","Câu cần ôn",[...reviewQueue()]);
     const marks = loadBookmarks();
@@ -6656,6 +6973,7 @@ function refreshPlanLinks() {
   const {groups,remaining} = readPlan();
   const count = groups.fix.length+groups.due.length;
   const next = remaining===null ? "Đặt ngày thi" : remaining===0 ? "Thi hôm nay" : `Còn ${remaining} ngày`;
+  refreshAtlasLinks();
   $("#dateBadge").textContent = next;
   $("#planHeadline").textContent = count ? `${count} câu cần ôn hôm nay` : remaining===null ? "Lên lịch ôn thi" : "Lịch ôn của bạn";
   $("#planSub").textContent = count ? `${groups.fix.length} câu sai · ${groups.due.length} câu đến hạn` :
@@ -6812,6 +7130,445 @@ $("#runMix").onclick = async ()=>{
   scope = "c0";
   startQuiz("exam",true,true,ids,"Đề ghép · Ch. "+keys.map(k=>k.slice(1)).join(", "),Number($("#mixLimit").value));
 };
+
+
+const EXPLANATIONS = {
+  1: "PPF cho biết những phối hợp sản lượng khả thi với nguồn lực hiện có. Để xác định giá và lượng giao dịch trên thị trường, cần thêm thông tin về cung và cầu.",
+  2: "Suy thoái của cả nền kinh tế thuộc kinh tế vĩ mô. Việc lựa chọn chính sách nên áp dụng mang tính chuẩn tắc. Mô tả tác động đã quan sát được của chính sách mới là phân tích thực chứng.",
+  3: "Khi chuyển dần nguồn lực sang một ngành, phần sản lượng tăng thêm có thể giảm, khiến chi phí cơ hội tăng. Đây là cách đề giải thích PPF cong ra ngoài. Nếu chi phí cơ hội không đổi, PPF sẽ thẳng.",
+  4: "Nguồn lực hữu hạn trong khi nhu cầu đa dạng buộc xã hội phải lựa chọn cả sản phẩm, phương pháp sản xuất và cách phân phối.",
+  5: "Sản phẩm khác nhau về thương hiệu hoặc đặc tính nên mỗi hãng có một phần quyền định giá. Khách vẫn có thể chuyển sang sản phẩm tương tự của hãng khác.",
+  9: "Khi một hãng hạ giá, đối thủ có thể hạ theo, làm giảm lợi nhuận của cả nhóm. Quảng cáo và hậu mãi giúp tạo khác biệt mà ít phải giảm giá. Đây là xu hướng đề muốn hỏi, tùy từng ngành.",
+  10: "Sự khác biệt sản phẩm cho mỗi hãng một ít quyền định giá. Nhiều sản phẩm thay thế gần gũi lại giới hạn quyền đó. Hai đặc điểm cùng tồn tại.",
+  11: "Giải 70 − 2Q = 10 + 4Q được Q = 10 và P = 50. Hai tam giác có chung đáy 10. CS = 10 × (70 − 50)/2 = 100. PS = 10 × (50 − 10)/2 = 200.",
+  12: "Thay Q = 78 vào hàm cầu được giá mua (180 − 78)/3 = 34. Hàm cung cho giá bán ròng (78 − 30)/2 = 24. Thuế mỗi đơn vị bằng 34 − 24 = 10.",
+  13: "Người mua chịu 200 đồng, người bán chịu 300 đồng. Bên chịu ít thuế hơn co giãn hơn, nên cầu co giãn hơn cung. Đáp án “nhiều” chỉ nên hiểu theo nghĩa tương đối. Dữ liệu chưa cho biết |Ed| có lớn hơn 1 hay không.",
+  14: "Trước thuế Q = 80. Sau thuế, giá người mua trả cao hơn giá người bán nhận 10 nên Q còn 70. Diện tích tam giác mất mát là 10 × (80 − 70)/2 = 50 đô la. Ký hiệu P trong lựa chọn dễ gây nhầm vì đây là tổn thất phúc lợi.",
+  16: "Giá Y tăng làm người mua giảm dùng Y và mua ít X đi kèm. Hai hàng hóa bổ sung có độ co giãn chéo âm.",
+  17: "Cung cố định ở 50. Giải 50 = 80 − 2P được giá người mua trả là 15. Cộng trợ cấp, người bán nhận 17 mỗi đơn vị. Tổng thu kể cả trợ cấp là 17 × 50 = 850.",
+  18: "Đảo hàm cầu thành P = (480.000 − Q)/0,1. Lần lượt thay Q = 270.000 và 280.000 được P = 2.100.000 và 2.000.000.",
+  20: "TR = 2.000Q − Q²/10 nên MR = 2.000 − Q/5. Với MC dương, tối đa hóa lợi nhuận tại MR = MC đòi hỏi MR > 0, tức Q < 10.000. Mốc 10.000 tối đa hóa doanh thu.",
+  23: "Theo Ed và MC đã cho, MR = P(1 + 1/Ed) = 2P/3 = 10 nên P = 15. Lưu ý dữ kiện mâu thuẫn. Nếu dùng riêng đường cầu đã in và MC = 10, giải 2.400 − 2Q = 10 lại cho P = 1.205. Đáp án đề dùng cách tính thứ nhất.",
+  24: "TR = 55Q − 2Q² nên MR = 55 − 4Q. Tại Q = 13,75 thì MR = 0 và TR đạt cực đại. Để cực đại lợi nhuận còn cần so sánh với MC.",
+  25: "Quyền định giá không bảo đảm bù được chi phí. Tại sản lượng tối ưu, lợi nhuận bằng (P − AC) × Q và có thể âm nếu AC cao hơn giá.",
+  28: "Trên cùng một đường đẳng ích, giảm tiêu dùng một hàng được bù đúng bằng tăng hàng kia để tổng hữu dụng giữ nguyên.",
+  30: "Nếu một đồng chi vào X tạo thêm nhiều hữu dụng hơn một đồng chi vào Y thì nên chuyển chi tiêu từ Y sang X. Khi mua cả hai ở nghiệm tối ưu trơn, hai tỷ số MU/P bằng nhau.",
+  31: "Mỗi đồng chi cho X tạo 20/100 = 0,20 đơn vị hữu dụng, còn Y tạo 50/200 = 0,25. Chuyển bớt tiền từ X sang Y làm tổng hữu dụng tăng.",
+  34: "Viết 20.000X + 50.000Y = 2.000.000 rồi chia cho 50.000 được Y = 40 − 0,4X. Hai biểu thức trong đề đều đặt sai dấu của độ dốc.",
+  35: "LAC = Q + 64/Q đạt cực tiểu khi 1 − 64/Q² = 0, tức Q = 8. Trong cân bằng dài hạn với tự do gia nhập, P = LAC nhỏ nhất = 8 + 8 = 16.",
+  37: "Từ P = MC = 2Q + 300 suy ra Q = 400. Thặng dư sản xuất bằng TR − VC = 1.100 × 400 − (400² + 300 × 400) = 160.000. Chi phí cố định chỉ được trừ thêm khi tính lợi nhuận.",
+  38: "Mỗi đơn vị tăng thêm làm lợi nhuận thay đổi xấp xỉ MR − MC. Lợi nhuận giảm khi phần thu thêm nhỏ hơn phần chi thêm.",
+  39: "Mỗi hãng có MC = 20q + 10 nên q = (P − 10)/20 khi P ≥ 10. Cộng lượng của 200 hãng được Q = 10(P − 10). Đảo lại được P = 10 + Q/10.",
+  40: "Khi giá đủ bù biến phí bình quân, hãng chọn sản lượng trên nhánh MC tăng tại P = MC. Dưới AVC tối thiểu, hãng tạm ngừng sản xuất.",
+  41: "Trong dài hạn, hãng cũ có thể đổi quy mô và hãng mới có thể gia nhập hoặc rút lui. Lượng cung vì thế thường phản ứng mạnh hơn với giá.",
+  42: "Gia nhập hay rút lui làm dịch chuyển cung ngành và có thể đổi giá sản phẩm. Nhu cầu đầu vào cũng có thể đổi giá yếu tố và chi phí từng hãng. Tác động thứ hai phụ thuộc điều kiện cung đầu vào.",
+  43: "Hai người đầu tạo ra 2 × 20 = 40 sản phẩm. Người thứ ba làm thêm 17, nên năng suất bình quân mới là (40 + 17)/3 = 19.",
+  44: "Chia TC cho Q được AC = Q + 40 + 10.000/Q. Thay Q = 1.000 được 1.000 + 40 + 10 = 1.050.",
+  45: "Với quy mô đã chọn, sản lượng hiệu quả về chi phí có AC nhỏ nhất. Cực tiểu của AFC, AVC hay MC riêng lẻ đều không phải tiêu chuẩn này.",
+  46: "AP = Q/X = a − bX, còn MP = dQ/dX = a − 2bX. Với b > 0, đường MP có độ dốc tuyệt đối gấp đôi AP.",
+  47: "Giữ sản lượng cố định thì MPₗ × ΔL + MPₖ × ΔK ≈ 0. Độ dốc dK/dL = −MPₗ/MPₖ, trị tuyệt đối là tỷ lệ thay thế kỹ thuật biên.",
+  48: "Khi đầu vào cố định trở thành giới hạn, năng suất biên của đầu vào biến đổi giảm và MC tăng. Một khi MC vượt AC, nó kéo chi phí bình quân ngắn hạn đi lên.",
+  49: "Nhân cả L và K với 2 cho Q mới bằng √(2L + 10K) = √2 × Q. Sản lượng chỉ tăng khoảng 1,414 lần.",
+  50: "Đường thẳng có độ dốc không đổi. Vì độ lớn của độ dốc đường đẳng lượng là MRTS, tỷ lệ thay thế kỹ thuật biên cũng không đổi.",
+  53: "Với MC dương, MR tại nghiệm tối ưu cũng phải dương. Từ MR = P(1 − 1/|Ed|) suy ra |Ed| > 1. Đó là đoạn cầu co giãn nhiều.",
+  56: "Hãng độc quyền đối diện cầu dốc xuống nên MR < P ở sản lượng dương. Điều kiện tối đa hóa lợi nhuận là MR = MC, do đó thường có P > MC.",
+  57: "Sau thuế, MC = Q/5 + 550. Giải 2.200 − Q/10 = Q/5 + 550 được Q = 5.500 và P = 1.925. Lợi nhuận = 1.925 × 5.500 − (5.500²/10 + 550 × 5.500 + 3.000.000) = 1.537.500.",
+  64: "MUx = 2y, MUy = 2x. Từ 2y/10 = 2x/30 suy ra x = 3y. Thế vào 10x + 30y = 600 được y = 10, x = 30.",
+  65: "Tại cùng mức giá, một người mua q = 80 − 2P. Nhân 50 được Q = 4.000 − 100P. Suy ra P = 40 − Q/100 trên đoạn cầu dương.",
+  68: "Giá yếu tố biến đổi tăng làm đường MC dịch lên. Với giá đầu ra cho trước, giao điểm P = MC trên nhánh tăng chuyển sang lượng nhỏ hơn, thậm chí hãng có thể đóng cửa.",
+  69: "P < AC chỉ cho biết hãng lỗ. Nếu P vẫn bù được AVC tối thiểu, hãng có thể tiếp tục tại P = MR = MC. Nếu dưới ngưỡng đó, hãng ngừng sản xuất.",
+  72: "P = MC cho 210 = 20Q + 10 nên Q = 10. Lợi nhuận bằng 210 × 10 − (10 × 10² + 10 × 10 + 450) = 550.",
+  73: "Lợi nhuận kinh tế bằng 0 khi doanh thu đủ bù tổng chi phí. Thặng dư sản xuất ngắn hạn bằng doanh thu trừ biến phí nên vẫn có thể dương để bù định phí.",
+  83: "Một điểm bên trong PPF khả thi nhưng chưa tận dụng hiệu quả nguồn lực. Điểm bên ngoài vượt khả năng sản xuất hiện tại. Câu hỏi cho phép cả hai vị trí.",
+  84: "Kinh tế hỗn hợp phối hợp quyết định thị trường với điều tiết của Nhà nước. So với mô hình thị trường thuần túy, vai trò điều tiết này là dấu hiệu phân biệt.",
+  85: "Khi giữ nguyên tổng chi, mua thêm một đơn vị đầu vào phải giảm đầu vào kia. Nếu L nằm ngang và K thẳng đứng, mỗi đơn vị L thêm vào buộc giảm Pₗ/Pₖ đơn vị K.",
+  87: "Từ 600K + 300L = 15.000 suy ra L = 50 − 2K. Thay vào Q được 96K − 4K², đạt đỉnh khi K = 12. Khi đó L = 26 và Q = 576.",
+  90: "Trong ngắn hạn có ít nhất một đầu vào cố định. Hãng vẫn có thể đổi lượng đầu vào còn lại, chẳng hạn số giờ lao động, để điều chỉnh sản lượng.",
+  92: "Từ C = PₗL + PₖK suy ra K = C/Pₖ − (Pₗ/Pₖ)L. Độ dốc có dấu âm, còn độ lớn bằng tỷ số giá hai đầu vào.",
+  93: "Thu nhập tăng 20% và lượng cầu tăng 30% so với mức đầu. Ei = 30%/20% = 1,5 > 1, thuộc nhóm hàng xa xỉ.",
+  94: "Suy thoái làm giảm nhu cầu dầu ở mỗi mức giá. Đường cầu dịch trái khiến cả giá và lượng cân bằng giảm nếu cung giữ nguyên.",
+  95: "Với hàng xa xỉ, khi thu nhập tăng 1% lượng cầu tăng hơn 1% trong điều kiện các yếu tố khác giữ nguyên. Vì thế Ei > 1.",
+  96: "Cung thông thường có độ dốc dương. Trong P = 10 + 2Q, để tăng lượng cung thêm một đơn vị, giá phải tăng hai đơn vị.",
+  97: "Viết lại Q = 80 − 2P. Khi P = 30, Q = 20 và dQ/dP = −2. Do đó Ed = −2 × 30/20 = −3.",
+  98: "Dùng công thức trung điểm. Exy = (1.000/5.500)/(200/500) ≈ 0,45. Dấu dương cho biết người mua chuyển sang X khi Y tăng giá.",
+  99: "Giá tăng trong khi lượng giảm phù hợp với cung dịch trái. Mất mùa mía làm nguyên liệu khan hiếm, khiến nhà sản xuất cung ứng ít đường hơn tại mỗi mức giá.",
+  100: "Tại P = 200, lượng cầu là 320 và Ed = −4 × 200/320 = −2,5. Một đợt giảm giá nhỏ làm tổng chi tiêu tăng. Kết luận này xét quanh giá ban đầu, vì chi tiêu đạt đỉnh ở P = 140.",
+  102: "Cạnh tranh độc quyền có nhiều hãng bán sản phẩm khác biệt và rào cản gia nhập thấp. Lợi nhuận kinh tế thu hút hãng mới, còn thua lỗ thúc đẩy rút lui.",
+  105: "Hãng tăng sản lượng khi MR > MC và giảm khi MR < MC. Nghiệm cực đại bên trong nằm nơi MR cắt MC từ trên xuống.",
+  107: "Với TU = 2xy, cân bằng hữu dụng biên mỗi đồng cho x = 3y. Thế vào 10x + 30y = 600 được x = 30 và y = 10. TU = 2 × 30 × 10 = 600.",
+  110: "Một đồng mua Y đem lại thêm nhiều hữu dụng hơn một đồng mua X. Ngân sách đã dùng hết nên phải giảm mua X để tăng mua Y.",
+  120: "Doanh thu biên MR đo phần doanh thu tăng thêm theo sản lượng. Với đường doanh thu cong xuống, TR đạt đỉnh khi MR chuyển từ dương sang âm qua 0.",
+  122: "MR = 180 − 4Q và MC = 2Q + 60. Cho hai vế bằng nhau được Q = 20. Thế trở lại đường cầu để tìm giá P = 180 − 2 × 20 = 140.",
+  124: "TR = (2.400 − Q)Q. Cho MR = 2.400 − 2Q = 0 được Q = 1.200 và P = 1.200. Vậy doanh thu tối đa bằng 1.440.000.",
+  127: "Khi MC thấp hơn AC, đơn vị mới kéo bình quân xuống. Khi MC cao hơn AC, bình quân tăng. Ở đáy trơn của AC, hai đại lượng bằng nhau.",
+  128: "AC = Q + 20 + 40.000/Q. Điều kiện cực tiểu 1 − 40.000/Q² = 0 cho Q = 200. Đề hỏi chi phí bình quân tại đó, nên tính tiếp AC = 200 + 20 + 200 = 420.",
+  129: "Nhân cả K và L với t > 1 thì aK² + bL² tăng t² lần. Vì t² > t, sản lượng tăng nhanh hơn tỷ lệ tăng của các đầu vào.",
+  132: "Khi cả hai đầu vào tăng t lần, √(tK × tL) = t√(KL). Sản lượng tăng đúng t lần nên hiệu suất theo quy mô không đổi.",
+  134: "Từ Q = 784 suy ra L = 2 + 392/K. Chi phí C = 600K + 600 + 117.600/K nhỏ nhất khi K² = 196. Với K = 14 và L = 30, C = 17.400.",
+  140: "Tính 16Q − TC cho từng cột được −80, 45, 62, 78, 88, 88 và 70. Lợi nhuận cao nhất là 88, đạt ở cả Q = 16 và Q = 18.",
+  142: "LAC = Q + 100/Q. Tại đáy của LAC, 1 − 100/Q² = 0 nên Q = 10. Đề hỏi sản lượng, còn giá hòa vốn dài hạn là 20.",
+  143: "Exy = %ΔQ của OMO chia cho %ΔP của TIDE = (−15%)/(−10%) = 1,5. Dấu dương phù hợp với hai sản phẩm thay thế.",
+  144: "Khi |Ed| > 1, phần trăm thay đổi của lượng lớn hơn của giá và ngược chiều giá. Do đó doanh thu và giá đi ngược chiều. Câu hỏi yêu cầu chọn phát biểu sai.",
+  145: "Hàng cấp thấp có cầu giảm khi thu nhập tăng. Đường cầu dịch trái trong khi cung giữ nguyên nên cả giá lẫn lượng cân bằng đều giảm.",
+  146: "Chi tiêu bằng P × Q. Giá tăng mà chi tiêu vẫn tăng nghĩa là lượng mua giảm tương đối ít. Với biến động giá nhỏ, |Ed| < 1.",
+  148: "Dùng Ed = (dQ/dP) × P/Q. Suy ra dQ/dP = −1 × 20/10 = −2. Qua điểm P = 10, Q = 20, đường cầu có dạng Q = 40 − 2P hay P = 20 − Q/2.",
+  149: "Từ Es = (dQ/dP) × P/Q được dQ/dP = 0,5 × 20/10 = 1. Thế điểm đã cho vào Q = P + b được b = 10, tức P = Q − 10.",
+  152: "Với nghiệm tối ưu mua cả hai hàng, không thể tăng hữu dụng bằng cách chuyển một đồng giữa X và Y. Do đó MUx/Px = MUy/Py.",
+  157: "Cộng cầu hai người được Q = 39.000 − 30P. Giá làm Q = 0 là 1.300. Khi P = 1.000 thì Q = 9.000. CS = (1.300 − 1.000) × 9.000/2 = 1.350.000.",
+  160: "Hàm Q = a − bP có độ dốc dQ/dP = −b cố định nhưng Ed = −bP/Q. Tỷ số P/Q thay đổi khi di chuyển dọc đường cầu.",
+  161: "Giá mua tăng đúng bằng thuế nên người mua gánh toàn bộ thuế. Đề ngầm giả sử cung dốc lên với độ dốc hữu hạn, khi đó cầu thẳng đứng. Nếu cung hoàn toàn co giãn, dữ liệu giá cũng có thể cho cùng kết quả.",
+  166: "Người mua chịu 1.000 trong 3.000 đồng thuế. Người bán nhận ròng thấp hơn trước 2.000 đồng. Bên chịu thuế ít hơn phản ứng mạnh hơn, nên cầu co giãn hơn cung.",
+  169: "Bao bì thường tăng theo số sản phẩm đóng gói. Vì vậy khoản này thuộc biến phí của doanh nghiệp trong ví dụ, dù đơn giá bao bì có thể cố định.",
+  171: "TC tại Q = 100 bằng 6 × 100 = 600. Giảm 30 sản phẩm với MC không đổi bằng 2 giúp giảm chi phí 60. TC còn 540.",
+  172: "AC − AFC = AVC, có thể giảm rồi tăng khi sản lượng tăng. Khoảng cách chắc chắn thu hẹp là AC − AVC = AFC vì định phí được chia cho nhiều sản phẩm hơn.",
+  174: "Lấy đạo hàm riêng của Q theo L và K. Chia MPₗ cho MPₖ và rút gọn các lũy thừa được [(1 − a)/a] × K/L, ứng với L nằm ngang và K thẳng đứng.",
+  175: "AC cố định bằng 40 nên MC = 40. Từ 100 − 4Q = 40 được Q = 15 và P = 70. Đường cầu cho dQ/dP = −1/2, do đó Ed = −70/(2 × 15) = −7/3.",
+  177: "Dùng MR = P(1 + 1/Ed). Khi lợi nhuận cực đại, MC = MR = 20 × (1 − 1/2) = 10.",
+  184: "Hành vi của một người tiêu dùng thuộc kinh tế vi mô. Mô tả cách họ phân bổ chi tiêu để tối đa thỏa mãn là phân tích thực chứng vì không đưa ra phán xét giá trị.",
+  185: "Người bán có thể niêm yết giá, nhưng người mua quyết định lượng sẵn sàng mua. Giá giao dịch còn chịu tác động của cầu và cạnh tranh. Câu hỏi yêu cầu chọn nhận định sai.",
+  209: "Ràng buộc ngân sách là 200X + 500Y = 2.000. Chia cho 500 và chuyển vế được Y = 4 − (2/5)X.",
+  212: "Nhân X = 30 − 2Y với giá X bằng 10 được 10X + 20Y = 300. So với PxX + PyY = I suy ra Py = 20 và I = 300.",
+  232: "Nếu TC = a + bQ thì mỗi sản phẩm thêm vào đều làm chi phí tăng b. Vì thế MC = b không đổi, biểu diễn bằng đường ngang.",
+  233: "Lựa chọn tốt nhất bị bỏ qua là A, lợi nhuận 100 triệu. Lợi nhuận kinh tế của B bằng 50 − 100 = −50 triệu. Chỉ trừ lợi ích của phương án tốt nhất bị bỏ qua.",
+  236: "Trước thuế, 20 − Q/60 = 10 + Q/20 cho Q = 150. Sau thuế, chênh lệch giữa giá mua và giá bán bằng 2 nên Q = 120. Tổn thất bằng 2 × (150 − 120)/2 = 30.",
+  241: "Mỗi người mua có q = 40 − 2P, nên Qd = 4.000 − 200P. Mỗi hãng có MC = 2q + 2, suy ra Qs = 50(P − 2)/2. Giải Qd = Qs được 225P = 4.050, tức P = 18.",
+  243: "Thu nhập tăng mà lượng cầu giảm cho Ei < 0. Đây là cách nhận biết hàng cấp thấp theo phản ứng thu nhập, không phải đánh giá chất lượng sản phẩm.",
+  244: "Nhiều lựa chọn thay thế giúp người mua dễ chuyển sang hàng khác khi giá tăng. Mức độ ưa thích một sản phẩm cũng ảnh hưởng đến mức sẵn lòng chuyển đổi.",
+  248: "Thu nhập và giá xăng chủ yếu tác động đến nhu cầu mua xe. Giá bản thân xe thay đổi gây di chuyển dọc đường cung. Để cung dịch trái cần yếu tố như chi phí sản xuất xe tăng.",
+  249: "Cho −2P + 200 = 2P − 40. Rút gọn được 4P = 240, tức P = 60. Thay lại hai hàm đều cho Q = 80.",
+  262: "Từ 10X + 10Y = 1.000 suy ra Y = 100 − X. Khi đó TU = X(99 − X) đạt đỉnh tại X = 49,5 và Y = 50,5. TU tối đa bằng 49,5² = 2.450,25 nếu hàng hóa chia nhỏ được.",
+  263: "Mỗi đơn vị mang lại thặng dư bằng mức sẵn lòng trả trừ giá thực trả. Cộng các phần này cho lượng mua được diện tích dưới đường cầu và trên đường giá.",
+  274: "Khi một đơn vị sản lượng tăng thêm đem về doanh thu lớn hơn chi phí phát sinh, lợi nhuận tăng. Điều kiện là MR − MC > 0.",
+  277: "Độ co giãn chéo bằng tỷ lệ thay đổi lượng cầu JVC chia cho tỷ lệ thay đổi giá SONY. Hai mức cùng giảm nên (−20%)/(−10%) = 2.",
+  278: "Giữ Py và thu nhập cố định, tăng Px một đơn vị làm Qx giảm hai đơn vị. Để tính độ co giãn còn phải nhân hệ số −2 với Px/Qx tại điểm xét.",
+  283: "Khi |Ed| > 1, lượng mua phản ứng mạnh hơn giá theo tỷ lệ phần trăm. Giá giảm nhẹ làm tổng chi tăng, còn giá tăng nhẹ làm tổng chi giảm.",
+  286: "AC giảm chỉ đòi hỏi MC < AC. MC có thể đang tăng mà vẫn thấp hơn bình quân. Chẳng hạn thêm một sản phẩm có chi phí 8 vào nhóm có bình quân 10 vẫn kéo bình quân xuống.",
+  306: "Tăng giá thép gây di chuyển dọc đường cầu. Thuế đánh vào sản xuất thường làm cung dịch trái. Thu nhập tăng cũng không đủ để kết luận cầu thép giảm. Không có tình huống nào bắt buộc cầu dịch trái.",
+  313: "Mỗi đô la chi cho lao động tạo thêm 3/1 = 3 sản phẩm, còn máy tạo 6/2,4 = 2,5. Chuyển một phần tiền thuê máy sang thuê lao động sẽ tăng sản lượng ở mức chi cũ.",
+  324: "Một hãng cạnh tranh hoàn toàn quá nhỏ để tự thay đổi giá thị trường. Hãng chấp nhận giá và chọn lượng bán. Câu hỏi yêu cầu nhận diện nhận định sai.",
+  329: "Từ 10X + 30Y = 300 có X = 30 − 3Y. Thay vào TU được (30 − 3Y)(Y − 2). Đạo hàm theo Y là 36 − 6Y, bằng 0 tại Y = 6. Suy ra X = 12.",
+  368: "AC = Q + 40 + 10.000/Q nhỏ nhất tại Q = √10.000 = 100. Khi đó AC = 100 + 40 + 100 = 240.",
+  371: "Đẳng ích giữ nguyên hữu dụng, đẳng lượng giữ nguyên sản lượng. Ngân sách và đẳng phí đều cố định tổng tiền nên là đường thẳng khi các đơn giá không đổi.",
+  380: "Giá của chính xe Toyota là biến trên trục giá. Khi giá này giảm, lượng cầu thay đổi dọc theo đường cầu hiện có. Dịch chuyển cả đường cần một yếu tố khác thay đổi.",
+  402: "Ei < 0 có nghĩa là lượng mua giảm khi thu nhập tăng. Loại hàng này được gọi là hàng thứ cấp hay hàng cấp thấp.",
+  412: "Ban đầu sản lượng tăng giúp phân bổ định phí trên nhiều đơn vị. Về sau, năng suất biên giảm khiến MC tăng vượt SAC và kéo SAC đi lên, tạo hình chữ U.",
+  415: "Hai sản phẩm đầu có tổng chi phí 2 × 20 = 40. Cộng 14 của sản phẩm thứ ba rồi chia cho 3 được AC = 54/3 = 18.",
+  432: "Thu nhập và lượng cầu tăng cùng chiều nên Ei dương. Đây là hàng thông thường. Muốn phân biệt hàng thiết yếu và xa xỉ còn cần biết độ lớn của Ei.",
+  446: "TR = 30Q − Q²/10 nên MR = 30 − Q/5. Giải MR = 0 được Q = 150. Đề hỏi giá, thế vào cầu được P = 30 − 150/10 = 15.",
+  471: "Giá một mặt hàng tăng làm giảm nhu cầu mặt hàng dùng kèm. Hai biến thay đổi ngược chiều nên độ co giãn chéo âm.",
+  480: "Lợi nhuận bằng −3Q² + 60Q − 100. Nghiệm hòa vốn lớn hơn là 10 + √(200/3) ≈ 18,165. Nếu tính theo sản phẩm nguyên, Q = 18 còn lãi 8 và Q = 19 đã lỗ 43. Vì vậy chọn 18.",
+  490: "Từ độ dốc −Px/Py = −3 và Px = 60 suy ra Py = 20. Khi X = 0 mua tối đa 100 đơn vị Y, nên I = 100 × 20 = 2.000.",
+  514: "Giá trần có hiệu lực khi thấp hơn giá cân bằng. Lúc đó lượng cầu vượt lượng cung, gây thiếu hàng. Dư thừa thường xuất hiện khi giá sàn cao hơn giá cân bằng.",
+  519: "Dài hạn cho phép đổi phương tiện, chỗ ở hay công nghệ tiêu thụ nhiên liệu. Nhiều phương án thay thế hơn khiến lượng cầu phản ứng mạnh hơn khi giá xăng tăng.",
+  553: "Khi quy mô tăng, lợi thế chuyên môn hóa có thể làm LAC giảm. Ở quy mô quá lớn, chi phí phối hợp tăng kéo LAC đi lên. Trong dài hạn mọi đầu vào đều có thể điều chỉnh.",
+  591: "Theo xấp xỉ phần trăm, %ΔTR ≈ (1 + Ed) × %ΔP. Doanh thu sản phẩm thứ nhất gần như giữ nguyên, còn sản phẩm thứ hai tăng khoảng 10%. Kết luận tổng tăng dựa trên xấp xỉ này, vì đề chỉ cho độ co giãn.",
+  632: "Khi X nằm ngang và Y thẳng đứng, độ dốc là −Px/Py. Đặt −Px/Py = −2 rồi nhân với Py sẽ được Px = 2Py.",
+  657: "Cân bằng tại Q = 150 và P = 17,5. Đảo hai hàm được dQd/dP = −60 và dQs/dP = 20. Nhân mỗi hệ số với 17,5/150 cho Ed = −7 và Es ≈ 2,33.",
+  739: "Lượng cá đã đánh bắt trong ngày gần như cố định và khó tích trữ. Nếu phải bán hết trong ngày, thay đổi giá không làm lượng cung thay đổi. Với Q trên trục ngang, đường cung thẳng đứng."
+};
+const TOPICS = [
+  {"ch": 1, "name": "Khan hiếm và PPF", "hint": "Khi chọn thêm một hàng hóa, xác định lượng hàng kia phải từ bỏ. So sánh điểm đang xét với biên khả năng sản xuất.", "ids": [1, 3, 4, 83]},
+  {"ch": 1, "name": "Tư duy kinh tế học", "hint": "Xác định đối tượng nghiên cứu, rồi phân biệt mô tả có thể kiểm chứng với đề xuất nên làm gì.", "ids": [2, 84, 184, 185]},
+  {"ch": 2, "name": "Dịch chuyển cung và cầu", "hint": "Xem yếu tố nào thay đổi. Giá của chính hàng hóa tạo chuyển động dọc đường. Các yếu tố khác có thể dịch chuyển cả đường.", "ids": [16, 94, 96, 99, 145, 248, 278, 306, 380, 739]},
+  {"ch": 2, "name": "Cân bằng và thặng dư", "hint": "Cộng các lượng ở cùng mức giá rồi giải Qd = Qs. Với đường thẳng, thặng dư là diện tích tam giác có đáy Q.", "ids": [11, 18, 65, 157, 249, 263]},
+  {"ch": 3, "name": "Co giãn theo giá", "hint": "Với hàm Q theo P, nhân đạo hàm dQ/dP với P/Q. Nếu đề cho P theo Q, hãy đảo hàm trước.", "ids": [97, 148, 149, 160, 244, 519, 657, 796]},
+  {"ch": 3, "name": "Co giãn và doanh thu", "hint": "So sánh trị tuyệt đối của Ed với 1 để xét thay đổi của P × Q. Nếu ngân sách cố định, khoản chi còn lại bằng thu nhập trừ chi cho X.", "ids": [15, 100, 144, 146, 207, 264, 283, 335, 591]},
+  {"ch": 3, "name": "Co giãn chéo và thu nhập", "hint": "Đặt % thay đổi lượng cầu ở tử số. Mẫu số là % thay đổi thu nhập hoặc giá của hàng kia. Giữ dấu của kết quả.", "ids": [60, 93, 95, 98, 143, 243, 277, 402, 432, 471]},
+  {"ch": 3, "name": "Thuế, trợ cấp và giá trần", "hint": "Tách giá mua và giá bán ròng. Thuế đơn vị là chênh lệch hai giá. Tổn thất với cung cầu thẳng bằng ½ × thuế × lượng giảm.", "ids": [12, 13, 14, 17, 161, 166, 236, 514]},
+  {"ch": 4, "name": "Ngân sách và sở thích", "hint": "Viết PxX + PyY = I. So sánh độ lớn của độ dốc đường ngân sách Px/Py với tỷ lệ thay thế biên trên đường đẳng ích.", "ids": [27, 28, 33, 34, 62, 108, 109, 114, 209, 212, 332, 371, 490, 550, 632]},
+  {"ch": 4, "name": "Tối đa hóa hữu dụng", "hint": "So sánh MUx/Px và MUy/Py. Với nghiệm bên trong, đặt chúng bằng nhau rồi thế vào ngân sách. Với hàng thay thế hoàn toàn, kiểm tra cả hai đầu mút.", "ids": [29, 30, 31, 32, 64, 107, 110, 151, 152, 262, 329, 333, 336, 427]},
+  {"ch": 4, "name": "Năng suất và quy mô", "hint": "Phân biệt tăng một đầu vào với tăng tất cả đầu vào cùng tỷ lệ. AP là sản lượng bình quân, MP là mức tăng thêm.", "ids": [43, 46, 49, 90, 129, 132, 290, 553]},
+  {"ch": 4, "name": "Phối hợp đầu vào", "hint": "So sánh sản phẩm biên trên một đồng chi phí của từng đầu vào. Khi có hai ràng buộc, thử thế K theo L hoặc ngược lại.", "ids": [47, 50, 85, 87, 91, 92, 134, 174, 313]},
+  {"ch": 4, "name": "Chi phí bình quân và biên", "hint": "AC = TC/Q và MC = dTC/dQ. Tại đáy trơn của AC, MC = AC. Tách định phí trước khi tính AVC.", "ids": [44, 45, 48, 127, 128, 169, 171, 172, 232, 285, 286, 319, 368, 412, 415]},
+  {"ch": 4, "name": "Lợi nhuận và chi phí cơ hội", "hint": "Xét phần thu thêm trừ chi thêm khi sản lượng tăng. Với lợi nhuận kinh tế, trừ cả giá trị của lựa chọn tốt nhất bị bỏ qua.", "ids": [38, 233, 274]},
+  {"ch": 5, "name": "Cạnh tranh hoàn toàn ngắn hạn", "hint": "Tìm sản lượng tại P = MC trên nhánh tăng. Kiểm tra giá có bù được AVC tối thiểu. Phân biệt TR − TC với TR − VC.", "ids": [36, 37, 39, 40, 68, 69, 72, 140, 241, 324]},
+  {"ch": 5, "name": "Cạnh tranh hoàn toàn dài hạn", "hint": "Xét tác động của gia nhập và rút lui. Khi các hãng giống nhau và tự do gia nhập, so sánh P với LAC nhỏ nhất.", "ids": [35, 41, 42, 73, 74, 138, 142]},
+  {"ch": 5, "name": "Giá và sản lượng độc quyền", "hint": "Lập TR = P(Q) × Q rồi lấy đạo hàm ra MR. So sánh mục tiêu tối đa doanh thu với tối đa lợi nhuận. Luôn lấy giá từ đường cầu.", "ids": [20, 23, 24, 25, 26, 53, 56, 120, 122, 124, 125, 175, 177, 179, 182, 299, 446, 480]},
+  {"ch": 5, "name": "Điều tiết độc quyền", "hint": "Thuế theo sản lượng làm thay đổi MC, thuế cố định làm đổi tổng chi phí. Với giá trần, so sánh mức trần với giá tại P = MC.", "ids": [19, 21, 57, 123, 126, 180, 216, 342, 344, 630]},
+  {"ch": 5, "name": "Cạnh tranh độc quyền và nhóm", "hint": "Xét số hãng, mức độ khác biệt sản phẩm, khả năng gia nhập và sự phụ thuộc giữa các hãng khi ra quyết định.", "ids": [5, 6, 9, 10, 77, 80, 102, 105, 196, 347]}
+];
+
+const atlasWindow = $("#atlas"), jotWindow = $("#jot");
+const topicByCore = new Map(TOPICS.flatMap(t=>t.ids.map(id=>[id,t])));
+const coreId = id=>byId.get(id).ref || id;
+const concept = q=>topicByCore.get(q.ref || q.id);
+const explanation = q=>q.lesson ? LESSONS[q.lesson] : EXPLANATIONS[q.ref || q.id];
+const JOURNAL_KEY = "ktvm-mistakes-v1";
+const tags = ["Nhầm khái niệm","Quên công thức","Tính toán sai","Đọc sót đề","Đoán đáp án","Mẹo cần nhớ"];
+const penIcon = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L17 3l4 4L8 20l-5 1ZM14 6l4 4M13 21h8"/></svg>';
+function readJournal() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(JOURNAL_KEY));
+    return new Map((Array.isArray(saved) ? saved : []).filter(n=>topicByCore.has(n?.id) && tags.includes(n.tag) && typeof n.text==="string").map(n=>[n.id,n]));
+  } catch { return new Map(); }
+}
+let journal = readJournal(), jotId, visibleEntries = [];
+let atlasView = "route", routeChapter = 0, routes = [];
+function refreshAtlasLinks() {
+  const pending = reviewQueue().size;
+  $("#atlasStatus").textContent = pending ? `${pending} câu cần sửa` : "19 chuyên đề";
+  $("#bookCount").hidden = !journal.size;
+  $("#bookCount").textContent = journal.size;
+}
+function renderConceptHint(q,checked) {
+  const hint = $("#conceptHint");
+  hint.hidden = checked || state.mode!=="practice";
+  if (hint.hidden || hint.dataset.for!==String(q.id)) hint.open = false;
+  hint.dataset.for = q.id;
+  hint.querySelector("div").textContent = hint.hidden ? "" : concept(q).hint;
+}
+function noteButton(id) {
+  return `<button type="button" class="note-trigger" data-jot="${id}">${penIcon}${journal.has(id)?"Sửa ghi chú":"Ghi vào sổ lỗi"}</button>`;
+}
+function reasoning(q,quick=false) {
+  const id = q.ref || q.id;
+  const body = `<div class="lesson-label"><b>Cách giải</b> <span>${esc(concept(q).name)}</span></div>
+    <div class="lesson-text">${esc(explanation(q))}</div>
+    ${q.edit ? `<small><strong>Đã hiệu chỉnh</strong> · ${esc(EDITS[q.edit])}</small>` : ""}
+    <div class="lesson-tools">${noteButton(id)}${state?.finished && !deckWindow.open && !$("#hub").open ? `<button type="button" class="peer-cards" data-peer="${id}">Thẻ cùng dạng →</button>` : ""}</div>`;
+  if (quick) return `<details class="walkthrough brief"><summary>Đọc cách giải</summary>${body}</details>`;
+  return `<div class="${q.lesson?"reason":"walkthrough"}">${body}</div>`;
+}
+$("#feedback").addEventListener("click",e=>{
+  if (!e.target.closest(".brief summary")) return;
+  clearAdvance();
+  $("#feedback .fb-auto")?.remove();
+});
+function updateJournalUI() {
+  refreshAtlasLinks();
+  for (const btn of $$("[data-jot]")) btn.innerHTML = penIcon+(journal.has(Number(btn.dataset.jot))?"Sửa ghi chú":"Ghi vào sổ lỗi");
+  if (atlasWindow.open && atlasView==="journal") renderJournal();
+}
+window.addEventListener("storage",e=>{
+  if (e.key===JOURNAL_KEY || !e.key) { journal=readJournal();updateJournalUI(); }
+});
+$("#jotTag").innerHTML = tags.map(t=>`<option>${t}</option>`).join("");
+$("#journalTag").innerHTML = '<option value="">Tất cả loại lỗi</option>'+$("#jotTag").innerHTML;
+document.addEventListener("click",e=>{
+  const peer = e.target.closest("[data-peer]");
+  if (peer && state?.finished && !$("dialog[open]")) {
+    const id = Number(peer.dataset.peer), t = topicByCore.get(id);
+    openCards(false,t.ids.filter(other=>other!==id),t.name+" · Câu khác");
+    return;
+  }
+  const btn = e.target.closest("[data-jot]");
+  if (!btn) return;
+  clearAdvance();
+  jotId = Number(btn.dataset.jot);
+  const memo = journal.get(jotId);
+  $("#jotPrompt").innerHTML = promptHtml(byId.get(jotId));
+  $("#jotTag").value = memo?.tag || tags[0];
+  $("#jotBody").value = memo?.text || "";
+  $("#deleteJot").hidden = !memo;
+  $("#deleteJot").textContent = "Xóa ghi chú";
+  $("#jotInfo").textContent = "Lưu trên trình duyệt này, dùng chung cho các câu trùng.";
+  jotWindow.showModal();
+});
+$("#cancelJot").onclick = ()=>jotWindow.close();
+function persistJot(remove) {
+  const updated = readJournal();
+  if (remove) updated.delete(jotId);
+  else updated.set(jotId,{id:jotId,tag:$("#jotTag").value,text:$("#jotBody").value.trim(),time:Date.now()});
+  try { localStorage.setItem(JOURNAL_KEY,JSON.stringify([...updated.values()])); }
+  catch { $("#jotInfo").textContent = "Không lưu được trên trình duyệt này. Hãy sao chép nội dung trước khi đóng.";return; }
+  journal=updated;
+  jotWindow.close();
+  updateJournalUI();
+}
+$("#jotForm").onsubmit = e=>{e.preventDefault();persistJot(false);};
+$("#deleteJot").onclick = e=>{
+  if (e.currentTarget.textContent==="Xác nhận xóa") persistJot(true);
+  else e.currentTarget.textContent="Xác nhận xóa";
+};
+function renderJournal() {
+  const query = normalizeSearch($("#journalQuery").value), tag = $("#journalTag").value;
+  visibleEntries = [...journal.values()].sort((a,b)=>b.time-a.time).filter(n=>{
+    const q = byId.get(n.id);
+    return (!tag || tag===n.tag) && normalizeSearch([q.q,concept(q).name,n.tag,n.text,sourceLabel(n.id)].join(" ")).includes(query);
+  });
+  const count = visibleEntries.length;
+  $("#journalCount").textContent = `${count} ghi chú`;
+  $("#exportBook").title = `Tải ${count} ghi chú đang hiển thị kèm lời giải`;
+  $("#drillBook").textContent = `Luyện lại ${count} câu →`;
+  $("#drillBook").hidden = !count;
+  $("#exportBook").disabled = !count;
+  $("#journalEntries").innerHTML = visibleEntries.map(({id,tag,text})=>{
+    const q=byId.get(id);
+    return `<article><div class="memo-head"><span>${esc(tag)}</span>Ch. ${q.ch} · ${esc(concept(q).name)}</div>
+      <h3>${promptHtml(q)}</h3>
+      ${text ? `<p>${esc(text)}</p>` : ""}
+      <details><summary>Đáp án và cách giải</summary><b>${fmt(q.opts[q.a[0]])}</b><div>${esc(explanation(q))}</div></details>
+      <div class="memo-actions">${noteButton(id)}<button data-practice="${id}">Luyện câu này →</button></div></article>`;
+  }).join("") || (journal.size ? '<p class="memo-empty">Không tìm thấy ghi chú. Thử đổi loại lỗi hoặc từ khóa.</p>' :
+    `<div class="memo-empty"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h14v18H6ZM3 7h5m-5 5h5m-5 5h5M12 7h5m-5 4h3"/></svg><h3>Giữ lại những lần dễ nhầm</h3><p>Trong lời giải, chọn <b>Ghi vào sổ lỗi</b>. Gắn nhãn, ghi cách nhớ rồi quay lại đây để luyện riêng những câu đó.</p><button data-go-map>Chọn chuyên đề →</button></div>`);
+}
+$("#journalQuery").oninput = renderJournal;
+$("#journalTag").onchange = renderJournal;
+$("#drillBook").onclick = ()=>launchRoute(visibleEntries.map(n=>n.id),"Sổ lỗi");
+$("#journalEntries").onclick = e=>{
+  const btn = e.target.closest("button");
+  if (btn?.dataset.practice) launchRoute([Number(btn.dataset.practice)],"Sổ lỗi");
+  if (btn?.hasAttribute("data-go-map")) setAtlas("route");
+};
+$("#exportBook").onclick = ()=>{
+  const plain = s=>s.replace(/\{([_^])([^}]+)\}/g,"$1($2)");
+  const text = visibleEntries.map(({id,tag,text},i)=>{
+    const q=byId.get(id);
+    return [`${i+1}. ${concept(q).name} · ${sourceLabel(id)} · ${tag}`, plain(q.q), `Ghi chú — ${text||"…" }`,`Đáp án — ${plain(q.opts[q.a[0]])}`,explanation(q),q.edit?EDITS[q.edit]:""].filter(Boolean).join("\n");
+  }).join("\n\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+text],{type:"text/plain;charset=utf-8"}));
+  a.download="so-loi-kinh-te-hoc.txt";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+
+/* Submitted reports count occurrences. Practice pools always use unique questions. */
+function routeData(report) {
+  const pending = reviewQueue(), learned = readProgress();
+  return TOPICS.map((t,index)=>{
+    const ids = report ? state.order.filter(id=>concept(byId.get(id))===t) : t.ids;
+    const missed = ids.filter(id=>report ? resultKind(id)==="wrong" : pending.has(id));
+    const blank = ids.filter(id=>report ? resultKind(id)==="empty" : !learned.has(id) && !pending.has(id));
+    const correct = ids.length-missed.length-blank.length;
+    return {t,index,ids,missed,blank,correct};
+  }).filter(r=>r.ids.length);
+}
+function byNeeds(a,b) {
+  return b.missed.length-a.missed.length || b.blank.length-a.blank.length || a.index-b.index;
+}
+function topicSummary() {
+  const [top] = routeData(true).sort(byNeeds);
+  $("#focusTitle").textContent = top.missed.length || top.blank.length ? "Ôn lại · "+top.t.name : "Xem theo chuyên đề";
+  $("#focusCopy").textContent = top.missed.length || top.blank.length ? `${top.missed.length} sai · ${top.blank.length} trống · Luyện thêm cùng dạng` : "Xem các dạng đã làm đúng";
+}
+function setAtlas(view) {
+  atlasView = view;
+  const report = view==="report", isJournal = view==="journal";
+  const canReport = !!state?.finished && !$("#resultScreen").classList.contains("hidden");
+  $("#atlasTabs [data-view=report]").hidden = !canReport;
+  for (const btn of $$("#atlasTabs button")) btn.setAttribute("aria-pressed",btn.dataset.view===view);
+  $("#atlasMap").hidden = isJournal;
+  $("#journal").hidden = !isJournal;
+  $("#atlasFooter").hidden = isJournal;
+  $("#atlasHeading").textContent = isJournal ? "Sổ lỗi của bạn" : report ? "Phân tích bài làm" : "Bản đồ ôn tập";
+  $("#atlasIntro").textContent = isJournal ? "Gom các câu dễ nhầm để luyện lại theo loại lỗi." : report ?
+    "Xem từng dạng bài và luyện thêm câu cùng dạng." : "19 chuyên đề · 178 câu có lời giải";
+  $("#atlasScroll").scrollTop = 0;
+  if (isJournal) { renderJournal();return; }
+  routes = routeData(report);
+  routeChapter = 0;
+  $("#routeSort").value = (report || routes.some(r=>r.missed.length)) ? "auto" : "chapter";
+  $("#routeSort [value=left]").textContent = report ? "Bỏ trống nhiều" : "Còn nhiều nhất";
+  $("#routeFilters").innerHTML = [0,...new Set(routes.map(r=>r.t.ch))].map(n=>`<button data-route-ch="${n}" aria-label="${n?"Chương "+n:"Tất cả chương"}">${n?"C"+n:"Tất cả"}</button>`).join("");
+  drawRoutes();
+}
+function drawRoutes() {
+  const report = atlasView==="report";
+  const sort = $("#routeSort").value;
+  const rows = routes.filter(r=>!routeChapter||r.t.ch===routeChapter);
+  if (sort==="auto") rows.sort(byNeeds);
+  if (sort==="left") rows.sort((a,b)=>b.blank.length-a.blank.length);
+  for (const btn of $$("#routeFilters button")) btn.setAttribute("aria-pressed",Number(btn.dataset.routeCh)===routeChapter);
+  $("#trail").innerHTML = rows.map(({t,index,ids,missed,correct,blank})=>`<button data-route="${index}">
+    <span class="route-symbol ch${t.ch}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${topicIcons[t.ch]}"/></svg></span>
+    <span class="route-name"><b>${esc(t.name)}</b><span class="rail-track"><i style="width:${100*correct/ids.length}%"></i><u style="width:${100*missed.length/ids.length}%"></u></span></span>
+    <span class="route-count">${correct}/${ids.length}<small>${missed.length?missed.length+" sai":blank.length?(report?blank.length+" trống":"C"+t.ch):"Đủ ✓"}</small></span></button>`).join("");
+  $("#trail").scrollTop=0;
+  chooseRoute(rows[0].index);
+  $("#atlasTip").textContent = report ? "Bấm số câu để xem lời giải trong bài đã nộp." : "Mỗi chuyên đề một câu, gồm cả 5 chương. Chấm khi nộp.";
+  $("#diagnose").textContent = report ? "Mở bản đồ →" : "Đánh giá 19 câu →";
+}
+function uniquePool(ids) { return [...new Set(ids.map(coreId))]; }
+function chooseRoute(index) {
+  const activeTopic = routes.find(r=>r.index===index);
+  const {t,ids,missed,blank,correct} = activeTopic, report=atlasView==="report";
+  for (const btn of $$("#trail button")) btn.setAttribute("aria-pressed",Number(btn.dataset.route)===index);
+  const errors = uniquePool([...missed,...blank]);
+  const size = Math.min(5,t.ids.length);
+  $("#trailDetail").innerHTML = `<div class="route-kicker">CHƯƠNG ${t.ch} · ${report?"BÀI VỪA LÀM":t.ids.length+" CÂU"}</div>
+    <h3>${esc(t.name)}</h3>
+    <div class="trail-numbers"><span><b>${correct}</b>${report?"Đúng":"Đã đúng"}</span><span><b>${missed.length}</b>${report?"Sai":"Cần sửa"}</span><span><b>${blank.length}</b>${report?"Bỏ trống":"Chưa làm"}</span></div>
+    <p>${esc(t.hint)}</p>
+    ${report ? `<div class="route-links" aria-label="Xem lại từng câu">${ids.map(id=>{
+      const n=state.order.indexOf(id)+1, kind=resultKind(id);
+      return `<button type="button" data-route-question="${id}" class="${kind}" aria-label="Xem câu ${n}, ${{wrong:"sai",correct:"đúng",empty:"trống"}[kind]}">${n} ${{wrong:"×",correct:"✓",empty:"–"}[kind]}</button>`;
+    }).join("")}</div>` : ""}
+    <div class="route-controls">
+      <button id="startRoute">${report && errors.length ? "Sửa "+errors.length+" câu" : "Luyện nhanh "+size+" câu"} →</button>
+      <button id="wholeRoute">Cả dạng · ${t.ids.length}</button>
+      <button id="routeCards">Thẻ nhớ</button>
+    </div>`;
+  $("#startRoute").onclick = ()=>{
+    const ids = report && errors.length ? errors : uniquePool([...shuffle(missed.slice()),...shuffle(blank.slice()),...shuffle(t.ids.slice())]).slice(0,size);
+    launchRoute(ids,t.name);
+  };
+  $("#wholeRoute").onclick = ()=>launchRoute(shuffle(t.ids.slice()),t.name);
+  $("#routeCards").onclick = ()=>{
+    atlasWindow.close();
+    openCards(false,t.ids.slice(),t.name);
+  };
+}
+async function launchRoute(ids,name) {
+  atlasWindow.close();
+  if (!await confirmReplace()) {atlasWindow.showModal();return;}
+  scope="c0";
+  startQuiz("practice",false,false,ids,name);
+}
+$("#trailDetail").onclick = e=>{
+  const jump = e.target.closest("[data-route-question]");
+  if (!jump) return;
+  atlasWindow.close();
+  if ($("#reviewChapter").value || reviewFilter!=="all") {
+    $("#reviewChapter").value = "";
+    applyReview("all",false);
+  }
+  const row = $(`[data-review="${jump.dataset.routeQuestion}"]`);
+  if (row.classList.contains("testing")) stopRecall(row);
+  revealSolution(row,true);
+  syncExpand();
+  row.tabIndex=-1;
+  row.focus({preventScroll:true});
+  row.scrollIntoView({block:"start",behavior:"instant"});
+};
+$("#diagnose").onclick = async ()=>{
+  if (atlasView==="report") return setAtlas("route");
+  atlasWindow.close();
+  if (!await confirmReplace()) {atlasWindow.showModal();return;}
+  const ids=TOPICS.map(t=>shuffle(t.ids.slice())[0]);
+  scope="c0";
+  startQuiz("exam",true,true,ids,"Đánh giá 19 chuyên đề");
+};
+$("#routeFilters").onclick = e=>{
+  const btn = e.target.closest("[data-route-ch]");
+  if (btn) {routeChapter=Number(btn.dataset.routeCh);drawRoutes();}
+};
+$("#routeSort").onchange=drawRoutes;
+$("#trail").onclick=e=>{
+  const row=e.target.closest("[data-route]");
+  if (!row) return;
+  chooseRoute(Number(row.dataset.route));
+  if (matchMedia("(max-width:720px)").matches) $("#trailDetail").scrollIntoView({block:"nearest"});
+};
+for (const btn of $$("#atlasTabs button")) btn.onclick=()=>setAtlas(btn.dataset.view);
+function openAtlas(view) {
+  $("#journalQuery").value="";
+  $("#journalTag").value="";
+  setAtlas(view);
+  atlasWindow.showModal();
+  $("#atlasScroll").scrollTop=0;
+}
+$("#viewAtlas").onclick=()=>openAtlas("route");
+$("#myBook").onclick=()=>openAtlas("journal");
+$("#reportTopics").onclick=()=>openAtlas("report");
+for (const dlg of [atlasWindow,jotWindow]) {
+  dlg.addEventListener("keydown",e=>e.stopPropagation());
+  dlg.addEventListener("click",e=>{
+    if (e.target!==atlasWindow || dlg!==atlasWindow) return;
+    const rect=dlg.getBoundingClientRect();
+    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom) dlg.close();
+  });
+}
 
 
 /* ---------- Boot ---------- */
