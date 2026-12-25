@@ -2,6 +2,15 @@
 
 [Mở trang ôn tập](https://dinhquochihi.github.io/quiz/) hoặc mở `index.html` cùng thư mục `fonts`.
 
+## Lên lịch và thi thử
+
+- Chọn **Lịch ôn** và đặt ngày thi. Số câu gợi ý mỗi ngày bằng số câu chưa từng làm đúng chia cho số ngày còn lại trước ngày thi, làm tròn lên. Con số này khác mục tiêu lượt làm mỗi ngày ở ngọn hải đăng. Lịch chỉ hiện trên trang, lưu trong trình duyệt của thiết bị.
+- **Ôn kết hợp** ưu tiên câu sai và câu đến hạn, dành chỗ cho câu mới khi bạn đặt ngày thi. Bạn có thể chọn riêng một nhóm để luyện hoặc lật thẻ. Hôm nay gồm cả câu quá hạn. Biểu đồ dự báo không tính câu mới và sẽ thay đổi khi nộp bài.
+- Sau khi nộp, câu làm sai cần ôn ngay. Mỗi lần làm đúng vào hoặc sau ngày hẹn, khoảng cách tới lượt sau tăng theo các mốc 1, 3, 7, 14 và 30 ngày. Làm lại sớm không tăng bậc. Nếu trả lời đúng nhưng vẫn cắm cờ, lần ôn sau là ngày mai. Câu bỏ trống không thay đổi lịch. Những câu đã làm đúng trước khi có tính năng này được xếp vào nhóm đến hạn. Xóa thống kê sẽ xóa lịch từng câu và giữ ngày thi.
+- **Ghép đề thi** chọn một hoặc nhiều chương có câu hỏi. Số câu được chia đều nhất có thể, mỗi chương đã chọn có ít nhất một câu. Khi một chương hết câu, phần còn lại chia cho các chương khác. Đề ghép trộn câu, không lặp câu và giữ thứ tự đáp án ở các câu cần thiết.
+- **Thi thử** mặc định không giới hạn thời gian. Nếu đặt giờ, bài tự nộp khi hết giờ, kể cả khi đang xem danh sách câu hoặc xác nhận nộp. Đồng hồ tạm dừng khi tab bị ẩn hoặc khi thoát về trang chủ. Gợi ý nhịp độ chia thời gian còn lại cho số câu trống. Làm lại cả bài giữ giới hạn cũ. Luyện riêng câu sai, câu bỏ trống hoặc câu phân vân không giới hạn giờ.
+- Bấm **F** hoặc biểu tượng cờ để đánh dấu câu phân vân trong bài hiện tại. Chọn **Cờ** trên bảng câu hỏi hoặc bấm số câu trong hộp xác nhận nộp để quay lại. Sau khi chấm, có thể xem riêng, ôn thẻ hoặc luyện lại các câu này. Dùng **S** để lưu câu lâu dài.
+
 ## Mục tiêu và tiến độ
 
 - Bấm vào hình ngọn hải đăng trên trang chủ hoặc trang kết quả để đổi mục tiêu trong ngày. Mặc định là 20 câu, có thể chọn từ 5 đến 100 câu.
@@ -38,7 +47,7 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 - **Chuỗi đúng** khi luyện tính theo thứ tự kiểm tra. Nếu thi thử hoặc nộp bài còn đáp án chưa kiểm tra, báo cáo tính chuỗi theo thứ tự đề. Thi thử chỉ hiển thị chuỗi sau khi nộp bài.
 - **Nhịp làm bài** hiển thị thời gian trung bình trên những câu đã xem, câu lâu nhất và biểu đồ từng câu. Bấm cột để mở đáp án, dùng **Trở lại biểu đồ** để quay về đúng nhóm câu. Có thể chọn nhóm trực tiếp ở bài dài. Thời gian từng câu chỉ được ghi nhận từ phiên bản này.
 
-- Chọn biểu tượng lưới trên điện thoại để mở bảng câu hỏi. Trên máy tính, bảng nằm bên phải. Lọc **Tất cả**, **Trống** hoặc **Đã lưu** để chuyển đến câu cần xem. Khi thi thử, bảng chỉ hiển thị trạng thái đã chọn hay bỏ trống.
+- Chọn biểu tượng lưới trên điện thoại để mở bảng câu hỏi. Trên máy tính, bảng nằm bên phải. Lọc **Tất cả**, **Trống**, **Cờ** hoặc **Đã lưu** để chuyển đến câu cần xem. Khi thi thử, bảng ẩn kết quả đúng sai.
 - Trên điện thoại, chọn số câu ở thanh phía trên đề hoặc bấm **Trống** để đến câu chưa làm. Với bài trên 30 câu, có thể nhập số thứ tự trong danh sách để nhảy thẳng đến câu. Khi nộp bài còn trống, có thể chọn một số câu ở hộp xác nhận để quay lại.
 - Khi xem kết quả, dùng hai mũi tên bên cạnh bộ lọc hoặc phím **J** và **K** để xem câu tiếp và câu trước trong nhóm đang lọc. Báo cáo ghi nhận số câu làm đúng lần đầu và số câu được gỡ khỏi danh sách cần ôn từ phiên bản này. Một câu có thể thuộc cả hai nhóm.
 - Trong **Quiz nhanh**, dùng công tắc **Tự chuyển** để chọn nhịp làm bài. Lựa chọn được lưu theo bài dở. Khi bật, thời gian chờ là 5 giây. Câu có lời giải hoặc đang mở nháp vẫn chờ bạn bấm tiếp.
@@ -59,7 +68,7 @@ Trong các câu đưa lại, 85 lượt có ghi chú **Đã hiệu chỉnh**. C�
 - **Tiến độ** hiển thị số câu đã làm đúng theo chương và biểu đồ 7 ngày qua. Chọn một chương để luyện các câu sai còn lại hoặc ôn toàn chương.
 - **Ôn câu sai** gộp các phiên bản trùng giữa các đề. Nộp bài có câu trả lời đúng sẽ gỡ câu tương ứng khỏi danh sách. Câu bỏ trống giữ nguyên trạng thái. Nếu có nhiều phiên bản trong cùng bài, một lần đúng là đủ. Với lịch sử trước bản cập nhật, danh sách ban đầu lấy các câu đã sai và chưa ghi nhận lần đúng nào.
 - **Nháp** có máy tính bốn phép tính theo thứ tự nhập. Chèn kết quả vào ghi chú riêng của từng câu. Nháp được lưu theo bài khi tải lại trang và có thể đọc khi xem kết quả. Bắt đầu bài mới sẽ thay thế bản nháp trước.
-- **Chế độ tập trung** ẩn đồng hồ, danh sách câu và gợi ý phím. Thời gian vẫn được tính. Bật hoặc tắt bằng nút hình khung ngắm trên thanh công cụ.
+- **Chế độ tập trung** ẩn đồng hồ đếm xuôi, danh sách câu và gợi ý phím. Đồng hồ đếm ngược vẫn hiện nếu bạn đã đặt giờ. Thời gian vẫn được tính. Bật hoặc tắt bằng nút hình khung ngắm trên thanh công cụ.
 - **Sổ công thức** tóm tắt sáu chương. Chương 2 có đồ thị cung cầu tương tác. Các chương khác có ví dụ minh họa riêng để áp dụng công thức. Ví dụ trong sổ không tính vào ngân hàng câu hỏi. Mở sổ từ trang chủ để luyện nhanh 5 câu thuộc chương đang xem, trừ chương 6 chỉ có lý thuyết.
 - **Hướng dẫn** chia thành bốn mục Bắt đầu, Công cụ, Ôn lại và Phím tắt. Có thể nhấn Esc hoặc bấm ngoài cửa sổ để đóng.
 - **Luyện tập** cho phép kiểm tra từng câu. **Quiz nhanh** chấm ngay và dừng ở câu có lời giải hoặc khi đang mở nháp. **Thi thử** ẩn sổ công thức và chỉ chấm sau khi nộp.
